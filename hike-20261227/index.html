@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>꿈꾸던 어른이 되었나요? · 2026. 12. 27 고기동 겨울 산행</title>
-<meta name="description" content="2026. 12. 27 · 고기동 겨울 산행 — 꿈꾸던 어른이 되었나요? 가족 겨울 산행 뮤직비디오와 하늘 더 푸르게 보정한 사진 10장">
+<meta name="description" content="2026. 12. 27 · 고기동 겨울 산행 — 꿈꾸던 어른이 되었나요? 수채화 버전과 금빛 라인아트 버전 두 가지 뮤직비디오, 하늘 더 푸르게 보정한 사진 10장">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0c2236">
 
@@ -14,15 +14,15 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://t01051327575-bit.github.io/adieu-2026-jeju/hike-20261227/">
 <meta property="og:title" content="꿈꾸던 어른이 되었나요?">
-<meta property="og:description" content="2026. 12. 27 · 고기동 겨울 산행 — 하늘 더 푸르게, 가족 겨울 산행 뮤직비디오와 사진 10장">
+<meta property="og:description" content="2026. 12. 27 · 고기동 겨울 산행 — 수채화 버전 · 금빛 라인아트 버전, 가족 겨울 산행 뮤직비디오와 사진 10장">
 <meta property="og:image" content="https://t01051327575-bit.github.io/adieu-2026-jeju/hike-20261227/og-hike.jpg?v=1">
 <meta property="og:image:secure_url" content="https://t01051327575-bit.github.io/adieu-2026-jeju/hike-20261227/og-hike.jpg?v=1">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="겨울 산행 셀카 — 세 사람이 함께 웃고 있다. 꿈꾸던 어른이 되었나요? 2026. 12. 27 고기동 겨울 산행">
-<meta property="og:video" content="https://t01051327575-bit.github.io/adieu-2026-jeju/hike-20261227/hike_v2_music.mp4">
-<meta property="og:video:secure_url" content="https://t01051327575-bit.github.io/adieu-2026-jeju/hike-20261227/hike_v2_music.mp4">
+<meta property="og:video" content="https://t01051327575-bit.github.io/adieu-2026-jeju/hike-20261227/wc_music.mp4">
+<meta property="og:video:secure_url" content="https://t01051327575-bit.github.io/adieu-2026-jeju/hike-20261227/wc_music.mp4">
 <meta property="og:video:type" content="video/mp4">
 <meta property="og:video:width" content="720">
 <meta property="og:video:height" content="1280">
@@ -30,7 +30,7 @@
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="꿈꾸던 어른이 되었나요?">
-<meta name="twitter:description" content="2026. 12. 27 · 고기동 겨울 산행 — 하늘 더 푸르게, 가족 겨울 산행 뮤직비디오와 사진 10장">
+<meta name="twitter:description" content="2026. 12. 27 · 고기동 겨울 산행 — 수채화 버전 · 금빛 라인아트 버전, 가족 겨울 산행 뮤직비디오와 사진 10장">
 <meta name="twitter:image" content="https://t01051327575-bit.github.io/adieu-2026-jeju/hike-20261227/og-hike.jpg?v=1">
 <meta name="twitter:image:alt" content="겨울 산행 셀카 — 세 사람이 함께 웃고 있다. 꿈꾸던 어른이 되었나요?">
 
@@ -119,6 +119,50 @@
   .hero img{display:block;width:100%;height:auto;aspect-ratio:1200/630}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
+  /* ---- version tabs ---- */
+  .tabs{
+    margin-top:20px;
+    display:flex;
+    gap:6px;
+    width:100%;
+    padding:5px;
+    border-radius:999px;
+    border:1px solid var(--hair);
+    background:rgba(8,22,34,.55);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+  }
+  .tab{
+    flex:1 1 0;
+    min-height:42px;
+    padding:0 6px;
+    border:1px solid transparent;
+    border-radius:999px;
+    background:transparent;
+    color:var(--dim);
+    font-family:var(--sans);
+    font-size:13.5px;
+    font-weight:500;
+    letter-spacing:.01em;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+    white-space:nowrap;
+    transition:background .18s ease, color .18s ease, border-color .18s ease;
+  }
+  .tab:hover{color:var(--ivory)}
+  .tab:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+  .tab.active{
+    background:rgba(156,200,230,.18);
+    border-color:rgba(156,200,230,.72);
+    color:var(--ivory);
+  }
+  .tab[data-ver="la"].active{
+    background:rgba(233,197,128,.16);
+    border-color:rgba(233,197,128,.68);
+    color:#fdf3dc;
+  }
+  .tab[data-ver="la"]{color:#cdb98f}
+  .tab[data-ver="la"]:hover{color:#fdf3dc}
+
   /* ---- film ---- */
   .film{
     width:100%;
@@ -129,6 +173,7 @@
     box-shadow:0 22px 54px rgba(0,8,16,.6);
     background:#0a1a29;
   }
+  .tabs + .film{margin-top:12px}
   .film video{
     display:block;
     width:100%;
@@ -137,6 +182,19 @@
     object-fit:cover;
     background:#0a1a29;
   }
+  body[data-ver="la"]{
+    background:
+      radial-gradient(120% 45% at 50% 0%, rgba(150,96,44,.34) 0%, rgba(10,28,44,0) 62%),
+      linear-gradient(180deg,#15273a 0%, #101c2c 38%, var(--deep) 66%, var(--ink) 100%);
+  }
+  body[data-ver="la"] .hero{border-color:rgba(233,197,128,.35)}
+  body[data-ver="la"] .film{border-color:rgba(233,197,128,.35);background:#0b1522}
+  body[data-ver="la"] .film video{background:#0b1522}
+  body[data-ver="la"] .caption{color:#c9b891}
+  body[data-ver="la"] .save{border-color:rgba(233,197,128,.55)}
+  body[data-ver="la"] .save svg{stroke:var(--gold)}
+  body[data-ver="la"] .save.primary{background:rgba(233,197,128,.12);border-color:rgba(233,197,128,.75)}
+  body[data-ver="la"] .link2{color:var(--gold)}
   .caption{
     margin-top:12px;
     font-family:var(--rounded);
@@ -403,15 +461,16 @@
 
   /* ---- entrance ---- */
   @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-  .eyebrow,.rule,.date,.hero,.film,.actions,.foot{animation:rise .7s ease both}
+  .eyebrow,.rule,.date,.hero,.tabs,.film,.actions,.foot{animation:rise .7s ease both}
   .rule{animation-delay:.05s}
   .date{animation-delay:.1s}
   .hero{animation-delay:.14s}
-  .film{animation-delay:.2s}
-  .actions{animation-delay:.28s}
-  .foot{animation-delay:.36s}
+  .tabs{animation-delay:.2s}
+  .film{animation-delay:.24s}
+  .actions{animation-delay:.3s}
+  .foot{animation-delay:.38s}
   @media (prefers-reduced-motion:reduce){
-    .eyebrow,.rule,.date,.hero,.film,.actions,.foot{animation:none}
+    .eyebrow,.rule,.date,.hero,.tabs,.film,.actions,.foot{animation:none}
   }
   @media (max-width:360px){
     .page{padding-left:16px;padding-right:16px}
@@ -431,18 +490,23 @@
     <img src="og-hike.jpg?v=1" width="1200" height="630" alt="겨울 산행 셀카 — 세 사람이 함께 웃고 있다. 꿈꾸던 어른이 되었나요? 2026. 12. 27 고기동 겨울 산행">
   </section>
 
+  <div class="tabs" role="tablist" aria-label="영상 버전 선택">
+    <button class="tab active" type="button" role="tab" id="tab-wc" aria-selected="true" aria-controls="filmvideo" data-ver="wc">🎨 수채화 버전</button>
+    <button class="tab" type="button" role="tab" id="tab-la" aria-selected="false" aria-controls="filmvideo" data-ver="la">✨ 금빛 라인아트 버전</button>
+  </div>
+
   <section class="film" aria-label="가족 겨울 산행 뮤직비디오">
-    <video src="hike_v2_music.mp4?v=1" poster="poster.jpg?v=1" controls playsinline preload="metadata" aria-label="꿈꾸던 어른이 되었나요? 가족 겨울 산행 뮤직비디오 (60초)">이 브라우저는 영상을 재생할 수 없습니다. 아래 버튼으로 저장해 주세요.</video>
+    <video id="filmvideo" data-ver="wc" src="wc_music.mp4?v=2" poster="wc_poster.jpg?v=2" controls playsinline preload="metadata" aria-label="꿈꾸던 어른이 되었나요? 가족 겨울 산행 뮤직비디오 (59초)">이 브라우저는 영상을 재생할 수 없습니다. 아래 버튼으로 저장해 주세요.</video>
   </section>
-  <p class="caption">60초 뮤직비디오 · 하늘 더 푸르게 v2 보정</p>
+  <p class="caption" id="filmcap">59초 뮤직비디오 · 🎨 수채화 오프닝·엔딩 버전</p>
 
   <div class="actions">
-    <a class="save primary" href="hike_v2_silent.mp4?v=1" download="꿈꾸던_어른이_되었나요_무음본_v2.mp4">
+    <a class="save primary" id="dl-silent" href="wc_silent.mp4?v=2" download="꿈꾸던_어른이_되었나요_수채화_무음본.mp4">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg>
       <span>무음본 저장하기</span>
     </a>
-    <p class="note">릴스·쇼츠·틱톡·캡컷에서 머무르 정식 음원을 씌워 올리실 때 쓰는 버전이에요. (소리 없음 · 1080×1920 세로 · 60초)</p>
-    <a class="link2" href="hike_v2_music.mp4?v=1" download="꿈꾸던_어른이_되었나요_음원포함_v2.mp4">음원 포함 영상 저장 (720p)</a>
+    <p class="note" id="filmnote">릴스·쇼츠·틱톡·캡컷에서 머무르 정식 음원을 씌워 올리실 때 쓰는 버전이에요. (소리 없음 · 9:16 세로 · 59초 · 720p)</p>
+    <a class="link2" id="dl-music" href="wc_music.mp4?v=2" download="꿈꾸던_어른이_되었나요_수채화_음원포함.mp4">음원 포함 영상 저장 (720p)</a>
   </div>
 
   <div class="sec-head">
@@ -479,6 +543,70 @@
 
 <script>
 (function(){
+  /* ---- 수채화 / 금빛 라인아트 버전 전환 ---- */
+  var VERSIONS = {
+    wc: {
+      video: "wc_music.mp4?v=2",
+      poster: "wc_poster.jpg?v=2",
+      silentHref: "wc_silent.mp4?v=2",
+      silentFile: "꿈꾸던_어른이_되었나요_수채화_무음본.mp4",
+      musicHref: "wc_music.mp4?v=2",
+      musicFile: "꿈꾸던_어른이_되었나요_수채화_음원포함.mp4",
+      caption: "59초 뮤직비디오 · 🎨 수채화 오프닝·엔딩 버전",
+      label: "수채화 버전"
+    },
+    la: {
+      video: "la_music.mp4?v=2",
+      poster: "la_poster.jpg?v=2",
+      silentHref: "la_silent.mp4?v=2",
+      silentFile: "꿈꾸던_어른이_되었나요_금빛라인아트_무음본.mp4",
+      musicHref: "la_music.mp4?v=2",
+      musicFile: "꿈꾸던_어른이_되었나요_금빛라인아트_음원포함.mp4",
+      caption: "59초 뮤직비디오 · ✨ 금빛 라인아트 오프닝·엔딩 버전",
+      label: "금빛 라인아트 버전"
+    }
+  };
+  var fv = document.getElementById("filmvideo"),
+      tabs = Array.prototype.slice.call(document.querySelectorAll(".tab")),
+      dlSilent = document.getElementById("dl-silent"),
+      dlMusic = document.getElementById("dl-music"),
+      filmcap = document.getElementById("filmcap");
+  function setVersion(v){
+    var V = VERSIONS[v];
+    if (!V) return;
+    var wasPlaying = !fv.paused && !fv.ended;
+    tabs.forEach(function(b){
+      var on = b.getAttribute("data-ver") === v;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    document.body.setAttribute("data-ver", v);
+    if (fv.getAttribute("data-ver") === v) return;
+    fv.pause();
+    fv.setAttribute("data-ver", v);
+    fv.src = V.video;
+    fv.poster = V.poster;
+    fv.load();
+    dlSilent.href = V.silentHref;
+    dlSilent.setAttribute("download", V.silentFile);
+    dlMusic.href = V.musicHref;
+    dlMusic.setAttribute("download", V.musicFile);
+    filmcap.textContent = V.caption;
+    if (wasPlaying) { var p = fv.play(); if (p && p.catch) p.catch(function(){}); }
+  }
+  tabs.forEach(function(b){
+    b.addEventListener("click", function(){ setVersion(b.getAttribute("data-ver")); });
+    b.addEventListener("keydown", function(e){
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+        e.preventDefault();
+        var i = tabs.indexOf(b), n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+        n.focus(); setVersion(n.getAttribute("data-ver"));
+      }
+    });
+  });
+  if (location.hash === "#lineart") setVersion("la");
+
+  /* ---- 사진 10장 갤러리 + 라이트박스 ---- */
   var PHOTOS = [
     {id:"01", t:"t01.jpg", p:"p01.jpg", cap:"01 · 부부 숲길", file:"01_부부숲길.jpg", pos:"50% 62%"},
     {id:"02", t:"t02.jpg", p:"p02.jpg", cap:"02 · 셋이 손으로 별", file:"02_세분손별.jpg", pos:"50% 50%"},
