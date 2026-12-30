@@ -84,11 +84,11 @@ a{color:inherit}
 /* sunrise entrance: warm sky wash (z0) → crimson sun orb behind the ridge (z1) → blue mountains (z2) → content/photo (z3) */
 .sky-warm{position:absolute;inset:0;z-index:0;pointer-events:none;
   background:radial-gradient(62% 46% at var(--orb-x,50%) var(--orb-y,45%),rgba(240,146,92,.40) 0%,rgba(243,166,106,.24) 34%,rgba(246,190,140,.09) 58%,rgba(246,190,140,0) 78%);
-  animation:skyWarm 2.1s cubic-bezier(.3,.4,.3,1) both}
+  animation:skyWarm 2.1s cubic-bezier(.3,.4,.3,1) .14s both}
 @keyframes skyWarm{0%{opacity:0}45%{opacity:.45}100%{opacity:1}}
 .sun-orb{position:absolute;left:var(--orb-x,50%);top:var(--orb-y,45%);width:var(--orb-d,min(55vw,222px));height:var(--orb-d,min(55vw,222px));border-radius:50%;z-index:1;pointer-events:none;
   background:radial-gradient(circle at 50% 34%,#ee9a5c 0%,#e0754d 34%,#d45b3e 66%,#b23a2a 100%);
-  transform:translate(-50%,-50%);animation:orbRise 2s cubic-bezier(.22,1,.36,1) both}
+  transform:translate(-50%,-50%);animation:orbRise 2s cubic-bezier(.22,1,.36,1) .14s both}
 .sun-orb::before{content:"";position:absolute;inset:-170px;border-radius:50%;z-index:-1;pointer-events:none;
   background:radial-gradient(circle,rgba(232,132,72,.55) 0%,rgba(224,112,63,.34) 34%,rgba(224,112,63,.14) 55%,rgba(224,112,63,.045) 68%,rgba(224,112,63,0) 76%)}
 @keyframes orbRise{0%{transform:translate(-50%,-50%) translateY(var(--orb-rise,40vh)) scale(.96)}100%{transform:translate(-50%,-50%) translateY(0) scale(1)}}
@@ -159,6 +159,7 @@ a{color:inherit}
 .fin-quote{margin:8px 0 0;font:400 30px/1 var(--serif);color:#c98880;height:22px}
 .fin-msg{margin:8px 0 0;font:400 14.5px/1.88 var(--rounded);color:var(--ivory);letter-spacing:.01em}
 .fin-thanks{margin:12px 0 0;font:400 17px/1.6 var(--serif);color:#fff7ee;letter-spacing:.1em;text-indent:.1em}
+.fin-wish{margin:11px 0 0;font:400 clamp(13.5px,3.75vw,16px)/1.7 var(--serif);color:#f8e3d6;letter-spacing:.02em}
 .fin-bless{margin:14px 0 0;font:700 clamp(18px,4.9vw,24px)/1.42 var(--serif);color:#fff2e4;letter-spacing:.03em}
 .fin-sign{margin:8px 0 0;font:400 12.5px var(--serif);letter-spacing:.22em;text-indent:.22em;color:var(--rose)}
 .fin-btns{margin:14px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
@@ -259,6 +260,12 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
   .fin-inner{padding-top:18px}
   .fin-land{height:22svh}
   .stage.contain-on .tl-img{padding-top:98px;padding-bottom:156px}
+}
+@media (min-width:760px) and (max-height:860px){
+  .fin-land{height:14svh}
+  .fin-inner{padding-top:12px}
+  .fin-wish{margin-top:8px}
+  .fin-bless{margin-top:10px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -372,6 +379,7 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
       <p class="fin-quote" aria-hidden="true">“</p>
       <p class="fin-msg">올해는 큰 상도 받았고,<br>작은 아이, 큰 아이 모두 입시가 있었고<br>이뤄낸 일도 많은 감사한 한 해였습니다.</p>
       <p class="fin-thanks">덕분입니다. 감사합니다.</p>
+      <p class="fin-wish">새해에는 건강과 평안이 가득하시기를 기원합니다.</p>
       <p class="fin-bless">2027년 정미년,<br>새해 복 많이 받으세요.</p>
       <p class="fin-sign">장봉환 · 유희진 드림</p>
       <div class="fin-btns">
@@ -874,6 +882,7 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
     <p class="fin-quote" aria-hidden="true">“</p>
     <p class="fin-msg">올해는 큰 상도 받았고,<br>작은 아이, 큰 아이 모두 입시가 있었고<br>이뤄낸 일도 많은 감사한 한 해였습니다.</p>
     <p class="fin-thanks">덕분입니다. 감사합니다.</p>
+    <p class="fin-wish">새해에는 건강과 평안이 가득하시기를 기원합니다.</p>
     <p class="fin-bless">2027년 정미년,<br>새해 복 많이 받으세요.</p>
     <p class="fin-sign">장봉환 · 유희진 드림</p>
     <div class="fin-btns">
