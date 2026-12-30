@@ -94,6 +94,7 @@ a{color:inherit}
 @keyframes orbRise{0%{transform:translate(-50%,-50%) translateY(var(--orb-rise,40vh)) scale(.96)}100%{transform:translate(-50%,-50%) translateY(0) scale(1)}}
 .poster-land{position:absolute;left:0;right:0;bottom:0;height:46%;z-index:2;pointer-events:none;display:flex;justify-content:center}
 .poster-land svg{width:100%;max-width:none;height:100%;display:block;overflow:visible}
+.spark-layer{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none}
 .poster-inner{position:relative;z-index:3;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;
   padding:calc(env(safe-area-inset-top,0px) + clamp(24px,4.6vh,44px)) 20px calc(env(safe-area-inset-bottom,0px) + clamp(150px,21vh,190px))}
 .p-top{display:flex;flex-direction:column;align-items:center}
@@ -167,6 +168,7 @@ a{color:inherit}
 .fin-photo img{width:100%;aspect-ratio:1.16;object-fit:cover;object-position:50% 60%;background:#2a0203}
 .fin-quote{margin:8px 0 0;font:400 30px/1 var(--serif);color:#c98880;height:22px}
 .fin-msg{margin:8px 0 0;font:400 14.5px/1.88 var(--rounded);color:var(--ivory);letter-spacing:.01em}
+.fin-heart{margin:14px 0 0;font:400 clamp(14.5px,4vw,16px)/1.72 var(--serif);color:#fff7ee;letter-spacing:.03em}
 .fin-thanks{margin:12px 0 0;font:400 17px/1.6 var(--serif);color:#fff7ee;letter-spacing:.1em;text-indent:.1em}
 .fin-wish{margin:14px 0 0;font:400 clamp(13.5px,3.75vw,16px)/1.7 var(--serif);color:#f8e3d6;letter-spacing:.02em}
 .fin-bless{margin:8px 0 0;font:700 clamp(18px,4.9vw,24px)/1.42 var(--serif);color:#fff2e4;letter-spacing:.03em}
@@ -275,6 +277,7 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
   .fin-inner{padding-top:8px}
   .fin-photo{max-width:214px}
   .fin-msg{margin-top:5px}
+  .fin-heart{margin-top:8px}
   .fin-wish{margin-top:8px}
   .fin-bless{margin-top:2px}
   .fin-sign{margin-top:6px}
@@ -324,6 +327,7 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
 <g transform="translate(152,198) scale(0.76)"><ellipse cx="-10" cy="0" rx="9" ry="7" fill="#fdfbf7"/><ellipse cx="0" cy="-4" rx="10" ry="8" fill="#fdfbf7"/><ellipse cx="10" cy="0" rx="9" ry="7" fill="#fdfbf7"/><ellipse cx="0" cy="4" rx="9" ry="7" fill="#fdfbf7"/><ellipse cx="-5" cy="-8" rx="7" ry="6" fill="#fdfbf7"/><ellipse cx="6" cy="-7" rx="7" ry="6" fill="#fdfbf7"/><circle cx="15" cy="-6" r="5" fill="#3c3b3d"/><rect x="-9" y="6" width="2.6" height="8" fill="#3c3b3d"/><rect x="5" y="6" width="2.6" height="8" fill="#3c3b3d"/></g>
 <circle cx="66" cy="200" r="2" fill="#c05621" opacity=".55"/><circle cx="78" cy="206" r="1.5" fill="#c05621" opacity=".45"/><circle cx="56" cy="208" r="1.4" fill="#c05621" opacity=".4"/>
 </svg></div>
+    <canvas class="spark-layer" id="sparkLayer" aria-hidden="true"></canvas>
     <div class="poster-inner">
       <div class="p-top">
         <p class="p-eyebrow">2026 · DAY 1 — 365</p>
@@ -340,7 +344,7 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
         <p class="sun-cap"><span class="ico">▶</span>Play with Music</p>
         <div class="p-bot">
           <button class="btn-ghost" id="btnAlbumTop" type="button">↓ View All Photos</button>
-          <p class="p-note">DAY 1 — DAY 365 · 95 Photos</p>
+          <p class="p-note">DAY 1 — DAY 365 · 100 Photos</p>
           <nav class="langsw" aria-label="Language"><a href="../" hreflang="ko" lang="ko">KR</a><i>·</i><a href="./" class="on" hreflang="en" lang="en">EN</a><i>·</i><a href="../zh/" hreflang="zh" lang="zh">中文</a><i>·</i><a href="../ja/" hreflang="ja" lang="ja">日本語</a></nav>
         </div>
       </div>
@@ -353,7 +357,7 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
       <div class="tl-edge"><i id="tpFill"></i></div>
       <div class="tl-meta">
         <span class="tm-l">1 → 365</span>
-        <span class="tm-r"><b id="metaDay">DAY 001 / 365</b> · <span id="badgePct">0%</span> · <span id="hudCount">1 / 95 photos</span></span>
+        <span class="tm-r"><b id="metaDay">DAY 001 / 365</b> · <span id="badgePct">0%</span> · <span id="hudCount">1 / 100 photos</span></span>
       </div>
     </div>
     <div class="daycount" aria-hidden="true">
@@ -392,6 +396,7 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
       <figure class="fin-photo"><img src="../landing.jpg?v=2" alt="The two of us sitting across from each other by the window at Pungnim Dabang in Jeju"></figure>
       <p class="fin-quote" aria-hidden="true">“</p>
       <p class="fin-msg">This year was truly meaningful and full of gratitude.<br>We were honored with a major award, and both our daughter and son took their big college entrance exams.</p>
+      <p class="fin-heart">With a sincere heart,<br>we wish you to eat well, sleep well,<br>and wake to a “good morning.”<br>We have stayed by your side this year,<br>and in the new year we will stay with you,<br>with the same sincere heart.</p>
       <p class="fin-thanks">All of this was possible thanks to your warm support by our side.<br>Thank you from the bottom of our hearts.</p>
       <p class="fin-wish">Wishing you good health and peace in the year ahead.</p>
       <p class="fin-bless">Happy New Year 2027!</p>
@@ -432,578 +437,608 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
 <main id="album">
   <section class="album-top">
     <p class="kicker">DAY 1 — DAY 365</p>
-    <h2 class="album-h">2026, 95 Days Together</h2>
+    <h2 class="album-h">2026, 100 Days Together</h2>
     <p class="album-desc">Tap a photo to see it larger.<br>From DAY 1 to DAY 365, scroll slowly down.</p>
-    <nav class="jumps" aria-label="Jump to a date"><a href="#day-001">DAY 1</a><a href="#day-183">DAY 183</a><a href="#day-245">DAY 245</a><a href="#day-365">DAY 365</a><a href="#card">2027 Greeting</a></nav>
+    <nav class="jumps" aria-label="Jump to a date"><a href="#day-001">DAY 1</a><a href="#day-185">DAY 185</a><a href="#day-244">DAY 244</a><a href="#day-365">DAY 365</a><a href="#card">2027 Greeting</a></nav>
   </section>
   <div class="timeline">
 <div class="tl-item" id="day-001" data-lab="DAY 001 · 「2026, Ready, Set, Go!」 — opening the door to the new year">
 <figure class="card portrait" data-idx="0">
-<button class="ph" type="button" aria-label="View photo — DAY 001, 「2026, Ready, Set, Go!」 — opening the door to the new year"><span class="frame"><img src="../photos/01.jpg?v=4" width="765" height="1200" loading="lazy" decoding="async" alt="DAY 001 · 「2026, Ready, Set, Go!」 — opening the door to the new year"></span></button>
+<button class="ph" type="button" aria-label="View photo — DAY 001, 「2026, Ready, Set, Go!」 — opening the door to the new year"><span class="frame"><img src="../photos/01.jpg?v=5" width="765" height="1200" loading="lazy" decoding="async" alt="DAY 001 · 「2026, Ready, Set, Go!」 — opening the door to the new year"></span></button>
 <figcaption><span class="stamp">DAY 001</span><span class="when">2026. 01. 01</span><span class="cap">「2026, Ready, Set, Go!」 — opening the door to the new year</span></figcaption>
 </figure>
 </div>
 <div class="tl-item" id="day-005" data-lab="DAY 005 · Sky inside a heart, two kids in Santa scarves">
 <figure class="card tall" data-idx="1">
-<button class="ph" type="button" aria-label="View photo — DAY 005, Sky inside a heart, two kids in Santa scarves"><span class="frame"><img src="../photos/02.jpg?v=4" width="675" height="1200" loading="lazy" decoding="async" alt="DAY 005 · Sky inside a heart, two kids in Santa scarves"></span></button>
+<button class="ph" type="button" aria-label="View photo — DAY 005, Sky inside a heart, two kids in Santa scarves"><span class="frame"><img src="../photos/02.jpg?v=5" width="675" height="1200" loading="lazy" decoding="async" alt="DAY 005 · Sky inside a heart, two kids in Santa scarves"></span></button>
 <figcaption><span class="stamp">DAY 005</span><span class="when">2026. 01. 05</span><span class="cap">Sky inside a heart, two kids in Santa scarves</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-009" data-lab="DAY 009 · Today&#x27;s face at the counter">
+<div class="tl-item" id="day-008" data-lab="DAY 008 · Today&#x27;s face at the counter">
 <figure class="card land" data-idx="2">
-<button class="ph" type="button" aria-label="View photo — DAY 009, Today&#x27;s face at the counter"><span class="frame"><img src="../photos/03.jpg?v=4" width="1200" height="554" loading="lazy" decoding="async" alt="DAY 009 · Today&#x27;s face at the counter"></span></button>
-<figcaption><span class="stamp">DAY 009</span><span class="when">2026. 01. 09</span><span class="cap">Today&#x27;s face at the counter</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 008, Today&#x27;s face at the counter"><span class="frame"><img src="../photos/03.jpg?v=5" width="1200" height="554" loading="lazy" decoding="async" alt="DAY 008 · Today&#x27;s face at the counter"></span></button>
+<figcaption><span class="stamp">DAY 008</span><span class="when">2026. 01. 08</span><span class="cap">Today&#x27;s face at the counter</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-013" data-lab="DAY 013 · A birthday party beneath heart balloons">
+<div class="tl-item" id="day-012" data-lab="DAY 012 · A birthday party beneath heart balloons">
 <figure class="card portrait" data-idx="3">
-<button class="ph" type="button" aria-label="View photo — DAY 013, A birthday party beneath heart balloons"><span class="frame"><img src="../photos/04.jpg?v=4" width="1200" height="1078" loading="lazy" decoding="async" alt="DAY 013 · A birthday party beneath heart balloons"></span></button>
-<figcaption><span class="stamp">DAY 013</span><span class="when">2026. 01. 13</span><span class="cap">A birthday party beneath heart balloons</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 012, A birthday party beneath heart balloons"><span class="frame"><img src="../photos/04.jpg?v=5" width="1200" height="1078" loading="lazy" decoding="async" alt="DAY 012 · A birthday party beneath heart balloons"></span></button>
+<figcaption><span class="stamp">DAY 012</span><span class="when">2026. 01. 12</span><span class="cap">A birthday party beneath heart balloons</span></figcaption>
 </figure>
 </div>
 <div class="tl-item" id="day-016" data-lab="DAY 016 · 「BETTER ME」 in front of the mirror">
 <figure class="card tall" data-idx="4">
-<button class="ph" type="button" aria-label="View photo — DAY 016, 「BETTER ME」 in front of the mirror"><span class="frame"><img src="../photos/05.jpg?v=4" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 016 · 「BETTER ME」 in front of the mirror"></span></button>
+<button class="ph" type="button" aria-label="View photo — DAY 016, 「BETTER ME」 in front of the mirror"><span class="frame"><img src="../photos/05.jpg?v=5" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 016 · 「BETTER ME」 in front of the mirror"></span></button>
 <figcaption><span class="stamp">DAY 016</span><span class="when">2026. 01. 16</span><span class="cap">「BETTER ME」 in front of the mirror</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-020" data-lab="DAY 020 · Woojin in his school uniform, flashing a V">
+<div class="tl-item" id="day-019" data-lab="DAY 019 · Woojin in his school uniform, flashing a V">
 <figure class="card portrait" data-idx="5">
-<button class="ph" type="button" aria-label="View photo — DAY 020, Woojin in his school uniform, flashing a V"><span class="frame"><img src="../photos/06.jpg?v=4" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 020 · Woojin in his school uniform, flashing a V"></span></button>
-<figcaption><span class="stamp">DAY 020</span><span class="when">2026. 01. 20</span><span class="cap">Woojin in his school uniform, flashing a V</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 019, Woojin in his school uniform, flashing a V"><span class="frame"><img src="../photos/06.jpg?v=5" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 019 · Woojin in his school uniform, flashing a V"></span></button>
+<figcaption><span class="stamp">DAY 019</span><span class="when">2026. 01. 19</span><span class="cap">Woojin in his school uniform, flashing a V</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-024" data-lab="DAY 024 · 「AMUSING」 the two of us in a pink mirror">
+<div class="tl-item" id="day-023" data-lab="DAY 023 · 「AMUSING」 the two of us in a pink mirror">
 <figure class="card tall" data-idx="6">
-<button class="ph" type="button" aria-label="View photo — DAY 024, 「AMUSING」 the two of us in a pink mirror"><span class="frame"><img src="../photos/07.jpg?v=4" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 024 · 「AMUSING」 the two of us in a pink mirror"></span></button>
-<figcaption><span class="stamp">DAY 024</span><span class="when">2026. 01. 24</span><span class="cap">「AMUSING」 the two of us in a pink mirror</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 023, 「AMUSING」 the two of us in a pink mirror"><span class="frame"><img src="../photos/07.jpg?v=5" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 023 · 「AMUSING」 the two of us in a pink mirror"></span></button>
+<figcaption><span class="stamp">DAY 023</span><span class="when">2026. 01. 23</span><span class="cap">「AMUSING」 the two of us in a pink mirror</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-028" data-lab="DAY 028 · The Good Morning Pet desk, with our mascot">
+<div class="tl-item" id="day-027" data-lab="DAY 027 · The Good Morning Pet desk, with our mascot">
 <figure class="card tall" data-idx="7">
-<button class="ph" type="button" aria-label="View photo — DAY 028, The Good Morning Pet desk, with our mascot"><span class="frame"><img src="../photos/08.jpg?v=4" width="675" height="1200" loading="lazy" decoding="async" alt="DAY 028 · The Good Morning Pet desk, with our mascot"></span></button>
-<figcaption><span class="stamp">DAY 028</span><span class="when">2026. 01. 28</span><span class="cap">The Good Morning Pet desk, with our mascot</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 027, The Good Morning Pet desk, with our mascot"><span class="frame"><img src="../photos/08.jpg?v=5" width="675" height="1200" loading="lazy" decoding="async" alt="DAY 027 · The Good Morning Pet desk, with our mascot"></span></button>
+<figcaption><span class="stamp">DAY 027</span><span class="when">2026. 01. 27</span><span class="cap">The Good Morning Pet desk, with our mascot</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-032" data-lab="DAY 032 · Under the eaves of a hanok, side by side">
+<div class="tl-item" id="day-030" data-lab="DAY 030 · Under the eaves of a hanok, side by side">
 <figure class="card portrait" data-idx="8">
-<button class="ph" type="button" aria-label="View photo — DAY 032, Under the eaves of a hanok, side by side"><span class="frame"><img src="../photos/09.jpg?v=4" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 032 · Under the eaves of a hanok, side by side"></span></button>
-<figcaption><span class="stamp">DAY 032</span><span class="when">2026. 02. 01</span><span class="cap">Under the eaves of a hanok, side by side</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 030, Under the eaves of a hanok, side by side"><span class="frame"><img src="../photos/09.jpg?v=5" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 030 · Under the eaves of a hanok, side by side"></span></button>
+<figcaption><span class="stamp">DAY 030</span><span class="when">2026. 01. 30</span><span class="cap">Under the eaves of a hanok, side by side</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-036" data-lab="DAY 036 · At a café, gathered around">
+<div class="tl-item" id="day-034" data-lab="DAY 034 · At a café, gathered around">
 <figure class="card portrait" data-idx="9">
-<button class="ph" type="button" aria-label="View photo — DAY 036, At a café, gathered around"><span class="frame"><img src="../photos/10.jpg?v=4" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 036 · At a café, gathered around"></span></button>
-<figcaption><span class="stamp">DAY 036</span><span class="when">2026. 02. 05</span><span class="cap">At a café, gathered around</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 034, At a café, gathered around"><span class="frame"><img src="../photos/10.jpg?v=5" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 034 · At a café, gathered around"></span></button>
+<figcaption><span class="stamp">DAY 034</span><span class="when">2026. 02. 03</span><span class="cap">At a café, gathered around</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-040" data-lab="DAY 040 · Waving a white cloth in the open field">
+<div class="tl-item" id="day-038" data-lab="DAY 038 · Waving a white cloth in the open field">
 <figure class="card land" data-idx="10">
-<button class="ph" type="button" aria-label="View photo — DAY 040, Waving a white cloth in the open field"><span class="frame"><img src="../photos/11.jpg?v=4" width="1200" height="800" loading="lazy" decoding="async" alt="DAY 040 · Waving a white cloth in the open field"></span></button>
-<figcaption><span class="stamp">DAY 040</span><span class="when">2026. 02. 09</span><span class="cap">Waving a white cloth in the open field</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 038, Waving a white cloth in the open field"><span class="frame"><img src="../photos/11.jpg?v=5" width="1200" height="800" loading="lazy" decoding="async" alt="DAY 038 · Waving a white cloth in the open field"></span></button>
+<figcaption><span class="stamp">DAY 038</span><span class="when">2026. 02. 07</span><span class="cap">Waving a white cloth in the open field</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-044" data-lab="DAY 044 · Family photo — the whole family, one frame">
+<div class="tl-item" id="day-041" data-lab="DAY 041 · Family photo — the whole family, one frame">
 <figure class="card portrait" data-idx="11">
-<button class="ph" type="button" aria-label="View photo — DAY 044, Family photo — the whole family, one frame"><span class="frame"><img src="../photos/12.jpg?v=4" width="800" height="1200" loading="lazy" decoding="async" alt="DAY 044 · Family photo — the whole family, one frame"></span></button>
-<figcaption><span class="stamp">DAY 044</span><span class="when">2026. 02. 13</span><span class="cap">Family photo — the whole family, one frame</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 041, Family photo — the whole family, one frame"><span class="frame"><img src="../photos/12.jpg?v=5" width="800" height="1200" loading="lazy" decoding="async" alt="DAY 041 · Family photo — the whole family, one frame"></span></button>
+<figcaption><span class="stamp">DAY 041</span><span class="when">2026. 02. 10</span><span class="cap">Family photo — the whole family, one frame</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-047" data-lab="DAY 047 · A bouquet in hand, walking hand in hand">
+<div class="tl-item" id="day-045" data-lab="DAY 045 · A bouquet in hand, walking hand in hand">
 <figure class="card land" data-idx="12">
-<button class="ph" type="button" aria-label="View photo — DAY 047, A bouquet in hand, walking hand in hand"><span class="frame"><img src="../photos/13.jpg?v=4" width="1200" height="800" loading="lazy" decoding="async" alt="DAY 047 · A bouquet in hand, walking hand in hand"></span></button>
-<figcaption><span class="stamp">DAY 047</span><span class="when">2026. 02. 16</span><span class="cap">A bouquet in hand, walking hand in hand</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 045, A bouquet in hand, walking hand in hand"><span class="frame"><img src="../photos/13.jpg?v=5" width="1200" height="800" loading="lazy" decoding="async" alt="DAY 045 · A bouquet in hand, walking hand in hand"></span></button>
+<figcaption><span class="stamp">DAY 045</span><span class="when">2026. 02. 14</span><span class="cap">A bouquet in hand, walking hand in hand</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-051" data-lab="DAY 051 · 「Noble」, feet in the water, a finger heart">
+<div class="tl-item" id="day-049" data-lab="DAY 049 · 「Noble」, feet in the water, a finger heart">
 <figure class="card portrait" data-idx="13">
-<button class="ph" type="button" aria-label="View photo — DAY 051, 「Noble」, feet in the water, a finger heart"><span class="frame"><img src="../photos/14.jpg?v=4" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 051 · 「Noble」, feet in the water, a finger heart"></span></button>
-<figcaption><span class="stamp">DAY 051</span><span class="when">2026. 02. 20</span><span class="cap">「Noble」, feet in the water, a finger heart</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 049, 「Noble」, feet in the water, a finger heart"><span class="frame"><img src="../photos/14.jpg?v=5" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 049 · 「Noble」, feet in the water, a finger heart"></span></button>
+<figcaption><span class="stamp">DAY 049</span><span class="when">2026. 02. 18</span><span class="cap">「Noble」, feet in the water, a finger heart</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-055" data-lab="DAY 055 · Superhero Dad — happy birthday">
+<div class="tl-item" id="day-052" data-lab="DAY 052 · Superhero Dad — happy birthday">
 <figure class="card portrait" data-idx="14">
-<button class="ph" type="button" aria-label="View photo — DAY 055, Superhero Dad — happy birthday"><span class="frame"><img src="../photos/15.jpg?v=4" width="716" height="1000" loading="lazy" decoding="async" alt="DAY 055 · Superhero Dad — happy birthday"></span></button>
-<figcaption><span class="stamp">DAY 055</span><span class="when">2026. 02. 24</span><span class="cap">Superhero Dad — happy birthday</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 052, Superhero Dad — happy birthday"><span class="frame"><img src="../photos/15.jpg?v=5" width="716" height="1000" loading="lazy" decoding="async" alt="DAY 052 · Superhero Dad — happy birthday"></span></button>
+<figcaption><span class="stamp">DAY 052</span><span class="when">2026. 02. 21</span><span class="cap">Superhero Dad — happy birthday</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-059" data-lab="DAY 059 · 「Happy HEEJIN Day」">
+<div class="tl-item" id="day-056" data-lab="DAY 056 · 「Happy HEEJIN Day」">
 <figure class="card portrait" data-idx="15">
-<button class="ph" type="button" aria-label="View photo — DAY 059, 「Happy HEEJIN Day」"><span class="frame"><img src="../photos/16.jpg?v=4" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 059 · 「Happy HEEJIN Day」"></span></button>
-<figcaption><span class="stamp">DAY 059</span><span class="when">2026. 02. 28</span><span class="cap">「Happy HEEJIN Day」</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 056, 「Happy HEEJIN Day」"><span class="frame"><img src="../photos/16.jpg?v=5" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 056 · 「Happy HEEJIN Day」"></span></button>
+<figcaption><span class="stamp">DAY 056</span><span class="when">2026. 02. 25</span><span class="cap">「Happy HEEJIN Day」</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-063" data-lab="DAY 063 · Heart balloons and a bouquet — a day to celebrate">
+<div class="tl-item" id="day-060" data-lab="DAY 060 · Heart balloons and a bouquet — a day to celebrate">
 <figure class="card portrait" data-idx="16">
-<button class="ph" type="button" aria-label="View photo — DAY 063, Heart balloons and a bouquet — a day to celebrate"><span class="frame"><img src="../photos/17.jpg?v=4" width="1200" height="1108" loading="lazy" decoding="async" alt="DAY 063 · Heart balloons and a bouquet — a day to celebrate"></span></button>
-<figcaption><span class="stamp">DAY 063</span><span class="when">2026. 03. 04</span><span class="cap">Heart balloons and a bouquet — a day to celebrate</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 060, Heart balloons and a bouquet — a day to celebrate"><span class="frame"><img src="../photos/17.jpg?v=5" width="1200" height="1108" loading="lazy" decoding="async" alt="DAY 060 · Heart balloons and a bouquet — a day to celebrate"></span></button>
+<figcaption><span class="stamp">DAY 060</span><span class="when">2026. 03. 01</span><span class="cap">Heart balloons and a bouquet — a day to celebrate</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-067" data-lab="DAY 067 · A day of the director in his white coat">
+<div class="tl-item" id="day-064" data-lab="DAY 064 · A day of the director in his white coat">
 <figure class="card tall" data-idx="17">
-<button class="ph" type="button" aria-label="View photo — DAY 067, A day of the director in his white coat"><span class="frame"><img src="../photos/18.jpg?v=4" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 067 · A day of the director in his white coat"></span></button>
-<figcaption><span class="stamp">DAY 067</span><span class="when">2026. 03. 08</span><span class="cap">A day of the director in his white coat</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 064, A day of the director in his white coat"><span class="frame"><img src="../photos/18.jpg?v=5" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 064 · A day of the director in his white coat"></span></button>
+<figcaption><span class="stamp">DAY 064</span><span class="when">2026. 03. 05</span><span class="cap">A day of the director in his white coat</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-071" data-lab="DAY 071 · In the operating room, the director at work">
+<div class="tl-item" id="day-067" data-lab="DAY 067 · In the operating room, the director at work">
 <figure class="card portrait" data-idx="18">
-<button class="ph" type="button" aria-label="View photo — DAY 071, In the operating room, the director at work"><span class="frame"><img src="../photos/19.jpg?v=4" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 071 · In the operating room, the director at work"></span></button>
-<figcaption><span class="stamp">DAY 071</span><span class="when">2026. 03. 12</span><span class="cap">In the operating room, the director at work</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 067, In the operating room, the director at work"><span class="frame"><img src="../photos/19.jpg?v=5" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 067 · In the operating room, the director at work"></span></button>
+<figcaption><span class="stamp">DAY 067</span><span class="when">2026. 03. 08</span><span class="cap">In the operating room, the director at work</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-075" data-lab="DAY 075 · On the railway tracks, in school uniform">
+<div class="tl-item" id="day-071" data-lab="DAY 071 · On the railway tracks, in school uniform">
 <figure class="card land" data-idx="19">
-<button class="ph" type="button" aria-label="View photo — DAY 075, On the railway tracks, in school uniform"><span class="frame"><img src="../photos/20.jpg?v=4" width="1200" height="800" loading="lazy" decoding="async" alt="DAY 075 · On the railway tracks, in school uniform"></span></button>
-<figcaption><span class="stamp">DAY 075</span><span class="when">2026. 03. 16</span><span class="cap">On the railway tracks, in school uniform</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 071, On the railway tracks, in school uniform"><span class="frame"><img src="../photos/20.jpg?v=5" width="1200" height="800" loading="lazy" decoding="async" alt="DAY 071 · On the railway tracks, in school uniform"></span></button>
+<figcaption><span class="stamp">DAY 071</span><span class="when">2026. 03. 12</span><span class="cap">On the railway tracks, in school uniform</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-078" data-lab="DAY 078 · At a Japanese restaurant, a table full">
+<div class="tl-item" id="day-075" data-lab="DAY 075 · At a Japanese restaurant, a table full">
 <figure class="card portrait" data-idx="20">
-<button class="ph" type="button" aria-label="View photo — DAY 078, At a Japanese restaurant, a table full"><span class="frame"><img src="../photos/21.jpg?v=4" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 078 · At a Japanese restaurant, a table full"></span></button>
-<figcaption><span class="stamp">DAY 078</span><span class="when">2026. 03. 19</span><span class="cap">At a Japanese restaurant, a table full</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 075, At a Japanese restaurant, a table full"><span class="frame"><img src="../photos/21.jpg?v=5" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 075 · At a Japanese restaurant, a table full"></span></button>
+<figcaption><span class="stamp">DAY 075</span><span class="when">2026. 03. 16</span><span class="cap">At a Japanese restaurant, a table full</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-082" data-lab="DAY 082 · Three of us in front of a giant cat">
+<div class="tl-item" id="day-078" data-lab="DAY 078 · Three of us in front of a giant cat">
 <figure class="card tall" data-idx="21">
-<button class="ph" type="button" aria-label="View photo — DAY 082, Three of us in front of a giant cat"><span class="frame"><img src="../photos/22.jpg?v=4" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 082 · Three of us in front of a giant cat"></span></button>
-<figcaption><span class="stamp">DAY 082</span><span class="when">2026. 03. 23</span><span class="cap">Three of us in front of a giant cat</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 078, Three of us in front of a giant cat"><span class="frame"><img src="../photos/22.jpg?v=5" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 078 · Three of us in front of a giant cat"></span></button>
+<figcaption><span class="stamp">DAY 078</span><span class="when">2026. 03. 19</span><span class="cap">Three of us in front of a giant cat</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-086" data-lab="DAY 086 · In the dark, leaning on each other">
+<div class="tl-item" id="day-082" data-lab="DAY 082 · In the dark, leaning on each other">
 <figure class="card portrait" data-idx="22">
-<button class="ph" type="button" aria-label="View photo — DAY 086, In the dark, leaning on each other"><span class="frame"><img src="../photos/23.jpg?v=4" width="994" height="1200" loading="lazy" decoding="async" alt="DAY 086 · In the dark, leaning on each other"></span></button>
-<figcaption><span class="stamp">DAY 086</span><span class="when">2026. 03. 27</span><span class="cap">In the dark, leaning on each other</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 082, In the dark, leaning on each other"><span class="frame"><img src="../photos/23.jpg?v=5" width="994" height="1200" loading="lazy" decoding="async" alt="DAY 082 · In the dark, leaning on each other"></span></button>
+<figcaption><span class="stamp">DAY 082</span><span class="when">2026. 03. 23</span><span class="cap">In the dark, leaning on each other</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-090" data-lab="DAY 090 · International Exchange Program — with veterinarians of the world">
+<div class="tl-item" id="day-086" data-lab="DAY 086 · International Exchange Program — with veterinarians of the world">
 <figure class="card portrait" data-idx="23">
-<button class="ph" type="button" aria-label="View photo — DAY 090, International Exchange Program — with veterinarians of the world"><span class="frame"><img src="../photos/24.jpg?v=4" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 090 · International Exchange Program — with veterinarians of the world"></span></button>
-<figcaption><span class="stamp">DAY 090</span><span class="when">2026. 03. 31</span><span class="cap">International Exchange Program — with veterinarians of the world</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 086, International Exchange Program — with veterinarians of the world"><span class="frame"><img src="../photos/24.jpg?v=5" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 086 · International Exchange Program — with veterinarians of the world"></span></button>
+<figcaption><span class="stamp">DAY 086</span><span class="when">2026. 03. 27</span><span class="cap">International Exchange Program — with veterinarians of the world</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-094" data-lab="DAY 094 · A single red rose, in the studio">
+<div class="tl-item" id="day-089" data-lab="DAY 089 · A single red rose, in the studio">
 <figure class="card portrait" data-idx="24">
-<button class="ph" type="button" aria-label="View photo — DAY 094, A single red rose, in the studio"><span class="frame"><img src="../photos/25.jpg?v=4" width="800" height="1200" loading="lazy" decoding="async" alt="DAY 094 · A single red rose, in the studio"></span></button>
-<figcaption><span class="stamp">DAY 094</span><span class="when">2026. 04. 04</span><span class="cap">A single red rose, in the studio</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 089, A single red rose, in the studio"><span class="frame"><img src="../photos/25.jpg?v=5" width="800" height="1200" loading="lazy" decoding="async" alt="DAY 089 · A single red rose, in the studio"></span></button>
+<figcaption><span class="stamp">DAY 089</span><span class="when">2026. 03. 30</span><span class="cap">A single red rose, in the studio</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-098" data-lab="DAY 098 · Family photo — the four of us and two dogs on black">
+<div class="tl-item" id="day-093" data-lab="DAY 093 · Family photo — the four of us and two dogs on black">
 <figure class="card portrait" data-idx="25">
-<button class="ph" type="button" aria-label="View photo — DAY 098, Family photo — the four of us and two dogs on black"><span class="frame"><img src="../photos/26.jpg?v=4" width="750" height="1200" loading="lazy" decoding="async" alt="DAY 098 · Family photo — the four of us and two dogs on black"></span></button>
-<figcaption><span class="stamp">DAY 098</span><span class="when">2026. 04. 08</span><span class="cap">Family photo — the four of us and two dogs on black</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 093, Family photo — the four of us and two dogs on black"><span class="frame"><img src="../photos/26.jpg?v=5" width="750" height="1200" loading="lazy" decoding="async" alt="DAY 093 · Family photo — the four of us and two dogs on black"></span></button>
+<figcaption><span class="stamp">DAY 093</span><span class="when">2026. 04. 03</span><span class="cap">Family photo — the four of us and two dogs on black</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-102" data-lab="DAY 102 · A glowing smile in black and white">
+<div class="tl-item" id="day-097" data-lab="DAY 097 · A glowing smile in black and white">
 <figure class="card portrait" data-idx="26">
-<button class="ph" type="button" aria-label="View photo — DAY 102, A glowing smile in black and white"><span class="frame"><img src="../photos/27.jpg?v=4" width="800" height="1200" loading="lazy" decoding="async" alt="DAY 102 · A glowing smile in black and white"></span></button>
-<figcaption><span class="stamp">DAY 102</span><span class="when">2026. 04. 12</span><span class="cap">A glowing smile in black and white</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 097, A glowing smile in black and white"><span class="frame"><img src="../photos/27.jpg?v=5" width="800" height="1200" loading="lazy" decoding="async" alt="DAY 097 · A glowing smile in black and white"></span></button>
+<figcaption><span class="stamp">DAY 097</span><span class="when">2026. 04. 07</span><span class="cap">A glowing smile in black and white</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-106" data-lab="DAY 106 · Still ourselves in front of the camera">
+<div class="tl-item" id="day-100" data-lab="DAY 100 · Still ourselves in front of the camera">
 <figure class="card land" data-idx="27">
-<button class="ph" type="button" aria-label="View photo — DAY 106, Still ourselves in front of the camera"><span class="frame"><img src="../photos/28.jpg?v=4" width="1200" height="675" loading="lazy" decoding="async" alt="DAY 106 · Still ourselves in front of the camera"></span></button>
-<figcaption><span class="stamp">DAY 106</span><span class="when">2026. 04. 16</span><span class="cap">Still ourselves in front of the camera</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 100, Still ourselves in front of the camera"><span class="frame"><img src="../photos/28.jpg?v=5" width="1200" height="675" loading="lazy" decoding="async" alt="DAY 100 · Still ourselves in front of the camera"></span></button>
+<figcaption><span class="stamp">DAY 100</span><span class="when">2026. 04. 10</span><span class="cap">Still ourselves in front of the camera</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-109" data-lab="DAY 109 · Navy suit and black dress">
+<div class="tl-item" id="day-104" data-lab="DAY 104 · Navy suit and black dress">
 <figure class="card portrait" data-idx="28">
-<button class="ph" type="button" aria-label="View photo — DAY 109, Navy suit and black dress"><span class="frame"><img src="../photos/29.jpg?v=4" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 109 · Navy suit and black dress"></span></button>
-<figcaption><span class="stamp">DAY 109</span><span class="when">2026. 04. 19</span><span class="cap">Navy suit and black dress</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 104, Navy suit and black dress"><span class="frame"><img src="../photos/29.jpg?v=5" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 104 · Navy suit and black dress"></span></button>
+<figcaption><span class="stamp">DAY 104</span><span class="when">2026. 04. 14</span><span class="cap">Navy suit and black dress</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-113" data-lab="DAY 113 · A foot-soak date, finger hearts">
+<div class="tl-item" id="day-108" data-lab="DAY 108 · A foot-soak date, finger hearts">
 <figure class="card portrait" data-idx="29">
-<button class="ph" type="button" aria-label="View photo — DAY 113, A foot-soak date, finger hearts"><span class="frame"><img src="../photos/30.jpg?v=4" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 113 · A foot-soak date, finger hearts"></span></button>
-<figcaption><span class="stamp">DAY 113</span><span class="when">2026. 04. 23</span><span class="cap">A foot-soak date, finger hearts</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 108, A foot-soak date, finger hearts"><span class="frame"><img src="../photos/30.jpg?v=5" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 108 · A foot-soak date, finger hearts"></span></button>
+<figcaption><span class="stamp">DAY 108</span><span class="when">2026. 04. 18</span><span class="cap">A foot-soak date, finger hearts</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-117" data-lab="DAY 117 · Singing bowl meditation beneath a round lamp">
+<div class="tl-item" id="day-111" data-lab="DAY 111 · Singing bowl meditation beneath a round lamp">
 <figure class="card tall" data-idx="30">
-<button class="ph" type="button" aria-label="View photo — DAY 117, Singing bowl meditation beneath a round lamp"><span class="frame"><img src="../photos/31.jpg?v=4" width="642" height="1200" loading="lazy" decoding="async" alt="DAY 117 · Singing bowl meditation beneath a round lamp"></span></button>
-<figcaption><span class="stamp">DAY 117</span><span class="when">2026. 04. 27</span><span class="cap">Singing bowl meditation beneath a round lamp</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 111, Singing bowl meditation beneath a round lamp"><span class="frame"><img src="../photos/31.jpg?v=5" width="642" height="1200" loading="lazy" decoding="async" alt="DAY 111 · Singing bowl meditation beneath a round lamp"></span></button>
+<figcaption><span class="stamp">DAY 111</span><span class="when">2026. 04. 21</span><span class="cap">Singing bowl meditation beneath a round lamp</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-121" data-lab="DAY 121 · In front of the open operating room, with the standee">
+<div class="tl-item" id="day-115" data-lab="DAY 115 · In front of the open operating room, with the standee">
 <figure class="card portrait" data-idx="31">
-<button class="ph" type="button" aria-label="View photo — DAY 121, In front of the open operating room, with the standee"><span class="frame"><img src="../photos/32.jpg?v=4" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 121 · In front of the open operating room, with the standee"></span></button>
-<figcaption><span class="stamp">DAY 121</span><span class="when">2026. 11 · Open OR</span><span class="cap">In front of the open operating room, with the standee</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 115, In front of the open operating room, with the standee"><span class="frame"><img src="../photos/32.jpg?v=5" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 115 · In front of the open operating room, with the standee"></span></button>
+<figcaption><span class="stamp">DAY 115</span><span class="when">2026. 11 · Open OR</span><span class="cap">In front of the open operating room, with the standee</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-125" data-lab="DAY 125 · Crown on, birthday cake">
+<div class="tl-item" id="day-119" data-lab="DAY 119 · Crown on, birthday cake">
 <figure class="card portrait" data-idx="32">
-<button class="ph" type="button" aria-label="View photo — DAY 125, Crown on, birthday cake"><span class="frame"><img src="../photos/33.jpg?v=4" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 125 · Crown on, birthday cake"></span></button>
-<figcaption><span class="stamp">DAY 125</span><span class="when">2026. 05. 05</span><span class="cap">Crown on, birthday cake</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 119, Crown on, birthday cake"><span class="frame"><img src="../photos/33.jpg?v=5" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 119 · Crown on, birthday cake"></span></button>
+<figcaption><span class="stamp">DAY 119</span><span class="when">2026. 04. 29</span><span class="cap">Crown on, birthday cake</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-129" data-lab="DAY 129 · Same spot, hands held, one photo">
+<div class="tl-item" id="day-122" data-lab="DAY 122 · Same spot, hands held, one photo">
 <figure class="card tall" data-idx="33">
-<button class="ph" type="button" aria-label="View photo — DAY 129, Same spot, hands held, one photo"><span class="frame"><img src="../photos/34.jpg?v=4" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 129 · Same spot, hands held, one photo"></span></button>
-<figcaption><span class="stamp">DAY 129</span><span class="when">2026. 05. 09</span><span class="cap">Same spot, hands held, one photo</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 122, Same spot, hands held, one photo"><span class="frame"><img src="../photos/34.jpg?v=5" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 122 · Same spot, hands held, one photo"></span></button>
+<figcaption><span class="stamp">DAY 122</span><span class="when">2026. 05. 02</span><span class="cap">Same spot, hands held, one photo</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-133" data-lab="DAY 133 · 20th anniversary of opening — untying the red ribbon">
+<div class="tl-item" id="day-126" data-lab="DAY 126 · 20th anniversary of opening — untying the red ribbon">
 <figure class="card portrait" data-idx="34">
-<button class="ph" type="button" aria-label="View photo — DAY 133, 20th anniversary of opening — untying the red ribbon"><span class="frame"><img src="../photos/35.jpg?v=4" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 133 · 20th anniversary of opening — untying the red ribbon"></span></button>
-<figcaption><span class="stamp">DAY 133</span><span class="when">2026. 05. 13</span><span class="cap">20th anniversary of opening — untying the red ribbon</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 126, 20th anniversary of opening — untying the red ribbon"><span class="frame"><img src="../photos/35.jpg?v=5" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 126 · 20th anniversary of opening — untying the red ribbon"></span></button>
+<figcaption><span class="stamp">DAY 126</span><span class="when">2026. 05. 06</span><span class="cap">20th anniversary of opening — untying the red ribbon</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-137" data-lab="DAY 137 · In front of 「Best Practice for a One-Doctor Clinic」">
-<figure class="card portrait" data-idx="35">
-<button class="ph" type="button" aria-label="View photo — DAY 137, In front of 「Best Practice for a One-Doctor Clinic」"><span class="frame"><img src="../photos/36.jpg?v=4" width="1200" height="895" loading="lazy" decoding="async" alt="DAY 137 · In front of 「Best Practice for a One-Doctor Clinic」"></span></button>
-<figcaption><span class="stamp">DAY 137</span><span class="when">2026. 05. 17</span><span class="cap">In front of 「Best Practice for a One-Doctor Clinic」</span></figcaption>
+<div class="tl-item" id="day-130" data-lab="DAY 130 · Mother in hanbok with our daughter">
+<figure class="card tall" data-idx="35">
+<button class="ph" type="button" aria-label="View photo — DAY 130, Mother in hanbok with our daughter"><span class="frame"><img src="../photos/36.jpg?v=5" width="551" height="1200" loading="lazy" decoding="async" alt="DAY 130 · Mother in hanbok with our daughter"></span></button>
+<figcaption><span class="stamp">DAY 130</span><span class="when">2026. 05. 10</span><span class="cap">Mother in hanbok with our daughter</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-140" data-lab="DAY 140 · A walk with the two kids on the neighborhood hill">
-<figure class="card tall" data-idx="36">
-<button class="ph" type="button" aria-label="View photo — DAY 140, A walk with the two kids on the neighborhood hill"><span class="frame"><img src="../photos/37.jpg?v=4" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 140 · A walk with the two kids on the neighborhood hill"></span></button>
-<figcaption><span class="stamp">DAY 140</span><span class="when">2026. 05. 20</span><span class="cap">A walk with the two kids on the neighborhood hill</span></figcaption>
+<div class="tl-item" id="day-133" data-lab="DAY 133 · In front of 「Best Practice for a One-Doctor Clinic」">
+<figure class="card portrait" data-idx="36">
+<button class="ph" type="button" aria-label="View photo — DAY 133, In front of 「Best Practice for a One-Doctor Clinic」"><span class="frame"><img src="../photos/37.jpg?v=5" width="1200" height="895" loading="lazy" decoding="async" alt="DAY 133 · In front of 「Best Practice for a One-Doctor Clinic」"></span></button>
+<figcaption><span class="stamp">DAY 133</span><span class="when">2026. 05. 13</span><span class="cap">In front of 「Best Practice for a One-Doctor Clinic」</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-144" data-lab="DAY 144 · 「Time is not something that passes but something I make」 — with Woojin before the pine tree">
-<figure class="card portrait" data-idx="37">
-<button class="ph" type="button" aria-label="View photo — DAY 144, 「Time is not something that passes but something I make」 — with Woojin before the pine tree"><span class="frame"><img src="../photos/38.jpg?v=4" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 144 · 「Time is not something that passes but something I make」 — with Woojin before the pine tree"></span></button>
-<figcaption><span class="stamp">DAY 144</span><span class="when">2026. 05. 24</span><span class="cap">「Time is not something that passes but something I make」 — with Woojin before the pine tree</span></figcaption>
+<div class="tl-item" id="day-137" data-lab="DAY 137 · A walk with the two kids on the neighborhood hill">
+<figure class="card tall" data-idx="37">
+<button class="ph" type="button" aria-label="View photo — DAY 137, A walk with the two kids on the neighborhood hill"><span class="frame"><img src="../photos/38.jpg?v=5" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 137 · A walk with the two kids on the neighborhood hill"></span></button>
+<figcaption><span class="stamp">DAY 137</span><span class="when">2026. 05. 17</span><span class="cap">A walk with the two kids on the neighborhood hill</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-148" data-lab="DAY 148 · Konkuk University Business Seminar — 「Today Matters」">
+<div class="tl-item" id="day-141" data-lab="DAY 141 · 「Time is not something that passes but something I make」 — with Woojin before the pine tree">
 <figure class="card portrait" data-idx="38">
-<button class="ph" type="button" aria-label="View photo — DAY 148, Konkuk University Business Seminar — 「Today Matters」"><span class="frame"><img src="../photos/39.jpg?v=4" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 148 · Konkuk University Business Seminar — 「Today Matters」"></span></button>
-<figcaption><span class="stamp">DAY 148</span><span class="when">2026. 06. 24 · Konkuk University Business Seminar</span><span class="cap">Konkuk University Business Seminar — 「Today Matters」</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 141, 「Time is not something that passes but something I make」 — with Woojin before the pine tree"><span class="frame"><img src="../photos/39.jpg?v=5" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 141 · 「Time is not something that passes but something I make」 — with Woojin before the pine tree"></span></button>
+<figcaption><span class="stamp">DAY 141</span><span class="when">2026. 05. 21</span><span class="cap">「Time is not something that passes but something I make」 — with Woojin before the pine tree</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-152" data-lab="DAY 152 · Receiving a plaque of appreciation">
+<div class="tl-item" id="day-144" data-lab="DAY 144 · Konkuk University Business Seminar — 「Today Matters」">
 <figure class="card portrait" data-idx="39">
-<button class="ph" type="button" aria-label="View photo — DAY 152, Receiving a plaque of appreciation"><span class="frame"><img src="../photos/40.jpg?v=4" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 152 · Receiving a plaque of appreciation"></span></button>
-<figcaption><span class="stamp">DAY 152</span><span class="when">2026. 06. 24</span><span class="cap">Receiving a plaque of appreciation</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 144, Konkuk University Business Seminar — 「Today Matters」"><span class="frame"><img src="../photos/40.jpg?v=5" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 144 · Konkuk University Business Seminar — 「Today Matters」"></span></button>
+<figcaption><span class="stamp">DAY 144</span><span class="when">2026. 06. 24 · Konkuk University Business Seminar</span><span class="cap">Konkuk University Business Seminar — 「Today Matters」</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-156" data-lab="DAY 156 · The director&#x27;s day, shown on the lecture screen">
+<div class="tl-item" id="day-148" data-lab="DAY 148 · Receiving a plaque of appreciation">
 <figure class="card portrait" data-idx="40">
-<button class="ph" type="button" aria-label="View photo — DAY 156, The director&#x27;s day, shown on the lecture screen"><span class="frame"><img src="../photos/41.jpg?v=4" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 156 · The director&#x27;s day, shown on the lecture screen"></span></button>
-<figcaption><span class="stamp">DAY 156</span><span class="when">2026. 06. 24</span><span class="cap">The director&#x27;s day, shown on the lecture screen</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 148, Receiving a plaque of appreciation"><span class="frame"><img src="../photos/41.jpg?v=5" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 148 · Receiving a plaque of appreciation"></span></button>
+<figcaption><span class="stamp">DAY 148</span><span class="when">2026. 06. 24</span><span class="cap">Receiving a plaque of appreciation</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-160" data-lab="DAY 160 · 「Dr. Bonghwan Jang, Working 2.5 Days a Week · Heejin Yoo, Sincere Management」">
+<div class="tl-item" id="day-152" data-lab="DAY 152 · The director&#x27;s day, shown on the lecture screen">
 <figure class="card portrait" data-idx="41">
-<button class="ph" type="button" aria-label="View photo — DAY 160, 「Dr. Bonghwan Jang, Working 2.5 Days a Week · Heejin Yoo, Sincere Management」"><span class="frame"><img src="../photos/42.jpg?v=4" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 160 · 「Dr. Bonghwan Jang, Working 2.5 Days a Week · Heejin Yoo, Sincere Management」"></span></button>
-<figcaption><span class="stamp">DAY 160</span><span class="when">2026. 06. 24</span><span class="cap">「Dr. Bonghwan Jang, Working 2.5 Days a Week · Heejin Yoo, Sincere Management」</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 152, The director&#x27;s day, shown on the lecture screen"><span class="frame"><img src="../photos/42.jpg?v=5" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 152 · The director&#x27;s day, shown on the lecture screen"></span></button>
+<figcaption><span class="stamp">DAY 152</span><span class="when">2026. 06. 24</span><span class="cap">The director&#x27;s day, shown on the lecture screen</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-164" data-lab="DAY 164 · Family photo — white studio, a kiss">
+<div class="tl-item" id="day-155" data-lab="DAY 155 · 「Dr. Bonghwan Jang, Working 2.5 Days a Week · Heejin Yoo, Sincere Management」">
 <figure class="card portrait" data-idx="42">
-<button class="ph" type="button" aria-label="View photo — DAY 164, Family photo — white studio, a kiss"><span class="frame"><img src="../photos/43.jpg?v=4" width="801" height="1200" loading="lazy" decoding="async" alt="DAY 164 · Family photo — white studio, a kiss"></span></button>
-<figcaption><span class="stamp">DAY 164</span><span class="when">2026. 06. 13</span><span class="cap">Family photo — white studio, a kiss</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 155, 「Dr. Bonghwan Jang, Working 2.5 Days a Week · Heejin Yoo, Sincere Management」"><span class="frame"><img src="../photos/43.jpg?v=5" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 155 · 「Dr. Bonghwan Jang, Working 2.5 Days a Week · Heejin Yoo, Sincere Management」"></span></button>
+<figcaption><span class="stamp">DAY 155</span><span class="when">2026. 06. 24</span><span class="cap">「Dr. Bonghwan Jang, Working 2.5 Days a Week · Heejin Yoo, Sincere Management」</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-168" data-lab="DAY 168 · The director&#x27;s portrait in his white coat">
+<div class="tl-item" id="day-159" data-lab="DAY 159 · Family photo — white studio, a kiss">
 <figure class="card portrait" data-idx="43">
-<button class="ph" type="button" aria-label="View photo — DAY 168, The director&#x27;s portrait in his white coat"><span class="frame"><img src="../photos/44.jpg?v=4" width="984" height="1200" loading="lazy" decoding="async" alt="DAY 168 · The director&#x27;s portrait in his white coat"></span></button>
-<figcaption><span class="stamp">DAY 168</span><span class="when">2026. 06. 17</span><span class="cap">The director&#x27;s portrait in his white coat</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 159, Family photo — white studio, a kiss"><span class="frame"><img src="../photos/44.jpg?v=5" width="801" height="1200" loading="lazy" decoding="async" alt="DAY 159 · Family photo — white studio, a kiss"></span></button>
+<figcaption><span class="stamp">DAY 159</span><span class="when">2026. 06. 08</span><span class="cap">Family photo — white studio, a kiss</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-171" data-lab="DAY 171 · At the Fukuoka Tower observation deck">
-<figure class="card tall" data-idx="44">
-<button class="ph" type="button" aria-label="View photo — DAY 171, At the Fukuoka Tower observation deck"><span class="frame"><img src="../photos/45.jpg?v=4" width="508" height="1200" loading="lazy" decoding="async" alt="DAY 171 · At the Fukuoka Tower observation deck"></span></button>
-<figcaption><span class="stamp">DAY 171</span><span class="when">Fukuoka</span><span class="cap">At the Fukuoka Tower observation deck</span></figcaption>
+<div class="tl-item" id="day-163" data-lab="DAY 163 · The director&#x27;s portrait in his white coat">
+<figure class="card portrait" data-idx="44">
+<button class="ph" type="button" aria-label="View photo — DAY 163, The director&#x27;s portrait in his white coat"><span class="frame"><img src="../photos/45.jpg?v=5" width="984" height="1200" loading="lazy" decoding="async" alt="DAY 163 · The director&#x27;s portrait in his white coat"></span></button>
+<figcaption><span class="stamp">DAY 163</span><span class="when">2026. 06. 12</span><span class="cap">The director&#x27;s portrait in his white coat</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-175" data-lab="DAY 175 · In yukata, by the sea">
+<div class="tl-item" id="day-166" data-lab="DAY 166 · At the Fukuoka Tower observation deck">
 <figure class="card tall" data-idx="45">
-<button class="ph" type="button" aria-label="View photo — DAY 175, In yukata, by the sea"><span class="frame"><img src="../photos/46.jpg?v=4" width="716" height="1200" loading="lazy" decoding="async" alt="DAY 175 · In yukata, by the sea"></span></button>
-<figcaption><span class="stamp">DAY 175</span><span class="when">Fukuoka</span><span class="cap">In yukata, by the sea</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 166, At the Fukuoka Tower observation deck"><span class="frame"><img src="../photos/46.jpg?v=5" width="508" height="1200" loading="lazy" decoding="async" alt="DAY 166 · At the Fukuoka Tower observation deck"></span></button>
+<figcaption><span class="stamp">DAY 166</span><span class="when">Fukuoka</span><span class="cap">At the Fukuoka Tower observation deck</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-179" data-lab="DAY 179 · A family outing on a green forest path">
-<figure class="card portrait" data-idx="46">
-<button class="ph" type="button" aria-label="View photo — DAY 179, A family outing on a green forest path"><span class="frame"><img src="../photos/47.jpg?v=4" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 179 · A family outing on a green forest path"></span></button>
-<figcaption><span class="stamp">DAY 179</span><span class="when">2026. 06. 28</span><span class="cap">A family outing on a green forest path</span></figcaption>
+<div class="tl-item" id="day-170" data-lab="DAY 170 · In yukata, by the sea">
+<figure class="card tall" data-idx="46">
+<button class="ph" type="button" aria-label="View photo — DAY 170, In yukata, by the sea"><span class="frame"><img src="../photos/47.jpg?v=5" width="716" height="1200" loading="lazy" decoding="async" alt="DAY 170 · In yukata, by the sea"></span></button>
+<figcaption><span class="stamp">DAY 170</span><span class="when">Fukuoka</span><span class="cap">In yukata, by the sea</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-183" data-lab="DAY 183 · A spring selfie with our daughter">
-<figure class="card portrait" data-idx="47">
-<button class="ph" type="button" aria-label="View photo — DAY 183, A spring selfie with our daughter"><span class="frame"><img src="../photos/48.jpg?v=4" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 183 · A spring selfie with our daughter"></span></button>
-<figcaption><span class="stamp">DAY 183</span><span class="when">2026. 05</span><span class="cap">A spring selfie with our daughter</span></figcaption>
+<div class="tl-item" id="day-174" data-lab="DAY 174 · The four of us before the red torii">
+<figure class="card land" data-idx="47">
+<button class="ph" type="button" aria-label="View photo — DAY 174, The four of us before the red torii"><span class="frame"><img src="../photos/48.jpg?v=5" width="1200" height="675" loading="lazy" decoding="async" alt="DAY 174 · The four of us before the red torii"></span></button>
+<figcaption><span class="stamp">DAY 174</span><span class="when">Fukuoka</span><span class="cap">The four of us before the red torii</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-187" data-lab="DAY 187 · 「Introducing Good Morning Pet」 — on the lecture stage">
+<div class="tl-item" id="day-177" data-lab="DAY 177 · A family outing on a green forest path">
 <figure class="card portrait" data-idx="48">
-<button class="ph" type="button" aria-label="View photo — DAY 187, 「Introducing Good Morning Pet」 — on the lecture stage"><span class="frame"><img src="../photos/49.jpg?v=4" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 187 · 「Introducing Good Morning Pet」 — on the lecture stage"></span></button>
-<figcaption><span class="stamp">DAY 187</span><span class="when">2026. 07. 06</span><span class="cap">「Introducing Good Morning Pet」 — on the lecture stage</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 177, A family outing on a green forest path"><span class="frame"><img src="../photos/49.jpg?v=5" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 177 · A family outing on a green forest path"></span></button>
+<figcaption><span class="stamp">DAY 177</span><span class="when">2026. 06. 26</span><span class="cap">A family outing on a green forest path</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-191" data-lab="DAY 191 · At Fukuoka Tower">
-<figure class="card tall" data-idx="49">
-<button class="ph" type="button" aria-label="View photo — DAY 191, At Fukuoka Tower"><span class="frame"><img src="../photos/50.jpg?v=4" width="516" height="1200" loading="lazy" decoding="async" alt="DAY 191 · At Fukuoka Tower"></span></button>
-<figcaption><span class="stamp">DAY 191</span><span class="when">Fukuoka</span><span class="cap">At Fukuoka Tower</span></figcaption>
+<div class="tl-item" id="day-181" data-lab="DAY 181 · A spring selfie with our daughter">
+<figure class="card portrait" data-idx="49">
+<button class="ph" type="button" aria-label="View photo — DAY 181, A spring selfie with our daughter"><span class="frame"><img src="../photos/50.jpg?v=5" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 181 · A spring selfie with our daughter"></span></button>
+<figcaption><span class="stamp">DAY 181</span><span class="when">2026. 05</span><span class="cap">A spring selfie with our daughter</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-195" data-lab="DAY 195 · With the pigeons on the railing, a handful of heart">
+<div class="tl-item" id="day-185" data-lab="DAY 185 · 「Welcome to Korea, Tum!」 — at the airport arrivals hall">
 <figure class="card tall" data-idx="50">
-<button class="ph" type="button" aria-label="View photo — DAY 195, With the pigeons on the railing, a handful of heart"><span class="frame"><img src="../photos/51.jpg?v=4" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 195 · With the pigeons on the railing, a handful of heart"></span></button>
-<figcaption><span class="stamp">DAY 195</span><span class="when">2026. 07. 14</span><span class="cap">With the pigeons on the railing, a handful of heart</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 185, 「Welcome to Korea, Tum!」 — at the airport arrivals hall"><span class="frame"><img src="../photos/51.jpg?v=5" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 185 · 「Welcome to Korea, Tum!」 — at the airport arrivals hall"></span></button>
+<figcaption><span class="stamp">DAY 185</span><span class="when">2026. 07 · Airport</span><span class="cap">「Welcome to Korea, Tum!」 — at the airport arrivals hall</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-198" data-lab="DAY 198 · In Doosan Bears jerseys, a table full">
+<div class="tl-item" id="day-189" data-lab="DAY 189 · 「Introducing Good Morning Pet」 — on the lecture stage">
 <figure class="card portrait" data-idx="51">
-<button class="ph" type="button" aria-label="View photo — DAY 198, In Doosan Bears jerseys, a table full"><span class="frame"><img src="../photos/52.jpg?v=4" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 198 · In Doosan Bears jerseys, a table full"></span></button>
-<figcaption><span class="stamp">DAY 198</span><span class="when">2026. 07. 17</span><span class="cap">In Doosan Bears jerseys, a table full</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 189, 「Introducing Good Morning Pet」 — on the lecture stage"><span class="frame"><img src="../photos/52.jpg?v=5" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 189 · 「Introducing Good Morning Pet」 — on the lecture stage"></span></button>
+<figcaption><span class="stamp">DAY 189</span><span class="when">2026. 07. 08</span><span class="cap">「Introducing Good Morning Pet」 — on the lecture stage</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-202" data-lab="DAY 202 · Under the chandelier, the two of us">
+<div class="tl-item" id="day-192" data-lab="DAY 192 · At Fukuoka Tower">
 <figure class="card tall" data-idx="52">
-<button class="ph" type="button" aria-label="View photo — DAY 202, Under the chandelier, the two of us"><span class="frame"><img src="../photos/53.jpg?v=4" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 202 · Under the chandelier, the two of us"></span></button>
-<figcaption><span class="stamp">DAY 202</span><span class="when">2026. 07. 21</span><span class="cap">Under the chandelier, the two of us</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 192, At Fukuoka Tower"><span class="frame"><img src="../photos/53.jpg?v=5" width="516" height="1200" loading="lazy" decoding="async" alt="DAY 192 · At Fukuoka Tower"></span></button>
+<figcaption><span class="stamp">DAY 192</span><span class="when">Fukuoka</span><span class="cap">At Fukuoka Tower</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-206" data-lab="DAY 206 · Walking the Bund, Shanghai">
-<figure class="card portrait" data-idx="53">
-<button class="ph" type="button" aria-label="View photo — DAY 206, Walking the Bund, Shanghai"><span class="frame"><img src="../photos/54.jpg?v=4" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 206 · Walking the Bund, Shanghai"></span></button>
-<figcaption><span class="stamp">DAY 206</span><span class="when">Shanghai</span><span class="cap">Walking the Bund, Shanghai</span></figcaption>
+<div class="tl-item" id="day-196" data-lab="DAY 196 · With the pigeons on the railing, a handful of heart">
+<figure class="card tall" data-idx="53">
+<button class="ph" type="button" aria-label="View photo — DAY 196, With the pigeons on the railing, a handful of heart"><span class="frame"><img src="../photos/54.jpg?v=5" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 196 · With the pigeons on the railing, a handful of heart"></span></button>
+<figcaption><span class="stamp">DAY 196</span><span class="when">2026. 07. 15</span><span class="cap">With the pigeons on the railing, a handful of heart</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-210" data-lab="DAY 210 · At the ARA general meeting">
+<div class="tl-item" id="day-200" data-lab="DAY 200 · In Doosan Bears jerseys, a table full">
 <figure class="card portrait" data-idx="54">
-<button class="ph" type="button" aria-label="View photo — DAY 210, At the ARA general meeting"><span class="frame"><img src="../photos/55.jpg?v=4" width="800" height="1200" loading="lazy" decoding="async" alt="DAY 210 · At the ARA general meeting"></span></button>
-<figcaption><span class="stamp">DAY 210</span><span class="when">2026. 07. 29</span><span class="cap">At the ARA general meeting</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 200, In Doosan Bears jerseys, a table full"><span class="frame"><img src="../photos/55.jpg?v=5" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 200 · In Doosan Bears jerseys, a table full"></span></button>
+<figcaption><span class="stamp">DAY 200</span><span class="when">2026. 07. 19</span><span class="cap">In Doosan Bears jerseys, a table full</span></figcaption>
+</figure>
+</div>
+<div class="tl-item" id="day-203" data-lab="DAY 203 · Under the chandelier, the two of us">
+<figure class="card tall" data-idx="55">
+<button class="ph" type="button" aria-label="View photo — DAY 203, Under the chandelier, the two of us"><span class="frame"><img src="../photos/56.jpg?v=5" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 203 · Under the chandelier, the two of us"></span></button>
+<figcaption><span class="stamp">DAY 203</span><span class="when">2026. 07. 22</span><span class="cap">Under the chandelier, the two of us</span></figcaption>
+</figure>
+</div>
+<div class="tl-item" id="day-207" data-lab="DAY 207 · Walking the Bund, Shanghai">
+<figure class="card portrait" data-idx="56">
+<button class="ph" type="button" aria-label="View photo — DAY 207, Walking the Bund, Shanghai"><span class="frame"><img src="../photos/57.jpg?v=5" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 207 · Walking the Bund, Shanghai"></span></button>
+<figcaption><span class="stamp">DAY 207</span><span class="when">Shanghai</span><span class="cap">Walking the Bund, Shanghai</span></figcaption>
+</figure>
+</div>
+<div class="tl-item" id="day-211" data-lab="DAY 211 · At the ARA general meeting">
+<figure class="card portrait" data-idx="57">
+<button class="ph" type="button" aria-label="View photo — DAY 211, At the ARA general meeting"><span class="frame"><img src="../photos/58.jpg?v=5" width="800" height="1200" loading="lazy" decoding="async" alt="DAY 211 · At the ARA general meeting"></span></button>
+<figcaption><span class="stamp">DAY 211</span><span class="when">2026. 07. 30</span><span class="cap">At the ARA general meeting</span></figcaption>
 </figure>
 </div>
 <div class="tl-item" id="day-214" data-lab="DAY 214 · A pigeon on the arm, a white dog beside us">
-<figure class="card tall" data-idx="55">
-<button class="ph" type="button" aria-label="View photo — DAY 214, A pigeon on the arm, a white dog beside us"><span class="frame"><img src="../photos/56.jpg?v=4" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 214 · A pigeon on the arm, a white dog beside us"></span></button>
+<figure class="card tall" data-idx="58">
+<button class="ph" type="button" aria-label="View photo — DAY 214, A pigeon on the arm, a white dog beside us"><span class="frame"><img src="../photos/59.jpg?v=5" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 214 · A pigeon on the arm, a white dog beside us"></span></button>
 <figcaption><span class="stamp">DAY 214</span><span class="when">2026. 08. 02</span><span class="cap">A pigeon on the arm, a white dog beside us</span></figcaption>
 </figure>
 </div>
 <div class="tl-item" id="day-218" data-lab="DAY 218 · The sea and Nua">
-<figure class="card tall" data-idx="56">
-<button class="ph" type="button" aria-label="View photo — DAY 218, The sea and Nua"><span class="frame"><img src="../photos/57.jpg?v=4" width="701" height="1200" loading="lazy" decoding="async" alt="DAY 218 · The sea and Nua"></span></button>
+<figure class="card tall" data-idx="59">
+<button class="ph" type="button" aria-label="View photo — DAY 218, The sea and Nua"><span class="frame"><img src="../photos/60.jpg?v=5" width="701" height="1200" loading="lazy" decoding="async" alt="DAY 218 · The sea and Nua"></span></button>
 <figcaption><span class="stamp">DAY 218</span><span class="when">2026. 08. 06</span><span class="cap">The sea and Nua</span></figcaption>
 </figure>
 </div>
 <div class="tl-item" id="day-222" data-lab="DAY 222 · International Cat Day — the Catch Me pet food donation challenge">
-<figure class="card portrait" data-idx="57">
-<button class="ph" type="button" aria-label="View photo — DAY 222, International Cat Day — the Catch Me pet food donation challenge"><span class="frame"><img src="../photos/58.jpg?v=4" width="1200" height="1200" loading="lazy" decoding="async" alt="DAY 222 · International Cat Day — the Catch Me pet food donation challenge"></span></button>
+<figure class="card portrait" data-idx="60">
+<button class="ph" type="button" aria-label="View photo — DAY 222, International Cat Day — the Catch Me pet food donation challenge"><span class="frame"><img src="../photos/61.jpg?v=5" width="1200" height="1200" loading="lazy" decoding="async" alt="DAY 222 · International Cat Day — the Catch Me pet food donation challenge"></span></button>
 <figcaption><span class="stamp">DAY 222</span><span class="when">2026. 08. 08 · International Cat Day</span><span class="cap">International Cat Day — the Catch Me pet food donation challenge</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-226" data-lab="DAY 226 · A thumbs-up with Woojin">
-<figure class="card portrait" data-idx="58">
-<button class="ph" type="button" aria-label="View photo — DAY 226, A thumbs-up with Woojin"><span class="frame"><img src="../photos/59.jpg?v=4" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 226 · A thumbs-up with Woojin"></span></button>
-<figcaption><span class="stamp">DAY 226</span><span class="when">2026. 08. 14</span><span class="cap">A thumbs-up with Woojin</span></figcaption>
+<div class="tl-item" id="day-225" data-lab="DAY 225 · Three generations together, one selfie">
+<figure class="card land" data-idx="61">
+<button class="ph" type="button" aria-label="View photo — DAY 225, Three generations together, one selfie"><span class="frame"><img src="../photos/62.jpg?v=5" width="1200" height="674" loading="lazy" decoding="async" alt="DAY 225 · Three generations together, one selfie"></span></button>
+<figcaption><span class="stamp">DAY 225</span><span class="when">2026. 08. 13</span><span class="cap">Three generations together, one selfie</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-229" data-lab="DAY 229 · By the river at night, the four of us">
-<figure class="card portrait" data-idx="59">
-<button class="ph" type="button" aria-label="View photo — DAY 229, By the river at night, the four of us"><span class="frame"><img src="../photos/60.jpg?v=4" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 229 · By the river at night, the four of us"></span></button>
-<figcaption><span class="stamp">DAY 229</span><span class="when">2026. 08. 17</span><span class="cap">By the river at night, the four of us</span></figcaption>
-</figure>
-</div>
-<div class="tl-item" id="day-233" data-lab="DAY 233 · A street selfie with Woojin">
-<figure class="card portrait" data-idx="60">
-<button class="ph" type="button" aria-label="View photo — DAY 233, A street selfie with Woojin"><span class="frame"><img src="../photos/61.jpg?v=4" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 233 · A street selfie with Woojin"></span></button>
-<figcaption><span class="stamp">DAY 233</span><span class="when">2026. 08. 21</span><span class="cap">A street selfie with Woojin</span></figcaption>
-</figure>
-</div>
-<div class="tl-item" id="day-237" data-lab="DAY 237 · BVC 2026 Busan — presenting a plaque of appreciation">
-<figure class="card portrait" data-idx="61">
-<button class="ph" type="button" aria-label="View photo — DAY 237, BVC 2026 Busan — presenting a plaque of appreciation"><span class="frame"><img src="../photos/62.jpg?v=4" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 237 · BVC 2026 Busan — presenting a plaque of appreciation"></span></button>
-<figcaption><span class="stamp">DAY 237</span><span class="when">2026. 08. 29 — 30 · BVC Busan</span><span class="cap">BVC 2026 Busan — presenting a plaque of appreciation</span></figcaption>
-</figure>
-</div>
-<div class="tl-item" id="day-241" data-lab="DAY 241 · 「Introducing Good Morning Pet」 — the lecture hall">
+<div class="tl-item" id="day-229" data-lab="DAY 229 · A thumbs-up with Woojin">
 <figure class="card portrait" data-idx="62">
-<button class="ph" type="button" aria-label="View photo — DAY 241, 「Introducing Good Morning Pet」 — the lecture hall"><span class="frame"><img src="../photos/63.jpg?v=4" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 241 · 「Introducing Good Morning Pet」 — the lecture hall"></span></button>
-<figcaption><span class="stamp">DAY 241</span><span class="when">2026. 08. 29</span><span class="cap">「Introducing Good Morning Pet」 — the lecture hall</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 229, A thumbs-up with Woojin"><span class="frame"><img src="../photos/63.jpg?v=5" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 229 · A thumbs-up with Woojin"></span></button>
+<figcaption><span class="stamp">DAY 229</span><span class="when">2026. 08. 17</span><span class="cap">A thumbs-up with Woojin</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-245" data-lab="DAY 245 · Gaenari Kindergarten Presentation Day">
-<figure class="card land" data-idx="63">
-<button class="ph" type="button" aria-label="View photo — DAY 245, Gaenari Kindergarten Presentation Day"><span class="frame"><img src="../photos/64.jpg?v=4" width="1200" height="554" loading="lazy" decoding="async" alt="DAY 245 · Gaenari Kindergarten Presentation Day"></span></button>
-<figcaption><span class="stamp">DAY 245</span><span class="when">2026. 09. 02</span><span class="cap">Gaenari Kindergarten Presentation Day</span></figcaption>
+<div class="tl-item" id="day-233" data-lab="DAY 233 · By the river at night, the four of us">
+<figure class="card portrait" data-idx="63">
+<button class="ph" type="button" aria-label="View photo — DAY 233, By the river at night, the four of us"><span class="frame"><img src="../photos/64.jpg?v=5" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 233 · By the river at night, the four of us"></span></button>
+<figcaption><span class="stamp">DAY 233</span><span class="when">2026. 08. 21</span><span class="cap">By the river at night, the four of us</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-249" data-lab="DAY 249 · 2026 Korea Pet Culture Awards — photo wall">
+<div class="tl-item" id="day-236" data-lab="DAY 236 · A street selfie with Woojin">
 <figure class="card portrait" data-idx="64">
-<button class="ph" type="button" aria-label="View photo — DAY 249, 2026 Korea Pet Culture Awards — photo wall"><span class="frame"><img src="../photos/65.jpg?v=4" width="1010" height="1200" loading="lazy" decoding="async" alt="DAY 249 · 2026 Korea Pet Culture Awards — photo wall"></span></button>
-<figcaption><span class="stamp">DAY 249</span><span class="when">2026. 11. 26 · Korea Pet Culture Awards</span><span class="cap">2026 Korea Pet Culture Awards — photo wall</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 236, A street selfie with Woojin"><span class="frame"><img src="../photos/65.jpg?v=5" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 236 · A street selfie with Woojin"></span></button>
+<figcaption><span class="stamp">DAY 236</span><span class="when">2026. 08. 24</span><span class="cap">A street selfie with Woojin</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-253" data-lab="DAY 253 · In front of camellia blossoms">
+<div class="tl-item" id="day-240" data-lab="DAY 240 · BVC 2026 Busan — presenting a plaque of appreciation">
 <figure class="card portrait" data-idx="65">
-<button class="ph" type="button" aria-label="View photo — DAY 253, In front of camellia blossoms"><span class="frame"><img src="../photos/66.jpg?v=4" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 253 · In front of camellia blossoms"></span></button>
-<figcaption><span class="stamp">DAY 253</span><span class="when">2026. 12 · Jeju</span><span class="cap">In front of camellia blossoms</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 240, BVC 2026 Busan — presenting a plaque of appreciation"><span class="frame"><img src="../photos/66.jpg?v=5" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 240 · BVC 2026 Busan — presenting a plaque of appreciation"></span></button>
+<figcaption><span class="stamp">DAY 240</span><span class="when">2026. 08. 29 — 30 · BVC Busan</span><span class="cap">BVC 2026 Busan — presenting a plaque of appreciation</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-257" data-lab="DAY 257 · With the honored guests of the Korean Veterinary Association">
+<div class="tl-item" id="day-244" data-lab="DAY 244 · 「Introducing Good Morning Pet」 — the lecture hall">
 <figure class="card portrait" data-idx="66">
-<button class="ph" type="button" aria-label="View photo — DAY 257, With the honored guests of the Korean Veterinary Association"><span class="frame"><img src="../photos/67.jpg?v=4" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 257 · With the honored guests of the Korean Veterinary Association"></span></button>
-<figcaption><span class="stamp">DAY 257</span><span class="when">2026. 11. 26</span><span class="cap">With the honored guests of the Korean Veterinary Association</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 244, 「Introducing Good Morning Pet」 — the lecture hall"><span class="frame"><img src="../photos/67.jpg?v=5" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 244 · 「Introducing Good Morning Pet」 — the lecture hall"></span></button>
+<figcaption><span class="stamp">DAY 244</span><span class="when">2026. 09. 01</span><span class="cap">「Introducing Good Morning Pet」 — the lecture hall</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-260" data-lab="DAY 260 · Hand in hand before the Hyeopjae-ri marker stone">
-<figure class="card portrait" data-idx="67">
-<button class="ph" type="button" aria-label="View photo — DAY 260, Hand in hand before the Hyeopjae-ri marker stone"><span class="frame"><img src="../photos/68.jpg?v=4" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 260 · Hand in hand before the Hyeopjae-ri marker stone"></span></button>
-<figcaption><span class="stamp">DAY 260</span><span class="when">2026. 12 · Jeju</span><span class="cap">Hand in hand before the Hyeopjae-ri marker stone</span></figcaption>
+<div class="tl-item" id="day-247" data-lab="DAY 247 · In the hospital lobby, with a visiting honored guest">
+<figure class="card tall" data-idx="67">
+<button class="ph" type="button" aria-label="View photo — DAY 247, In the hospital lobby, with a visiting honored guest"><span class="frame"><img src="../photos/68.jpg?v=5" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 247 · In the hospital lobby, with a visiting honored guest"></span></button>
+<figcaption><span class="stamp">DAY 247</span><span class="when">2026. 09. 04</span><span class="cap">In the hospital lobby, with a visiting honored guest</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-264" data-lab="DAY 264 · In front of the exam hall — father and son">
-<figure class="card tall" data-idx="68">
-<button class="ph" type="button" aria-label="View photo — DAY 264, In front of the exam hall — father and son"><span class="frame"><img src="../photos/69.jpg?v=4" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 264 · In front of the exam hall — father and son"></span></button>
-<figcaption><span class="stamp">DAY 264</span><span class="when">2026. 11 · CSAT</span><span class="cap">In front of the exam hall — father and son</span></figcaption>
+<div class="tl-item" id="day-251" data-lab="DAY 251 · Gaenari Kindergarten Presentation Day">
+<figure class="card land" data-idx="68">
+<button class="ph" type="button" aria-label="View photo — DAY 251, Gaenari Kindergarten Presentation Day"><span class="frame"><img src="../photos/69.jpg?v=5" width="1200" height="554" loading="lazy" decoding="async" alt="DAY 251 · Gaenari Kindergarten Presentation Day"></span></button>
+<figcaption><span class="stamp">DAY 251</span><span class="when">2026. 09. 08</span><span class="cap">Gaenari Kindergarten Presentation Day</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-268" data-lab="DAY 268 · At the photo wall, arms full of flowers">
+<div class="tl-item" id="day-255" data-lab="DAY 255 · 2026 Korea Pet Culture Awards — photo wall">
 <figure class="card portrait" data-idx="69">
-<button class="ph" type="button" aria-label="View photo — DAY 268, At the photo wall, arms full of flowers"><span class="frame"><img src="../photos/70.jpg?v=4" width="920" height="1200" loading="lazy" decoding="async" alt="DAY 268 · At the photo wall, arms full of flowers"></span></button>
-<figcaption><span class="stamp">DAY 268</span><span class="when">2026. 11. 26</span><span class="cap">At the photo wall, arms full of flowers</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 255, 2026 Korea Pet Culture Awards — photo wall"><span class="frame"><img src="../photos/70.jpg?v=5" width="1010" height="1200" loading="lazy" decoding="async" alt="DAY 255 · 2026 Korea Pet Culture Awards — photo wall"></span></button>
+<figcaption><span class="stamp">DAY 255</span><span class="when">2026. 11. 26 · Korea Pet Culture Awards</span><span class="cap">2026 Korea Pet Culture Awards — photo wall</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-272" data-lab="DAY 272 · In front of a bear made of flowers">
+<div class="tl-item" id="day-258" data-lab="DAY 258 · In front of camellia blossoms">
 <figure class="card portrait" data-idx="70">
-<button class="ph" type="button" aria-label="View photo — DAY 272, In front of a bear made of flowers"><span class="frame"><img src="../photos/71.jpg?v=4" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 272 · In front of a bear made of flowers"></span></button>
-<figcaption><span class="stamp">DAY 272</span><span class="when">2026. 12 · Jeju</span><span class="cap">In front of a bear made of flowers</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 258, In front of camellia blossoms"><span class="frame"><img src="../photos/71.jpg?v=5" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 258 · In front of camellia blossoms"></span></button>
+<figcaption><span class="stamp">DAY 258</span><span class="when">2026. 12 · Jeju</span><span class="cap">In front of camellia blossoms</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-276" data-lab="DAY 276 · The two of us on stage">
+<div class="tl-item" id="day-262" data-lab="DAY 262 · With the honored guests of the Korean Veterinary Association">
 <figure class="card portrait" data-idx="71">
-<button class="ph" type="button" aria-label="View photo — DAY 276, The two of us on stage"><span class="frame"><img src="../photos/72.jpg?v=4" width="860" height="1200" loading="lazy" decoding="async" alt="DAY 276 · The two of us on stage"></span></button>
-<figcaption><span class="stamp">DAY 276</span><span class="when">2026. 11. 26</span><span class="cap">The two of us on stage</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 262, With the honored guests of the Korean Veterinary Association"><span class="frame"><img src="../photos/72.jpg?v=5" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 262 · With the honored guests of the Korean Veterinary Association"></span></button>
+<figcaption><span class="stamp">DAY 262</span><span class="when">2026. 11. 26</span><span class="cap">With the honored guests of the Korean Veterinary Association</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-280" data-lab="DAY 280 · Arms wide open before the wind turbines">
-<figure class="card tall" data-idx="72">
-<button class="ph" type="button" aria-label="View photo — DAY 280, Arms wide open before the wind turbines"><span class="frame"><img src="../photos/73.jpg?v=4" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 280 · Arms wide open before the wind turbines"></span></button>
-<figcaption><span class="stamp">DAY 280</span><span class="when">2026. 12 · Jeju</span><span class="cap">Arms wide open before the wind turbines</span></figcaption>
+<div class="tl-item" id="day-266" data-lab="DAY 266 · Hand in hand before the Hyeopjae-ri marker stone">
+<figure class="card portrait" data-idx="72">
+<button class="ph" type="button" aria-label="View photo — DAY 266, Hand in hand before the Hyeopjae-ri marker stone"><span class="frame"><img src="../photos/73.jpg?v=5" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 266 · Hand in hand before the Hyeopjae-ri marker stone"></span></button>
+<figcaption><span class="stamp">DAY 266</span><span class="when">2026. 12 · Jeju</span><span class="cap">Hand in hand before the Hyeopjae-ri marker stone</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-284" data-lab="DAY 284 · Before the same tree, smiling at each other">
-<figure class="card portrait" data-idx="73">
-<button class="ph" type="button" aria-label="View photo — DAY 284, Before the same tree, smiling at each other"><span class="frame"><img src="../photos/74.jpg?v=4" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 284 · Before the same tree, smiling at each other"></span></button>
-<figcaption><span class="stamp">DAY 284</span><span class="when">2026. 12 · Christmas</span><span class="cap">Before the same tree, smiling at each other</span></figcaption>
+<div class="tl-item" id="day-269" data-lab="DAY 269 · In front of the exam hall — father and son">
+<figure class="card tall" data-idx="73">
+<button class="ph" type="button" aria-label="View photo — DAY 269, In front of the exam hall — father and son"><span class="frame"><img src="../photos/74.jpg?v=5" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 269 · In front of the exam hall — father and son"></span></button>
+<figcaption><span class="stamp">DAY 269</span><span class="when">2026. 11 · CSAT</span><span class="cap">In front of the exam hall — father and son</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-288" data-lab="DAY 288 · In front of the white lighthouse">
-<figure class="card land" data-idx="74">
-<button class="ph" type="button" aria-label="View photo — DAY 288, In front of the white lighthouse"><span class="frame"><img src="../photos/75.jpg?v=4" width="1200" height="554" loading="lazy" decoding="async" alt="DAY 288 · In front of the white lighthouse"></span></button>
-<figcaption><span class="stamp">DAY 288</span><span class="when">2026. 12 · Jeju</span><span class="cap">In front of the white lighthouse</span></figcaption>
+<div class="tl-item" id="day-273" data-lab="DAY 273 · At the photo wall, arms full of flowers">
+<figure class="card portrait" data-idx="74">
+<button class="ph" type="button" aria-label="View photo — DAY 273, At the photo wall, arms full of flowers"><span class="frame"><img src="../photos/75.jpg?v=5" width="920" height="1200" loading="lazy" decoding="async" alt="DAY 273 · At the photo wall, arms full of flowers"></span></button>
+<figcaption><span class="stamp">DAY 273</span><span class="when">2026. 11. 26</span><span class="cap">At the photo wall, arms full of flowers</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-291" data-lab="DAY 291 · A certificate and a trophy — a moment of glory">
+<div class="tl-item" id="day-277" data-lab="DAY 277 · In front of a bear made of flowers">
 <figure class="card portrait" data-idx="75">
-<button class="ph" type="button" aria-label="View photo — DAY 291, A certificate and a trophy — a moment of glory"><span class="frame"><img src="../photos/76.jpg?v=4" width="1200" height="1086" loading="lazy" decoding="async" alt="DAY 291 · A certificate and a trophy — a moment of glory"></span></button>
-<figcaption><span class="stamp">DAY 291</span><span class="when">2026. 11. 26</span><span class="cap">A certificate and a trophy — a moment of glory</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 277, In front of a bear made of flowers"><span class="frame"><img src="../photos/76.jpg?v=5" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 277 · In front of a bear made of flowers"></span></button>
+<figcaption><span class="stamp">DAY 277</span><span class="when">2026. 12 · Jeju</span><span class="cap">In front of a bear made of flowers</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-295" data-lab="DAY 295 · Facing the camera before the white lighthouse">
-<figure class="card tall" data-idx="76">
-<button class="ph" type="button" aria-label="View photo — DAY 295, Facing the camera before the white lighthouse"><span class="frame"><img src="../photos/77.jpg?v=4" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 295 · Facing the camera before the white lighthouse"></span></button>
-<figcaption><span class="stamp">DAY 295</span><span class="when">2026. 12 · Jeju</span><span class="cap">Facing the camera before the white lighthouse</span></figcaption>
+<div class="tl-item" id="day-280" data-lab="DAY 280 · The two of us on stage">
+<figure class="card portrait" data-idx="76">
+<button class="ph" type="button" aria-label="View photo — DAY 280, The two of us on stage"><span class="frame"><img src="../photos/77.jpg?v=5" width="860" height="1200" loading="lazy" decoding="async" alt="DAY 280 · The two of us on stage"></span></button>
+<figcaption><span class="stamp">DAY 280</span><span class="when">2026. 11. 26</span><span class="cap">The two of us on stage</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-299" data-lab="DAY 299 · Three of us before the Gwanghwamun billboard">
+<div class="tl-item" id="day-284" data-lab="DAY 284 · Arms wide open before the wind turbines">
 <figure class="card tall" data-idx="77">
-<button class="ph" type="button" aria-label="View photo — DAY 299, Three of us before the Gwanghwamun billboard"><span class="frame"><img src="../photos/78.jpg?v=4" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 299 · Three of us before the Gwanghwamun billboard"></span></button>
-<figcaption><span class="stamp">DAY 299</span><span class="when">2026. 11. 26</span><span class="cap">Three of us before the Gwanghwamun billboard</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 284, Arms wide open before the wind turbines"><span class="frame"><img src="../photos/78.jpg?v=5" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 284 · Arms wide open before the wind turbines"></span></button>
+<figcaption><span class="stamp">DAY 284</span><span class="when">2026. 12 · Jeju</span><span class="cap">Arms wide open before the wind turbines</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-303" data-lab="DAY 303 · At the coastal trail sign — the vice director">
-<figure class="card tall" data-idx="78">
-<button class="ph" type="button" aria-label="View photo — DAY 303, At the coastal trail sign — the vice director"><span class="frame"><img src="../photos/79.jpg?v=4" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 303 · At the coastal trail sign — the vice director"></span></button>
-<figcaption><span class="stamp">DAY 303</span><span class="when">2026. 12 · Jeju</span><span class="cap">At the coastal trail sign — the vice director</span></figcaption>
+<div class="tl-item" id="day-288" data-lab="DAY 288 · Before the same tree, smiling at each other">
+<figure class="card portrait" data-idx="78">
+<button class="ph" type="button" aria-label="View photo — DAY 288, Before the same tree, smiling at each other"><span class="frame"><img src="../photos/79.jpg?v=5" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 288 · Before the same tree, smiling at each other"></span></button>
+<figcaption><span class="stamp">DAY 288</span><span class="when">2026. 12 · Christmas</span><span class="cap">Before the same tree, smiling at each other</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-307" data-lab="DAY 307 · The award ceremony with the whole family">
-<figure class="card tall" data-idx="79">
-<button class="ph" type="button" aria-label="View photo — DAY 307, The award ceremony with the whole family"><span class="frame"><img src="../photos/80.jpg?v=4" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 307 · The award ceremony with the whole family"></span></button>
-<figcaption><span class="stamp">DAY 307</span><span class="when">2026. 11. 26</span><span class="cap">The award ceremony with the whole family</span></figcaption>
+<div class="tl-item" id="day-291" data-lab="DAY 291 · In front of the white lighthouse">
+<figure class="card land" data-idx="79">
+<button class="ph" type="button" aria-label="View photo — DAY 291, In front of the white lighthouse"><span class="frame"><img src="../photos/80.jpg?v=5" width="1200" height="554" loading="lazy" decoding="async" alt="DAY 291 · In front of the white lighthouse"></span></button>
+<figcaption><span class="stamp">DAY 291</span><span class="when">2026. 12 · Jeju</span><span class="cap">In front of the white lighthouse</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-311" data-lab="DAY 311 · The same spot — the director">
-<figure class="card tall" data-idx="80">
-<button class="ph" type="button" aria-label="View photo — DAY 311, The same spot — the director"><span class="frame"><img src="../photos/81.jpg?v=4" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 311 · The same spot — the director"></span></button>
-<figcaption><span class="stamp">DAY 311</span><span class="when">2026. 12 · Jeju</span><span class="cap">The same spot — the director</span></figcaption>
+<div class="tl-item" id="day-295" data-lab="DAY 295 · A certificate and a trophy — a moment of glory">
+<figure class="card portrait" data-idx="80">
+<button class="ph" type="button" aria-label="View photo — DAY 295, A certificate and a trophy — a moment of glory"><span class="frame"><img src="../photos/81.jpg?v=5" width="1200" height="1086" loading="lazy" decoding="async" alt="DAY 295 · A certificate and a trophy — a moment of glory"></span></button>
+<figcaption><span class="stamp">DAY 295</span><span class="when">2026. 11. 26</span><span class="cap">A certificate and a trophy — a moment of glory</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-315" data-lab="DAY 315 · In front of 「Because It Will Shine Brighter」">
+<div class="tl-item" id="day-299" data-lab="DAY 299 · Facing the camera before the white lighthouse">
 <figure class="card tall" data-idx="81">
-<button class="ph" type="button" aria-label="View photo — DAY 315, In front of 「Because It Will Shine Brighter」"><span class="frame"><img src="../photos/82.jpg?v=4" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 315 · In front of 「Because It Will Shine Brighter」"></span></button>
-<figcaption><span class="stamp">DAY 315</span><span class="when">2026. 11. 26</span><span class="cap">In front of 「Because It Will Shine Brighter」</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 299, Facing the camera before the white lighthouse"><span class="frame"><img src="../photos/82.jpg?v=5" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 299 · Facing the camera before the white lighthouse"></span></button>
+<figcaption><span class="stamp">DAY 299</span><span class="when">2026. 12 · Jeju</span><span class="cap">Facing the camera before the white lighthouse</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-319" data-lab="DAY 319 · Hand in hand on the walkway to the lighthouse and windmills">
-<figure class="card portrait" data-idx="82">
-<button class="ph" type="button" aria-label="View photo — DAY 319, Hand in hand on the walkway to the lighthouse and windmills"><span class="frame"><img src="../photos/83.jpg?v=4" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 319 · Hand in hand on the walkway to the lighthouse and windmills"></span></button>
-<figcaption><span class="stamp">DAY 319</span><span class="when">2026. 12 · Jeju</span><span class="cap">Hand in hand on the walkway to the lighthouse and windmills</span></figcaption>
+<div class="tl-item" id="day-302" data-lab="DAY 302 · Three of us before the Gwanghwamun billboard">
+<figure class="card tall" data-idx="82">
+<button class="ph" type="button" aria-label="View photo — DAY 302, Three of us before the Gwanghwamun billboard"><span class="frame"><img src="../photos/83.jpg?v=5" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 302 · Three of us before the Gwanghwamun billboard"></span></button>
+<figcaption><span class="stamp">DAY 302</span><span class="when">2026. 11. 26</span><span class="cap">Three of us before the Gwanghwamun billboard</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-322" data-lab="DAY 322 · At the airport, a departure selfie">
-<figure class="card portrait" data-idx="83">
-<button class="ph" type="button" aria-label="View photo — DAY 322, At the airport, a departure selfie"><span class="frame"><img src="../photos/84.jpg?v=4" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 322 · At the airport, a departure selfie"></span></button>
-<figcaption><span class="stamp">DAY 322</span><span class="when">2026. 12 · Airport</span><span class="cap">At the airport, a departure selfie</span></figcaption>
+<div class="tl-item" id="day-306" data-lab="DAY 306 · At the coastal trail sign — the vice director">
+<figure class="card tall" data-idx="83">
+<button class="ph" type="button" aria-label="View photo — DAY 306, At the coastal trail sign — the vice director"><span class="frame"><img src="../photos/84.jpg?v=5" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 306 · At the coastal trail sign — the vice director"></span></button>
+<figcaption><span class="stamp">DAY 306</span><span class="when">2026. 12 · Jeju</span><span class="cap">At the coastal trail sign — the vice director</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-326" data-lab="DAY 326 · The director walking through the airport">
+<div class="tl-item" id="day-310" data-lab="DAY 310 · The award ceremony with the whole family">
 <figure class="card tall" data-idx="84">
-<button class="ph" type="button" aria-label="View photo — DAY 326, The director walking through the airport"><span class="frame"><img src="../photos/85.jpg?v=4" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 326 · The director walking through the airport"></span></button>
-<figcaption><span class="stamp">DAY 326</span><span class="when">2026. 12 · Airport</span><span class="cap">The director walking through the airport</span></figcaption>
+<button class="ph" type="button" aria-label="View photo — DAY 310, The award ceremony with the whole family"><span class="frame"><img src="../photos/85.jpg?v=5" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 310 · The award ceremony with the whole family"></span></button>
+<figcaption><span class="stamp">DAY 310</span><span class="when">2026. 11. 26</span><span class="cap">The award ceremony with the whole family</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-330" data-lab="DAY 330 · A little treat for the stray cats">
-<figure class="card portrait" data-idx="85">
-<button class="ph" type="button" aria-label="View photo — DAY 330, A little treat for the stray cats"><span class="frame"><img src="../photos/86.jpg?v=4" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 330 · A little treat for the stray cats"></span></button>
-<figcaption><span class="stamp">DAY 330</span><span class="when">2026. 12 · Jeju</span><span class="cap">A little treat for the stray cats</span></figcaption>
+<div class="tl-item" id="day-314" data-lab="DAY 314 · The same spot — the director">
+<figure class="card tall" data-idx="85">
+<button class="ph" type="button" aria-label="View photo — DAY 314, The same spot — the director"><span class="frame"><img src="../photos/86.jpg?v=5" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 314 · The same spot — the director"></span></button>
+<figcaption><span class="stamp">DAY 314</span><span class="when">2026. 12 · Jeju</span><span class="cap">The same spot — the director</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-334" data-lab="DAY 334 · 「Each Other. Face to Face. Laughing.」">
-<figure class="card portrait" data-idx="86">
-<button class="ph" type="button" aria-label="View photo — DAY 334, 「Each Other. Face to Face. Laughing.」"><span class="frame"><img src="../photos/87.jpg?v=4" width="945" height="976" loading="lazy" decoding="async" alt="DAY 334 · 「Each Other. Face to Face. Laughing.」"></span></button>
-<figcaption><span class="stamp">DAY 334</span><span class="when">2026. 12 · Christmas</span><span class="cap">「Each Other. Face to Face. Laughing.」</span></figcaption>
+<div class="tl-item" id="day-317" data-lab="DAY 317 · In front of 「Because It Will Shine Brighter」">
+<figure class="card tall" data-idx="86">
+<button class="ph" type="button" aria-label="View photo — DAY 317, In front of 「Because It Will Shine Brighter」"><span class="frame"><img src="../photos/87.jpg?v=5" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 317 · In front of 「Because It Will Shine Brighter」"></span></button>
+<figcaption><span class="stamp">DAY 317</span><span class="when">2026. 11. 26</span><span class="cap">In front of 「Because It Will Shine Brighter」</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-338" data-lab="DAY 338 · 「I will always live rightly」 — a Christmas handwritten letter">
-<figure class="card tall" data-idx="87">
-<button class="ph" type="button" aria-label="View photo — DAY 338, 「I will always live rightly」 — a Christmas handwritten letter"><span class="frame"><img src="../photos/88.jpg?v=4" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 338 · 「I will always live rightly」 — a Christmas handwritten letter"></span></button>
-<figcaption><span class="stamp">DAY 338</span><span class="when">2026. 12 · Christmas</span><span class="cap">「I will always live rightly」 — a Christmas handwritten letter</span></figcaption>
+<div class="tl-item" id="day-321" data-lab="DAY 321 · Hand in hand on the walkway to the lighthouse and windmills">
+<figure class="card portrait" data-idx="87">
+<button class="ph" type="button" aria-label="View photo — DAY 321, Hand in hand on the walkway to the lighthouse and windmills"><span class="frame"><img src="../photos/88.jpg?v=5" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 321 · Hand in hand on the walkway to the lighthouse and windmills"></span></button>
+<figcaption><span class="stamp">DAY 321</span><span class="when">2026. 12 · Jeju</span><span class="cap">Hand in hand on the walkway to the lighthouse and windmills</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-342" data-lab="DAY 342 · Jeju AI Camp — on the sofa, cheering together">
-<figure class="card land" data-idx="88">
-<button class="ph" type="button" aria-label="View photo — DAY 342, Jeju AI Camp — on the sofa, cheering together"><span class="frame"><img src="../photos/89.jpg?v=4" width="1200" height="676" loading="lazy" decoding="async" alt="DAY 342 · Jeju AI Camp — on the sofa, cheering together"></span></button>
-<figcaption><span class="stamp">DAY 342</span><span class="when">2026. 12 · Jeju</span><span class="cap">Jeju AI Camp — on the sofa, cheering together</span></figcaption>
+<div class="tl-item" id="day-325" data-lab="DAY 325 · At the airport, a departure selfie">
+<figure class="card portrait" data-idx="88">
+<button class="ph" type="button" aria-label="View photo — DAY 325, At the airport, a departure selfie"><span class="frame"><img src="../photos/89.jpg?v=5" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 325 · At the airport, a departure selfie"></span></button>
+<figcaption><span class="stamp">DAY 325</span><span class="when">2026. 12 · Airport</span><span class="cap">At the airport, a departure selfie</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-346" data-lab="DAY 346 · Jeju AI Camp — a lecture on the screen">
-<figure class="card land" data-idx="89">
-<button class="ph" type="button" aria-label="View photo — DAY 346, Jeju AI Camp — a lecture on the screen"><span class="frame"><img src="../photos/90.jpg?v=4" width="1200" height="676" loading="lazy" decoding="async" alt="DAY 346 · Jeju AI Camp — a lecture on the screen"></span></button>
-<figcaption><span class="stamp">DAY 346</span><span class="when">2026. 12 · Jeju</span><span class="cap">Jeju AI Camp — a lecture on the screen</span></figcaption>
+<div class="tl-item" id="day-328" data-lab="DAY 328 · The director walking through the airport">
+<figure class="card tall" data-idx="89">
+<button class="ph" type="button" aria-label="View photo — DAY 328, The director walking through the airport"><span class="frame"><img src="../photos/90.jpg?v=5" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 328 · The director walking through the airport"></span></button>
+<figcaption><span class="stamp">DAY 328</span><span class="when">2026. 12 · Airport</span><span class="cap">The director walking through the airport</span></figcaption>
+</figure>
+</div>
+<div class="tl-item" id="day-332" data-lab="DAY 332 · A little treat for the stray cats">
+<figure class="card portrait" data-idx="90">
+<button class="ph" type="button" aria-label="View photo — DAY 332, A little treat for the stray cats"><span class="frame"><img src="../photos/91.jpg?v=5" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 332 · A little treat for the stray cats"></span></button>
+<figcaption><span class="stamp">DAY 332</span><span class="when">2026. 12 · Jeju</span><span class="cap">A little treat for the stray cats</span></figcaption>
+</figure>
+</div>
+<div class="tl-item" id="day-336" data-lab="DAY 336 · 「Each Other. Face to Face. Laughing.」">
+<figure class="card portrait" data-idx="91">
+<button class="ph" type="button" aria-label="View photo — DAY 336, 「Each Other. Face to Face. Laughing.」"><span class="frame"><img src="../photos/92.jpg?v=5" width="945" height="976" loading="lazy" decoding="async" alt="DAY 336 · 「Each Other. Face to Face. Laughing.」"></span></button>
+<figcaption><span class="stamp">DAY 336</span><span class="when">2026. 12 · Christmas</span><span class="cap">「Each Other. Face to Face. Laughing.」</span></figcaption>
+</figure>
+</div>
+<div class="tl-item" id="day-339" data-lab="DAY 339 · 「I will always live rightly」 — a Christmas handwritten letter">
+<figure class="card tall" data-idx="92">
+<button class="ph" type="button" aria-label="View photo — DAY 339, 「I will always live rightly」 — a Christmas handwritten letter"><span class="frame"><img src="../photos/93.jpg?v=5" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 339 · 「I will always live rightly」 — a Christmas handwritten letter"></span></button>
+<figcaption><span class="stamp">DAY 339</span><span class="when">2026. 12 · Christmas</span><span class="cap">「I will always live rightly」 — a Christmas handwritten letter</span></figcaption>
+</figure>
+</div>
+<div class="tl-item" id="day-343" data-lab="DAY 343 · Jeju AI Camp — on the sofa, cheering together">
+<figure class="card land" data-idx="93">
+<button class="ph" type="button" aria-label="View photo — DAY 343, Jeju AI Camp — on the sofa, cheering together"><span class="frame"><img src="../photos/94.jpg?v=5" width="1200" height="676" loading="lazy" decoding="async" alt="DAY 343 · Jeju AI Camp — on the sofa, cheering together"></span></button>
+<figcaption><span class="stamp">DAY 343</span><span class="when">2026. 12 · Jeju</span><span class="cap">Jeju AI Camp — on the sofa, cheering together</span></figcaption>
+</figure>
+</div>
+<div class="tl-item" id="day-347" data-lab="DAY 347 · Jeju AI Camp — a lecture on the screen">
+<figure class="card land" data-idx="94">
+<button class="ph" type="button" aria-label="View photo — DAY 347, Jeju AI Camp — a lecture on the screen"><span class="frame"><img src="../photos/95.jpg?v=5" width="1200" height="676" loading="lazy" decoding="async" alt="DAY 347 · Jeju AI Camp — a lecture on the screen"></span></button>
+<figcaption><span class="stamp">DAY 347</span><span class="when">2026. 12 · Jeju</span><span class="cap">Jeju AI Camp — a lecture on the screen</span></figcaption>
 </figure>
 </div>
 <div class="tl-item" id="day-350" data-lab="DAY 350 · Jeju AI Camp — beyond the laptops, all together">
-<figure class="card tall" data-idx="90">
-<button class="ph" type="button" aria-label="View photo — DAY 350, Jeju AI Camp — beyond the laptops, all together"><span class="frame"><img src="../photos/91.jpg?v=4" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 350 · Jeju AI Camp — beyond the laptops, all together"></span></button>
+<figure class="card tall" data-idx="95">
+<button class="ph" type="button" aria-label="View photo — DAY 350, Jeju AI Camp — beyond the laptops, all together"><span class="frame"><img src="../photos/96.jpg?v=5" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 350 · Jeju AI Camp — beyond the laptops, all together"></span></button>
 <figcaption><span class="stamp">DAY 350</span><span class="when">2026. 12 · Jeju</span><span class="cap">Jeju AI Camp — beyond the laptops, all together</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-353" data-lab="DAY 353 · Sitting across from each other by the window">
-<figure class="card portrait" data-idx="91">
-<button class="ph" type="button" aria-label="View photo — DAY 353, Sitting across from each other by the window"><span class="frame"><img src="../photos/92.jpg?v=4" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 353 · Sitting across from each other by the window"></span></button>
-<figcaption><span class="stamp">DAY 353</span><span class="when">2026. 12 · Jeju</span><span class="cap">Sitting across from each other by the window</span></figcaption>
+<div class="tl-item" id="day-354" data-lab="DAY 354 · Sitting across from each other by the window">
+<figure class="card portrait" data-idx="96">
+<button class="ph" type="button" aria-label="View photo — DAY 354, Sitting across from each other by the window"><span class="frame"><img src="../photos/97.jpg?v=5" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 354 · Sitting across from each other by the window"></span></button>
+<figcaption><span class="stamp">DAY 354</span><span class="when">2026. 12 · Jeju</span><span class="cap">Sitting across from each other by the window</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-357" data-lab="DAY 357 · ADIEU 2026 · JEJU">
-<figure class="card tall" data-idx="92">
-<button class="ph" type="button" aria-label="View photo — DAY 357, ADIEU 2026 · JEJU"><span class="frame"><img src="../photos/93.jpg?v=4" width="480" height="853" loading="lazy" decoding="async" alt="DAY 357 · ADIEU 2026 · JEJU"></span></button>
-<figcaption><span class="stamp">DAY 357</span><span class="when">2026. 12. 22 — 25 · Jeju</span><span class="cap">ADIEU 2026 · JEJU</span></figcaption>
+<div class="tl-item" id="day-358" data-lab="DAY 358 · ADIEU 2026 · JEJU">
+<figure class="card tall" data-idx="97">
+<button class="ph" type="button" aria-label="View photo — DAY 358, ADIEU 2026 · JEJU"><span class="frame"><img src="../photos/98.jpg?v=5" width="480" height="853" loading="lazy" decoding="async" alt="DAY 358 · ADIEU 2026 · JEJU"></span></button>
+<figcaption><span class="stamp">DAY 358</span><span class="when">2026. 12. 22 — 25 · Jeju</span><span class="cap">ADIEU 2026 · JEJU</span></figcaption>
 </figure>
 </div>
 <div class="tl-item" id="day-361" data-lab="DAY 361 · Facing the camera before a window full of sea">
-<figure class="card portrait" data-idx="93">
-<button class="ph" type="button" aria-label="View photo — DAY 361, Facing the camera before a window full of sea"><span class="frame"><img src="../photos/94.jpg?v=4" width="812" height="1200" loading="lazy" decoding="async" alt="DAY 361 · Facing the camera before a window full of sea"></span></button>
+<figure class="card portrait" data-idx="98">
+<button class="ph" type="button" aria-label="View photo — DAY 361, Facing the camera before a window full of sea"><span class="frame"><img src="../photos/99.jpg?v=5" width="812" height="1200" loading="lazy" decoding="async" alt="DAY 361 · Facing the camera before a window full of sea"></span></button>
 <figcaption><span class="stamp">DAY 361</span><span class="when">2026. 12 · Jeju</span><span class="cap">Facing the camera before a window full of sea</span></figcaption>
 </figure>
 </div>
 <div class="tl-item" id="day-365" data-lab="DAY 365 · A window full of sea, our arms wide open">
-<figure class="card portrait" data-idx="94">
-<button class="ph" type="button" aria-label="View photo — DAY 365, A window full of sea, our arms wide open"><span class="frame"><img src="../photos/95.jpg?v=4" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 365 · A window full of sea, our arms wide open"></span></button>
+<figure class="card portrait" data-idx="99">
+<button class="ph" type="button" aria-label="View photo — DAY 365, A window full of sea, our arms wide open"><span class="frame"><img src="../photos/100.jpg?v=5" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 365 · A window full of sea, our arms wide open"></span></button>
 <figcaption><span class="stamp">DAY 365</span><span class="when">2026. 12. 22 — 25 · Jeju</span><span class="cap">A window full of sea, our arms wide open</span></figcaption>
 </figure>
 </div>
@@ -1022,6 +1057,7 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
     <figure class="fin-photo"><img src="../landing.jpg?v=2" alt="The two of us sitting across from each other by the window at Pungnim Dabang in Jeju" loading="lazy"></figure>
     <p class="fin-quote" aria-hidden="true">“</p>
     <p class="fin-msg">This year was truly meaningful and full of gratitude.<br>We were honored with a major award, and both our daughter and son took their big college entrance exams.</p>
+    <p class="fin-heart">With a sincere heart,<br>we wish you to eat well, sleep well,<br>and wake to a “good morning.”<br>We have stayed by your side this year,<br>and in the new year we will stay with you,<br>with the same sincere heart.</p>
     <p class="fin-thanks">All of this was possible thanks to your warm support by our side.<br>Thank you from the bottom of our hearts.</p>
     <p class="fin-wish">Wishing you good health and peace in the year ahead.</p>
     <p class="fin-bless">Happy New Year 2027!</p>
@@ -1059,7 +1095,7 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
 </section>
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="View photo">
-  <div class="lb-top"><span class="lb-count" id="lbCount">1 / 95 photos</span><button class="lb-close" id="lbClose" type="button" aria-label="Close">✕</button></div>
+  <div class="lb-top"><span class="lb-count" id="lbCount">1 / 100 photos</span><button class="lb-close" id="lbClose" type="button" aria-label="Close">✕</button></div>
   <div class="lb-imgwrap"><img id="lbImg" alt=""></div>
   <div class="lb-bot"><span class="lb-when" id="lbWhen"></span><span class="lb-cap" id="lbCap"></span></div>
   <button class="lb-nav prev" id="lbPrev" type="button" aria-label="Previous photo">‹</button>
@@ -1070,7 +1106,7 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
 <audio id="bgm" src="../bgm.mp3?v=2" preload="auto" loop></audio>
 
 <script>
-const DATA = {"photos":[{"s":"../photos/01.jpg?v=4","w":765,"h":1200,"d":1,"ds":"2026. 01. 01","t":"","c":"「2026, Ready, Set, Go!」 — opening the door to the new year"},{"s":"../photos/02.jpg?v=4","w":675,"h":1200,"d":5,"ds":"2026. 01. 05","t":"","c":"Sky inside a heart, two kids in Santa scarves"},{"s":"../photos/03.jpg?v=4","w":1200,"h":554,"d":9,"ds":"2026. 01. 09","t":"","c":"Today's face at the counter"},{"s":"../photos/04.jpg?v=4","w":1200,"h":1078,"d":13,"ds":"2026. 01. 13","t":"","c":"A birthday party beneath heart balloons"},{"s":"../photos/05.jpg?v=4","w":554,"h":1200,"d":16,"ds":"2026. 01. 16","t":"","c":"「BETTER ME」 in front of the mirror"},{"s":"../photos/06.jpg?v=4","w":900,"h":1200,"d":20,"ds":"2026. 01. 20","t":"","c":"Woojin in his school uniform, flashing a V"},{"s":"../photos/07.jpg?v=4","w":554,"h":1200,"d":24,"ds":"2026. 01. 24","t":"","c":"「AMUSING」 the two of us in a pink mirror"},{"s":"../photos/08.jpg?v=4","w":675,"h":1200,"d":28,"ds":"2026. 01. 28","t":"","c":"The Good Morning Pet desk, with our mascot"},{"s":"../photos/09.jpg?v=4","w":900,"h":1200,"d":32,"ds":"2026. 02. 01","t":"","c":"Under the eaves of a hanok, side by side"},{"s":"../photos/10.jpg?v=4","w":1200,"h":900,"d":36,"ds":"2026. 02. 05","t":"","c":"At a café, gathered around"},{"s":"../photos/11.jpg?v=4","w":1200,"h":800,"d":40,"ds":"2026. 02. 09","t":"","c":"Waving a white cloth in the open field"},{"s":"../photos/12.jpg?v=4","w":800,"h":1200,"d":44,"ds":"2026. 02. 13","t":"","c":"Family photo — the whole family, one frame"},{"s":"../photos/13.jpg?v=4","w":1200,"h":800,"d":47,"ds":"2026. 02. 16","t":"","c":"A bouquet in hand, walking hand in hand"},{"s":"../photos/14.jpg?v=4","w":900,"h":1200,"d":51,"ds":"2026. 02. 20","t":"","c":"「Noble」, feet in the water, a finger heart"},{"s":"../photos/15.jpg?v=4","w":716,"h":1000,"d":55,"ds":"2026. 02. 24","t":"","c":"Superhero Dad — happy birthday"},{"s":"../photos/16.jpg?v=4","w":900,"h":1200,"d":59,"ds":"2026. 02. 28","t":"","c":"「Happy HEEJIN Day」"},{"s":"../photos/17.jpg?v=4","w":1200,"h":1108,"d":63,"ds":"2026. 03. 04","t":"","c":"Heart balloons and a bouquet — a day to celebrate"},{"s":"../photos/18.jpg?v=4","w":554,"h":1200,"d":67,"ds":"2026. 03. 08","t":"","c":"A day of the director in his white coat"},{"s":"../photos/19.jpg?v=4","w":1200,"h":900,"d":71,"ds":"2026. 03. 12","t":"","c":"In the operating room, the director at work"},{"s":"../photos/20.jpg?v=4","w":1200,"h":800,"d":75,"ds":"2026. 03. 16","t":"","c":"On the railway tracks, in school uniform"},{"s":"../photos/21.jpg?v=4","w":1200,"h":900,"d":78,"ds":"2026. 03. 19","t":"","c":"At a Japanese restaurant, a table full"},{"s":"../photos/22.jpg?v=4","w":554,"h":1200,"d":82,"ds":"2026. 03. 23","t":"","c":"Three of us in front of a giant cat"},{"s":"../photos/23.jpg?v=4","w":994,"h":1200,"d":86,"ds":"2026. 03. 27","t":"","c":"In the dark, leaning on each other"},{"s":"../photos/24.jpg?v=4","w":1200,"h":900,"d":90,"ds":"2026. 03. 31","t":"","c":"International Exchange Program — with veterinarians of the world"},{"s":"../photos/25.jpg?v=4","w":800,"h":1200,"d":94,"ds":"2026. 04. 04","t":"","c":"A single red rose, in the studio"},{"s":"../photos/26.jpg?v=4","w":750,"h":1200,"d":98,"ds":"2026. 04. 08","t":"","c":"Family photo — the four of us and two dogs on black"},{"s":"../photos/27.jpg?v=4","w":800,"h":1200,"d":102,"ds":"2026. 04. 12","t":"","c":"A glowing smile in black and white"},{"s":"../photos/28.jpg?v=4","w":1200,"h":675,"d":106,"ds":"2026. 04. 16","t":"","c":"Still ourselves in front of the camera"},{"s":"../photos/29.jpg?v=4","w":900,"h":1200,"d":109,"ds":"2026. 04. 19","t":"","c":"Navy suit and black dress"},{"s":"../photos/30.jpg?v=4","w":900,"h":1200,"d":113,"ds":"2026. 04. 23","t":"","c":"A foot-soak date, finger hearts"},{"s":"../photos/31.jpg?v=4","w":642,"h":1200,"d":117,"ds":"2026. 04. 27","t":"","c":"Singing bowl meditation beneath a round lamp"},{"s":"../photos/32.jpg?v=4","w":1200,"h":900,"d":121,"ds":"2026. 05. 01","t":"2026. 11 · Open OR","c":"In front of the open operating room, with the standee"},{"s":"../photos/33.jpg?v=4","w":1200,"h":900,"d":125,"ds":"2026. 05. 05","t":"","c":"Crown on, birthday cake"},{"s":"../photos/34.jpg?v=4","w":554,"h":1200,"d":129,"ds":"2026. 05. 09","t":"","c":"Same spot, hands held, one photo"},{"s":"../photos/35.jpg?v=4","w":1200,"h":900,"d":133,"ds":"2026. 05. 13","t":"","c":"20th anniversary of opening — untying the red ribbon"},{"s":"../photos/36.jpg?v=4","w":1200,"h":895,"d":137,"ds":"2026. 05. 17","t":"","c":"In front of 「Best Practice for a One-Doctor Clinic」"},{"s":"../photos/37.jpg?v=4","w":554,"h":1200,"d":140,"ds":"2026. 05. 20","t":"","c":"A walk with the two kids on the neighborhood hill"},{"s":"../photos/38.jpg?v=4","w":900,"h":1200,"d":144,"ds":"2026. 05. 24","t":"","c":"「Time is not something that passes but something I make」 — with Woojin before the pine tree"},{"s":"../photos/39.jpg?v=4","w":1200,"h":900,"d":148,"ds":"2026. 05. 28","t":"2026. 06. 24 · Konkuk University Business Seminar","c":"Konkuk University Business Seminar — 「Today Matters」"},{"s":"../photos/40.jpg?v=4","w":1200,"h":900,"d":152,"ds":"2026. 06. 01","t":"2026. 06. 24","c":"Receiving a plaque of appreciation"},{"s":"../photos/41.jpg?v=4","w":900,"h":1200,"d":156,"ds":"2026. 06. 05","t":"2026. 06. 24","c":"The director's day, shown on the lecture screen"},{"s":"../photos/42.jpg?v=4","w":1200,"h":900,"d":160,"ds":"2026. 06. 09","t":"2026. 06. 24","c":"「Dr. Bonghwan Jang, Working 2.5 Days a Week · Heejin Yoo, Sincere Management」"},{"s":"../photos/43.jpg?v=4","w":801,"h":1200,"d":164,"ds":"2026. 06. 13","t":"","c":"Family photo — white studio, a kiss"},{"s":"../photos/44.jpg?v=4","w":984,"h":1200,"d":168,"ds":"2026. 06. 17","t":"","c":"The director's portrait in his white coat"},{"s":"../photos/45.jpg?v=4","w":508,"h":1200,"d":171,"ds":"2026. 06. 20","t":"Fukuoka","c":"At the Fukuoka Tower observation deck"},{"s":"../photos/46.jpg?v=4","w":716,"h":1200,"d":175,"ds":"2026. 06. 24","t":"Fukuoka","c":"In yukata, by the sea"},{"s":"../photos/47.jpg?v=4","w":900,"h":1200,"d":179,"ds":"2026. 06. 28","t":"","c":"A family outing on a green forest path"},{"s":"../photos/48.jpg?v=4","w":1200,"h":900,"d":183,"ds":"2026. 07. 02","t":"2026. 05","c":"A spring selfie with our daughter"},{"s":"../photos/49.jpg?v=4","w":1200,"h":900,"d":187,"ds":"2026. 07. 06","t":"","c":"「Introducing Good Morning Pet」 — on the lecture stage"},{"s":"../photos/50.jpg?v=4","w":516,"h":1200,"d":191,"ds":"2026. 07. 10","t":"Fukuoka","c":"At Fukuoka Tower"},{"s":"../photos/51.jpg?v=4","w":554,"h":1200,"d":195,"ds":"2026. 07. 14","t":"","c":"With the pigeons on the railing, a handful of heart"},{"s":"../photos/52.jpg?v=4","w":1200,"h":900,"d":198,"ds":"2026. 07. 17","t":"","c":"In Doosan Bears jerseys, a table full"},{"s":"../photos/53.jpg?v=4","w":554,"h":1200,"d":202,"ds":"2026. 07. 21","t":"","c":"Under the chandelier, the two of us"},{"s":"../photos/54.jpg?v=4","w":900,"h":1200,"d":206,"ds":"2026. 07. 25","t":"Shanghai","c":"Walking the Bund, Shanghai"},{"s":"../photos/55.jpg?v=4","w":800,"h":1200,"d":210,"ds":"2026. 07. 29","t":"","c":"At the ARA general meeting"},{"s":"../photos/56.jpg?v=4","w":554,"h":1200,"d":214,"ds":"2026. 08. 02","t":"","c":"A pigeon on the arm, a white dog beside us"},{"s":"../photos/57.jpg?v=4","w":701,"h":1200,"d":218,"ds":"2026. 08. 06","t":"","c":"The sea and Nua"},{"s":"../photos/58.jpg?v=4","w":1200,"h":1200,"d":222,"ds":"2026. 08. 10","t":"2026. 08. 08 · International Cat Day","c":"International Cat Day — the Catch Me pet food donation challenge"},{"s":"../photos/59.jpg?v=4","w":1200,"h":900,"d":226,"ds":"2026. 08. 14","t":"","c":"A thumbs-up with Woojin"},{"s":"../photos/60.jpg?v=4","w":900,"h":1200,"d":229,"ds":"2026. 08. 17","t":"","c":"By the river at night, the four of us"},{"s":"../photos/61.jpg?v=4","w":900,"h":1200,"d":233,"ds":"2026. 08. 21","t":"","c":"A street selfie with Woojin"},{"s":"../photos/62.jpg?v=4","w":900,"h":1200,"d":237,"ds":"2026. 08. 25","t":"2026. 08. 29 — 30 · BVC Busan","c":"BVC 2026 Busan — presenting a plaque of appreciation"},{"s":"../photos/63.jpg?v=4","w":1200,"h":900,"d":241,"ds":"2026. 08. 29","t":"","c":"「Introducing Good Morning Pet」 — the lecture hall"},{"s":"../photos/64.jpg?v=4","w":1200,"h":554,"d":245,"ds":"2026. 09. 02","t":"","c":"Gaenari Kindergarten Presentation Day"},{"s":"../photos/65.jpg?v=4","w":1010,"h":1200,"d":249,"ds":"2026. 09. 06","t":"2026. 11. 26 · Korea Pet Culture Awards","c":"2026 Korea Pet Culture Awards — photo wall"},{"s":"../photos/66.jpg?v=4","w":900,"h":1200,"d":253,"ds":"2026. 09. 10","t":"2026. 12 · Jeju","c":"In front of camellia blossoms"},{"s":"../photos/67.jpg?v=4","w":900,"h":1200,"d":257,"ds":"2026. 09. 14","t":"2026. 11. 26","c":"With the honored guests of the Korean Veterinary Association"},{"s":"../photos/68.jpg?v=4","w":900,"h":1200,"d":260,"ds":"2026. 09. 17","t":"2026. 12 · Jeju","c":"Hand in hand before the Hyeopjae-ri marker stone"},{"s":"../photos/69.jpg?v=4","w":554,"h":1200,"d":264,"ds":"2026. 09. 21","t":"2026. 11 · CSAT","c":"In front of the exam hall — father and son"},{"s":"../photos/70.jpg?v=4","w":920,"h":1200,"d":268,"ds":"2026. 09. 25","t":"2026. 11. 26","c":"At the photo wall, arms full of flowers"},{"s":"../photos/71.jpg?v=4","w":900,"h":1200,"d":272,"ds":"2026. 09. 29","t":"2026. 12 · Jeju","c":"In front of a bear made of flowers"},{"s":"../photos/72.jpg?v=4","w":860,"h":1200,"d":276,"ds":"2026. 10. 03","t":"2026. 11. 26","c":"The two of us on stage"},{"s":"../photos/73.jpg?v=4","w":554,"h":1200,"d":280,"ds":"2026. 10. 07","t":"2026. 12 · Jeju","c":"Arms wide open before the wind turbines"},{"s":"../photos/74.jpg?v=4","w":900,"h":1200,"d":284,"ds":"2026. 10. 11","t":"2026. 12 · Christmas","c":"Before the same tree, smiling at each other"},{"s":"../photos/75.jpg?v=4","w":1200,"h":554,"d":288,"ds":"2026. 10. 15","t":"2026. 12 · Jeju","c":"In front of the white lighthouse"},{"s":"../photos/76.jpg?v=4","w":1200,"h":1086,"d":291,"ds":"2026. 10. 18","t":"2026. 11. 26","c":"A certificate and a trophy — a moment of glory"},{"s":"../photos/77.jpg?v=4","w":554,"h":1200,"d":295,"ds":"2026. 10. 22","t":"2026. 12 · Jeju","c":"Facing the camera before the white lighthouse"},{"s":"../photos/78.jpg?v=4","w":554,"h":1200,"d":299,"ds":"2026. 10. 26","t":"2026. 11. 26","c":"Three of us before the Gwanghwamun billboard"},{"s":"../photos/79.jpg?v=4","w":554,"h":1200,"d":303,"ds":"2026. 10. 30","t":"2026. 12 · Jeju","c":"At the coastal trail sign — the vice director"},{"s":"../photos/80.jpg?v=4","w":554,"h":1200,"d":307,"ds":"2026. 11. 03","t":"2026. 11. 26","c":"The award ceremony with the whole family"},{"s":"../photos/81.jpg?v=4","w":554,"h":1200,"d":311,"ds":"2026. 11. 07","t":"2026. 12 · Jeju","c":"The same spot — the director"},{"s":"../photos/82.jpg?v=4","w":554,"h":1200,"d":315,"ds":"2026. 11. 11","t":"2026. 11. 26","c":"In front of 「Because It Will Shine Brighter」"},{"s":"../photos/83.jpg?v=4","w":900,"h":1200,"d":319,"ds":"2026. 11. 15","t":"2026. 12 · Jeju","c":"Hand in hand on the walkway to the lighthouse and windmills"},{"s":"../photos/84.jpg?v=4","w":900,"h":1200,"d":322,"ds":"2026. 11. 18","t":"2026. 12 · Airport","c":"At the airport, a departure selfie"},{"s":"../photos/85.jpg?v=4","w":554,"h":1200,"d":326,"ds":"2026. 11. 22","t":"2026. 12 · Airport","c":"The director walking through the airport"},{"s":"../photos/86.jpg?v=4","w":900,"h":1200,"d":330,"ds":"2026. 11. 26","t":"2026. 12 · Jeju","c":"A little treat for the stray cats"},{"s":"../photos/87.jpg?v=4","w":945,"h":976,"d":334,"ds":"2026. 11. 30","t":"2026. 12 · Christmas","c":"「Each Other. Face to Face. Laughing.」"},{"s":"../photos/88.jpg?v=4","w":554,"h":1200,"d":338,"ds":"2026. 12. 04","t":"2026. 12 · Christmas","c":"「I will always live rightly」 — a Christmas handwritten letter"},{"s":"../photos/89.jpg?v=4","w":1200,"h":676,"d":342,"ds":"2026. 12. 08","t":"2026. 12 · Jeju","c":"Jeju AI Camp — on the sofa, cheering together"},{"s":"../photos/90.jpg?v=4","w":1200,"h":676,"d":346,"ds":"2026. 12. 12","t":"2026. 12 · Jeju","c":"Jeju AI Camp — a lecture on the screen"},{"s":"../photos/91.jpg?v=4","w":554,"h":1200,"d":350,"ds":"2026. 12. 16","t":"2026. 12 · Jeju","c":"Jeju AI Camp — beyond the laptops, all together"},{"s":"../photos/92.jpg?v=4","w":900,"h":1200,"d":353,"ds":"2026. 12. 19","t":"2026. 12 · Jeju","c":"Sitting across from each other by the window"},{"s":"../photos/93.jpg?v=4","w":480,"h":853,"d":357,"ds":"2026. 12. 23","t":"2026. 12. 22 — 25 · Jeju","c":"ADIEU 2026 · JEJU"},{"s":"../photos/94.jpg?v=4","w":812,"h":1200,"d":361,"ds":"2026. 12. 27","t":"2026. 12 · Jeju","c":"Facing the camera before a window full of sea"},{"s":"../photos/95.jpg?v=4","w":900,"h":1200,"d":365,"ds":"2026. 12. 31","t":"2026. 12. 22 — 25 · Jeju","c":"A window full of sea, our arms wide open"}]};
+const DATA = {"photos":[{"s":"../photos/01.jpg?v=5","w":765,"h":1200,"d":1,"ds":"2026. 01. 01","t":"","c":"「2026, Ready, Set, Go!」 — opening the door to the new year"},{"s":"../photos/02.jpg?v=5","w":675,"h":1200,"d":5,"ds":"2026. 01. 05","t":"","c":"Sky inside a heart, two kids in Santa scarves"},{"s":"../photos/03.jpg?v=5","w":1200,"h":554,"d":8,"ds":"2026. 01. 08","t":"","c":"Today's face at the counter"},{"s":"../photos/04.jpg?v=5","w":1200,"h":1078,"d":12,"ds":"2026. 01. 12","t":"","c":"A birthday party beneath heart balloons"},{"s":"../photos/05.jpg?v=5","w":554,"h":1200,"d":16,"ds":"2026. 01. 16","t":"","c":"「BETTER ME」 in front of the mirror"},{"s":"../photos/06.jpg?v=5","w":900,"h":1200,"d":19,"ds":"2026. 01. 19","t":"","c":"Woojin in his school uniform, flashing a V"},{"s":"../photos/07.jpg?v=5","w":554,"h":1200,"d":23,"ds":"2026. 01. 23","t":"","c":"「AMUSING」 the two of us in a pink mirror"},{"s":"../photos/08.jpg?v=5","w":675,"h":1200,"d":27,"ds":"2026. 01. 27","t":"","c":"The Good Morning Pet desk, with our mascot"},{"s":"../photos/09.jpg?v=5","w":900,"h":1200,"d":30,"ds":"2026. 01. 30","t":"","c":"Under the eaves of a hanok, side by side"},{"s":"../photos/10.jpg?v=5","w":1200,"h":900,"d":34,"ds":"2026. 02. 03","t":"","c":"At a café, gathered around"},{"s":"../photos/11.jpg?v=5","w":1200,"h":800,"d":38,"ds":"2026. 02. 07","t":"","c":"Waving a white cloth in the open field"},{"s":"../photos/12.jpg?v=5","w":800,"h":1200,"d":41,"ds":"2026. 02. 10","t":"","c":"Family photo — the whole family, one frame"},{"s":"../photos/13.jpg?v=5","w":1200,"h":800,"d":45,"ds":"2026. 02. 14","t":"","c":"A bouquet in hand, walking hand in hand"},{"s":"../photos/14.jpg?v=5","w":900,"h":1200,"d":49,"ds":"2026. 02. 18","t":"","c":"「Noble」, feet in the water, a finger heart"},{"s":"../photos/15.jpg?v=5","w":716,"h":1000,"d":52,"ds":"2026. 02. 21","t":"","c":"Superhero Dad — happy birthday"},{"s":"../photos/16.jpg?v=5","w":900,"h":1200,"d":56,"ds":"2026. 02. 25","t":"","c":"「Happy HEEJIN Day」"},{"s":"../photos/17.jpg?v=5","w":1200,"h":1108,"d":60,"ds":"2026. 03. 01","t":"","c":"Heart balloons and a bouquet — a day to celebrate"},{"s":"../photos/18.jpg?v=5","w":554,"h":1200,"d":64,"ds":"2026. 03. 05","t":"","c":"A day of the director in his white coat"},{"s":"../photos/19.jpg?v=5","w":1200,"h":900,"d":67,"ds":"2026. 03. 08","t":"","c":"In the operating room, the director at work"},{"s":"../photos/20.jpg?v=5","w":1200,"h":800,"d":71,"ds":"2026. 03. 12","t":"","c":"On the railway tracks, in school uniform"},{"s":"../photos/21.jpg?v=5","w":1200,"h":900,"d":75,"ds":"2026. 03. 16","t":"","c":"At a Japanese restaurant, a table full"},{"s":"../photos/22.jpg?v=5","w":554,"h":1200,"d":78,"ds":"2026. 03. 19","t":"","c":"Three of us in front of a giant cat"},{"s":"../photos/23.jpg?v=5","w":994,"h":1200,"d":82,"ds":"2026. 03. 23","t":"","c":"In the dark, leaning on each other"},{"s":"../photos/24.jpg?v=5","w":1200,"h":900,"d":86,"ds":"2026. 03. 27","t":"","c":"International Exchange Program — with veterinarians of the world"},{"s":"../photos/25.jpg?v=5","w":800,"h":1200,"d":89,"ds":"2026. 03. 30","t":"","c":"A single red rose, in the studio"},{"s":"../photos/26.jpg?v=5","w":750,"h":1200,"d":93,"ds":"2026. 04. 03","t":"","c":"Family photo — the four of us and two dogs on black"},{"s":"../photos/27.jpg?v=5","w":800,"h":1200,"d":97,"ds":"2026. 04. 07","t":"","c":"A glowing smile in black and white"},{"s":"../photos/28.jpg?v=5","w":1200,"h":675,"d":100,"ds":"2026. 04. 10","t":"","c":"Still ourselves in front of the camera"},{"s":"../photos/29.jpg?v=5","w":900,"h":1200,"d":104,"ds":"2026. 04. 14","t":"","c":"Navy suit and black dress"},{"s":"../photos/30.jpg?v=5","w":900,"h":1200,"d":108,"ds":"2026. 04. 18","t":"","c":"A foot-soak date, finger hearts"},{"s":"../photos/31.jpg?v=5","w":642,"h":1200,"d":111,"ds":"2026. 04. 21","t":"","c":"Singing bowl meditation beneath a round lamp"},{"s":"../photos/32.jpg?v=5","w":1200,"h":900,"d":115,"ds":"2026. 04. 25","t":"2026. 11 · Open OR","c":"In front of the open operating room, with the standee"},{"s":"../photos/33.jpg?v=5","w":1200,"h":900,"d":119,"ds":"2026. 04. 29","t":"","c":"Crown on, birthday cake"},{"s":"../photos/34.jpg?v=5","w":554,"h":1200,"d":122,"ds":"2026. 05. 02","t":"","c":"Same spot, hands held, one photo"},{"s":"../photos/35.jpg?v=5","w":1200,"h":900,"d":126,"ds":"2026. 05. 06","t":"","c":"20th anniversary of opening — untying the red ribbon"},{"s":"../photos/36.jpg?v=5","w":551,"h":1200,"d":130,"ds":"2026. 05. 10","t":"","c":"Mother in hanbok with our daughter"},{"s":"../photos/37.jpg?v=5","w":1200,"h":895,"d":133,"ds":"2026. 05. 13","t":"","c":"In front of 「Best Practice for a One-Doctor Clinic」"},{"s":"../photos/38.jpg?v=5","w":554,"h":1200,"d":137,"ds":"2026. 05. 17","t":"","c":"A walk with the two kids on the neighborhood hill"},{"s":"../photos/39.jpg?v=5","w":900,"h":1200,"d":141,"ds":"2026. 05. 21","t":"","c":"「Time is not something that passes but something I make」 — with Woojin before the pine tree"},{"s":"../photos/40.jpg?v=5","w":1200,"h":900,"d":144,"ds":"2026. 05. 24","t":"2026. 06. 24 · Konkuk University Business Seminar","c":"Konkuk University Business Seminar — 「Today Matters」"},{"s":"../photos/41.jpg?v=5","w":1200,"h":900,"d":148,"ds":"2026. 05. 28","t":"2026. 06. 24","c":"Receiving a plaque of appreciation"},{"s":"../photos/42.jpg?v=5","w":900,"h":1200,"d":152,"ds":"2026. 06. 01","t":"2026. 06. 24","c":"The director's day, shown on the lecture screen"},{"s":"../photos/43.jpg?v=5","w":1200,"h":900,"d":155,"ds":"2026. 06. 04","t":"2026. 06. 24","c":"「Dr. Bonghwan Jang, Working 2.5 Days a Week · Heejin Yoo, Sincere Management」"},{"s":"../photos/44.jpg?v=5","w":801,"h":1200,"d":159,"ds":"2026. 06. 08","t":"","c":"Family photo — white studio, a kiss"},{"s":"../photos/45.jpg?v=5","w":984,"h":1200,"d":163,"ds":"2026. 06. 12","t":"","c":"The director's portrait in his white coat"},{"s":"../photos/46.jpg?v=5","w":508,"h":1200,"d":166,"ds":"2026. 06. 15","t":"Fukuoka","c":"At the Fukuoka Tower observation deck"},{"s":"../photos/47.jpg?v=5","w":716,"h":1200,"d":170,"ds":"2026. 06. 19","t":"Fukuoka","c":"In yukata, by the sea"},{"s":"../photos/48.jpg?v=5","w":1200,"h":675,"d":174,"ds":"2026. 06. 23","t":"Fukuoka","c":"The four of us before the red torii"},{"s":"../photos/49.jpg?v=5","w":900,"h":1200,"d":177,"ds":"2026. 06. 26","t":"","c":"A family outing on a green forest path"},{"s":"../photos/50.jpg?v=5","w":1200,"h":900,"d":181,"ds":"2026. 06. 30","t":"2026. 05","c":"A spring selfie with our daughter"},{"s":"../photos/51.jpg?v=5","w":554,"h":1200,"d":185,"ds":"2026. 07. 04","t":"2026. 07 · Airport","c":"「Welcome to Korea, Tum!」 — at the airport arrivals hall"},{"s":"../photos/52.jpg?v=5","w":1200,"h":900,"d":189,"ds":"2026. 07. 08","t":"","c":"「Introducing Good Morning Pet」 — on the lecture stage"},{"s":"../photos/53.jpg?v=5","w":516,"h":1200,"d":192,"ds":"2026. 07. 11","t":"Fukuoka","c":"At Fukuoka Tower"},{"s":"../photos/54.jpg?v=5","w":554,"h":1200,"d":196,"ds":"2026. 07. 15","t":"","c":"With the pigeons on the railing, a handful of heart"},{"s":"../photos/55.jpg?v=5","w":1200,"h":900,"d":200,"ds":"2026. 07. 19","t":"","c":"In Doosan Bears jerseys, a table full"},{"s":"../photos/56.jpg?v=5","w":554,"h":1200,"d":203,"ds":"2026. 07. 22","t":"","c":"Under the chandelier, the two of us"},{"s":"../photos/57.jpg?v=5","w":900,"h":1200,"d":207,"ds":"2026. 07. 26","t":"Shanghai","c":"Walking the Bund, Shanghai"},{"s":"../photos/58.jpg?v=5","w":800,"h":1200,"d":211,"ds":"2026. 07. 30","t":"","c":"At the ARA general meeting"},{"s":"../photos/59.jpg?v=5","w":554,"h":1200,"d":214,"ds":"2026. 08. 02","t":"","c":"A pigeon on the arm, a white dog beside us"},{"s":"../photos/60.jpg?v=5","w":701,"h":1200,"d":218,"ds":"2026. 08. 06","t":"","c":"The sea and Nua"},{"s":"../photos/61.jpg?v=5","w":1200,"h":1200,"d":222,"ds":"2026. 08. 10","t":"2026. 08. 08 · International Cat Day","c":"International Cat Day — the Catch Me pet food donation challenge"},{"s":"../photos/62.jpg?v=5","w":1200,"h":674,"d":225,"ds":"2026. 08. 13","t":"","c":"Three generations together, one selfie"},{"s":"../photos/63.jpg?v=5","w":1200,"h":900,"d":229,"ds":"2026. 08. 17","t":"","c":"A thumbs-up with Woojin"},{"s":"../photos/64.jpg?v=5","w":900,"h":1200,"d":233,"ds":"2026. 08. 21","t":"","c":"By the river at night, the four of us"},{"s":"../photos/65.jpg?v=5","w":900,"h":1200,"d":236,"ds":"2026. 08. 24","t":"","c":"A street selfie with Woojin"},{"s":"../photos/66.jpg?v=5","w":900,"h":1200,"d":240,"ds":"2026. 08. 28","t":"2026. 08. 29 — 30 · BVC Busan","c":"BVC 2026 Busan — presenting a plaque of appreciation"},{"s":"../photos/67.jpg?v=5","w":1200,"h":900,"d":244,"ds":"2026. 09. 01","t":"","c":"「Introducing Good Morning Pet」 — the lecture hall"},{"s":"../photos/68.jpg?v=5","w":554,"h":1200,"d":247,"ds":"2026. 09. 04","t":"","c":"In the hospital lobby, with a visiting honored guest"},{"s":"../photos/69.jpg?v=5","w":1200,"h":554,"d":251,"ds":"2026. 09. 08","t":"","c":"Gaenari Kindergarten Presentation Day"},{"s":"../photos/70.jpg?v=5","w":1010,"h":1200,"d":255,"ds":"2026. 09. 12","t":"2026. 11. 26 · Korea Pet Culture Awards","c":"2026 Korea Pet Culture Awards — photo wall"},{"s":"../photos/71.jpg?v=5","w":900,"h":1200,"d":258,"ds":"2026. 09. 15","t":"2026. 12 · Jeju","c":"In front of camellia blossoms"},{"s":"../photos/72.jpg?v=5","w":900,"h":1200,"d":262,"ds":"2026. 09. 19","t":"2026. 11. 26","c":"With the honored guests of the Korean Veterinary Association"},{"s":"../photos/73.jpg?v=5","w":900,"h":1200,"d":266,"ds":"2026. 09. 23","t":"2026. 12 · Jeju","c":"Hand in hand before the Hyeopjae-ri marker stone"},{"s":"../photos/74.jpg?v=5","w":554,"h":1200,"d":269,"ds":"2026. 09. 26","t":"2026. 11 · CSAT","c":"In front of the exam hall — father and son"},{"s":"../photos/75.jpg?v=5","w":920,"h":1200,"d":273,"ds":"2026. 09. 30","t":"2026. 11. 26","c":"At the photo wall, arms full of flowers"},{"s":"../photos/76.jpg?v=5","w":900,"h":1200,"d":277,"ds":"2026. 10. 04","t":"2026. 12 · Jeju","c":"In front of a bear made of flowers"},{"s":"../photos/77.jpg?v=5","w":860,"h":1200,"d":280,"ds":"2026. 10. 07","t":"2026. 11. 26","c":"The two of us on stage"},{"s":"../photos/78.jpg?v=5","w":554,"h":1200,"d":284,"ds":"2026. 10. 11","t":"2026. 12 · Jeju","c":"Arms wide open before the wind turbines"},{"s":"../photos/79.jpg?v=5","w":900,"h":1200,"d":288,"ds":"2026. 10. 15","t":"2026. 12 · Christmas","c":"Before the same tree, smiling at each other"},{"s":"../photos/80.jpg?v=5","w":1200,"h":554,"d":291,"ds":"2026. 10. 18","t":"2026. 12 · Jeju","c":"In front of the white lighthouse"},{"s":"../photos/81.jpg?v=5","w":1200,"h":1086,"d":295,"ds":"2026. 10. 22","t":"2026. 11. 26","c":"A certificate and a trophy — a moment of glory"},{"s":"../photos/82.jpg?v=5","w":554,"h":1200,"d":299,"ds":"2026. 10. 26","t":"2026. 12 · Jeju","c":"Facing the camera before the white lighthouse"},{"s":"../photos/83.jpg?v=5","w":554,"h":1200,"d":302,"ds":"2026. 10. 29","t":"2026. 11. 26","c":"Three of us before the Gwanghwamun billboard"},{"s":"../photos/84.jpg?v=5","w":554,"h":1200,"d":306,"ds":"2026. 11. 02","t":"2026. 12 · Jeju","c":"At the coastal trail sign — the vice director"},{"s":"../photos/85.jpg?v=5","w":554,"h":1200,"d":310,"ds":"2026. 11. 06","t":"2026. 11. 26","c":"The award ceremony with the whole family"},{"s":"../photos/86.jpg?v=5","w":554,"h":1200,"d":314,"ds":"2026. 11. 10","t":"2026. 12 · Jeju","c":"The same spot — the director"},{"s":"../photos/87.jpg?v=5","w":554,"h":1200,"d":317,"ds":"2026. 11. 13","t":"2026. 11. 26","c":"In front of 「Because It Will Shine Brighter」"},{"s":"../photos/88.jpg?v=5","w":900,"h":1200,"d":321,"ds":"2026. 11. 17","t":"2026. 12 · Jeju","c":"Hand in hand on the walkway to the lighthouse and windmills"},{"s":"../photos/89.jpg?v=5","w":900,"h":1200,"d":325,"ds":"2026. 11. 21","t":"2026. 12 · Airport","c":"At the airport, a departure selfie"},{"s":"../photos/90.jpg?v=5","w":554,"h":1200,"d":328,"ds":"2026. 11. 24","t":"2026. 12 · Airport","c":"The director walking through the airport"},{"s":"../photos/91.jpg?v=5","w":900,"h":1200,"d":332,"ds":"2026. 11. 28","t":"2026. 12 · Jeju","c":"A little treat for the stray cats"},{"s":"../photos/92.jpg?v=5","w":945,"h":976,"d":336,"ds":"2026. 12. 02","t":"2026. 12 · Christmas","c":"「Each Other. Face to Face. Laughing.」"},{"s":"../photos/93.jpg?v=5","w":554,"h":1200,"d":339,"ds":"2026. 12. 05","t":"2026. 12 · Christmas","c":"「I will always live rightly」 — a Christmas handwritten letter"},{"s":"../photos/94.jpg?v=5","w":1200,"h":676,"d":343,"ds":"2026. 12. 09","t":"2026. 12 · Jeju","c":"Jeju AI Camp — on the sofa, cheering together"},{"s":"../photos/95.jpg?v=5","w":1200,"h":676,"d":347,"ds":"2026. 12. 13","t":"2026. 12 · Jeju","c":"Jeju AI Camp — a lecture on the screen"},{"s":"../photos/96.jpg?v=5","w":554,"h":1200,"d":350,"ds":"2026. 12. 16","t":"2026. 12 · Jeju","c":"Jeju AI Camp — beyond the laptops, all together"},{"s":"../photos/97.jpg?v=5","w":900,"h":1200,"d":354,"ds":"2026. 12. 20","t":"2026. 12 · Jeju","c":"Sitting across from each other by the window"},{"s":"../photos/98.jpg?v=5","w":480,"h":853,"d":358,"ds":"2026. 12. 24","t":"2026. 12. 22 — 25 · Jeju","c":"ADIEU 2026 · JEJU"},{"s":"../photos/99.jpg?v=5","w":812,"h":1200,"d":361,"ds":"2026. 12. 27","t":"2026. 12 · Jeju","c":"Facing the camera before a window full of sea"},{"s":"../photos/100.jpg?v=5","w":900,"h":1200,"d":365,"ds":"2026. 12. 31","t":"2026. 12. 22 — 25 · Jeju","c":"A window full of sea, our arms wide open"}]};
 const SHARE_URL = "https://is.gd/rITfae";
 (function(){
   "use strict";
@@ -1107,6 +1143,163 @@ const SHARE_URL = "https://is.gd/rITfae";
   window.addEventListener("resize", placeSunOrb);
   window.addEventListener("load", placeSunOrb);
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(placeSunOrb);
+
+  /* ---------- landing: gentle gold twinkles + soft firework bursts (canvas, pointer-events none) ---------- */
+  (function landingSparkle(){
+    const cv = $("sparkLayer");
+    if(!cv || !cv.getContext) return;
+    const ctx = cv.getContext("2d");
+    const TINTS = ["255,236,200", "248,214,150", "255,247,232", "246,196,176"];
+    const rnd = (i, k) => { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
+    let W = 0, H = 0, DPR = 1, stars = [], anchors = [], bursts = [], running = false, raf = 0, nextBurst = 0, nextSeed = 1;
+
+    function layout(){
+      const pr = poster.getBoundingClientRect();
+      if(!pr.width || !pr.height) return;
+      W = pr.width; H = pr.height;
+      DPR = Math.min(2, window.devicePixelRatio || 1);
+      cv.width = Math.max(1, Math.round(W * DPR)); cv.height = Math.max(1, Math.round(H * DPR));
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      const sr = btnPlay ? btnPlay.getBoundingClientRect() : null;
+      const yr = poster.querySelector(".p-year");
+      const yb = yr ? yr.getBoundingClientRect() : null;
+      const cx = sr ? sr.left - pr.left + sr.width / 2 : W / 2;
+      const cy = sr ? sr.top - pr.top + sr.height / 2 : H * .45;
+      const rad = sr ? sr.width / 2 : Math.min(W, H) * .25;
+      stars = [];
+      // a soft halo of twinkles around the circular photo / rising sun
+      for(let i = 0; i < 10; i++){
+        const a = (i / 10) * Math.PI * 2 + (rnd(i, 1) - .5) * .22;
+        const rr = rad * (1.07 + rnd(i, 2) * .16);
+        stars.push({ x: cx + Math.cos(a) * rr, y: cy + Math.sin(a) * rr * .95,
+          s: 1.1 + rnd(i, 3) * 1.4, ph: rnd(i, 4) * 6.3, sp: .45 + rnd(i, 5) * .45,
+          dy: .16 + rnd(i, 6) * .2, tint: TINTS[i % TINTS.length], rot: rnd(i, 19) * 1.57 });
+      }
+      // around the "2027"
+      if(yb){
+        const x0 = yb.left - pr.left, y0 = yb.top - pr.top, w = yb.width, h = yb.height;
+        for(let i = 0; i < 6; i++){
+          const left = i % 2 === 0;
+          stars.push({ x: left ? x0 + rnd(i, 7) * w * .24 : x0 + w * (.76 + rnd(i, 7) * .24),
+            y: y0 + rnd(i, 8) * h, s: 1 + rnd(i, 9) * 1.2, ph: rnd(i, 10) * 6.3,
+            sp: .4 + rnd(i, 11) * .4, dy: .12 + rnd(i, 12) * .15, tint: TINTS[(i + 1) % TINTS.length], rot: rnd(i, 20) * 1.57 });
+        }
+      }
+      // a few loose in the morning sky
+      for(let i = 0; i < 5; i++){
+        stars.push({ x: W * (.1 + .8 * rnd(i, 13)), y: H * (.18 + .2 * rnd(i, 14)),
+          s: .9 + rnd(i, 15) * 1.0, ph: rnd(i, 16) * 6.3, sp: .3 + rnd(i, 17) * .3,
+          dy: .1 + rnd(i, 18) * .12, tint: TINTS[(i + 2) % TINTS.length], rot: rnd(i, 21) * 1.57 });
+      }
+      // soft firework origins: just outside the photo halo & beside the title
+      anchors = [
+        { x: cx - rad * 1.02, y: cy - rad * .74 },
+        { x: cx + rad * 1.02, y: cy - rad * .78 },
+        { x: cx - rad * .62, y: cy - rad * 1.2 },
+        { x: cx + rad * .62, y: cy - rad * 1.18 }
+      ];
+      bursts = [];
+      if(reduced) drawStatic();
+    }
+
+    function star(x, y, s, alpha, tint, rot){
+      if(alpha <= .01) return;
+      ctx.save();
+      ctx.translate(x, y);
+      if(rot) ctx.rotate(rot);
+      const g = ctx.createRadialGradient(0, 0, 0, 0, 0, s * 3.4);
+      g.addColorStop(0, "rgba(" + tint + "," + (alpha * .5).toFixed(3) + ")");
+      g.addColorStop(1, "rgba(" + tint + ",0)");
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(0, 0, s * 3.4, 0, Math.PI * 2); ctx.fill();
+      const q = s * .2;
+      ctx.fillStyle = "rgba(" + tint + "," + alpha.toFixed(3) + ")";
+      ctx.beginPath();
+      ctx.moveTo(0, -s * 2); ctx.quadraticCurveTo(q, -q, s * 2, 0);
+      ctx.quadraticCurveTo(q, q, 0, s * 2);
+      ctx.quadraticCurveTo(-q, q, -s * 2, 0);
+      ctx.quadraticCurveTo(-q, -q, 0, -s * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawStars(t){
+      for(const st of stars){
+        const tw = .5 + .5 * Math.sin(t * st.sp * 1.5 + st.ph);
+        const a = .08 + .52 * tw * tw;
+        const drift = (t * st.dy * 5) % 12;
+        star(st.x, st.y - drift, st.s * (.82 + .22 * tw), a, st.tint, st.rot);
+      }
+    }
+
+    function spawnBurst(t){
+      if(!anchors.length) return;
+      const a = anchors[Math.floor(Math.random() * anchors.length)];
+      bursts.push({ x: a.x + (Math.random() - .5) * 16, y: a.y + (Math.random() - .5) * 16,
+        t0: t, life: 1.8 + Math.random() * .5, n: 12 + Math.floor(Math.random() * 4),
+        R: 44 + Math.random() * 26, tint: TINTS[Math.floor(Math.random() * TINTS.length)], seed: nextSeed++ });
+    }
+
+    function drawBurst(b, t){
+      const p = (t - b.t0) / b.life;
+      if(p < 0) return true;
+      if(p >= 1) return false;
+      const e = 1 - Math.pow(1 - p, 3);
+      const fl = Math.max(0, 1 - p * 6);
+      if(fl > 0){
+        const g = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.R * .44);
+        g.addColorStop(0, "rgba(" + b.tint + "," + (.2 * fl).toFixed(3) + ")");
+        g.addColorStop(1, "rgba(" + b.tint + ",0)");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(b.x, b.y, b.R * .44, 0, Math.PI * 2); ctx.fill();
+      }
+      const fade = Math.pow(1 - p, 1.7) * .62;
+      for(let i = 0; i < b.n; i++){
+        const ang = (i / b.n) * Math.PI * 2 + rnd(b.seed, i) * .5;
+        const rr = b.R * e * (.7 + .3 * rnd(i, b.seed + 7));
+        const px = b.x + Math.cos(ang) * rr, py = b.y + Math.sin(ang) * rr + p * p * 12;
+        const sz = Math.max(.5, (1.5 - p * .8) * (.75 + .4 * rnd(i, b.seed + 3)));
+        star(px, py, sz, fade, b.tint, ang);
+      }
+      return true;
+    }
+
+    function drawStatic(){
+      ctx.clearRect(0, 0, W, H);
+      for(const st of stars){
+        const tw = .5 + .5 * Math.sin(1.1 * st.sp * 1.5 + st.ph);
+        star(st.x, st.y, st.s, .08 + .42 * tw * tw, st.tint, st.rot);
+      }
+    }
+
+    function frame(now){
+      if(!running) return;
+      if(poster.classList.contains("hide")){ running = false; return; }
+      raf = requestAnimationFrame(frame);
+      if(document.hidden) return;
+      const r = poster.getBoundingClientRect();
+      if(r.bottom <= 0 || r.top >= window.innerHeight) return;
+      const t = now / 1000;
+      if(!nextBurst) nextBurst = t + .8;
+      if(t >= nextBurst){ spawnBurst(t); nextBurst = t + 3.4 + Math.random() * 2.4; }
+      ctx.clearRect(0, 0, W, H);
+      bursts = bursts.filter(b => drawBurst(b, t));
+      drawStars(t);
+    }
+
+    function start(){
+      layout();
+      if(reduced){ drawStatic(); return; }
+      if(running) return;
+      running = true; nextBurst = 0;
+      raf = requestAnimationFrame(frame);
+    }
+
+    layout();
+    if(!reduced) start();
+    window.addEventListener("resize", layout);
+    window.addEventListener("load", layout);
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+  })();
 
   /* ---------- preload (next frames ahead so nothing flashes blank) ---------- */
   const cache = new Array(N).fill(null);
