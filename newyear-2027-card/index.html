@@ -81,9 +81,20 @@ a{color:inherit}
 .poster{position:absolute;inset:0;z-index:5;overflow:hidden;cursor:pointer;transition:opacity .7s ease,visibility .7s;
   background:radial-gradient(120% 72% at 50% 100%,#fbe9d5 0%,#faf4ea 46%,#faf7f2 100%)}
 .poster.hide{opacity:0;visibility:hidden;pointer-events:none}
-.poster-land{position:absolute;left:0;right:0;bottom:0;height:46%;z-index:1;pointer-events:none;display:flex;justify-content:center}
+/* sunrise entrance: warm sky wash (z0) → crimson sun orb behind the ridge (z1) → blue mountains (z2) → content/photo (z3) */
+.sky-warm{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(62% 46% at var(--orb-x,50%) var(--orb-y,45%),rgba(240,146,92,.40) 0%,rgba(243,166,106,.24) 34%,rgba(246,190,140,.09) 58%,rgba(246,190,140,0) 78%);
+  animation:skyWarm 2.1s cubic-bezier(.3,.4,.3,1) both}
+@keyframes skyWarm{0%{opacity:0}45%{opacity:.45}100%{opacity:1}}
+.sun-orb{position:absolute;left:var(--orb-x,50%);top:var(--orb-y,45%);width:var(--orb-d,min(55vw,222px));height:var(--orb-d,min(55vw,222px));border-radius:50%;z-index:1;pointer-events:none;
+  background:radial-gradient(circle at 50% 34%,#ee9a5c 0%,#e0754d 34%,#d45b3e 66%,#b23a2a 100%);
+  transform:translate(-50%,-50%);animation:orbRise 2s cubic-bezier(.22,1,.36,1) both}
+.sun-orb::before{content:"";position:absolute;inset:-170px;border-radius:50%;z-index:-1;pointer-events:none;
+  background:radial-gradient(circle,rgba(232,132,72,.55) 0%,rgba(224,112,63,.34) 34%,rgba(224,112,63,.14) 55%,rgba(224,112,63,.045) 68%,rgba(224,112,63,0) 76%)}
+@keyframes orbRise{0%{transform:translate(-50%,-50%) translateY(var(--orb-rise,40vh)) scale(.96)}100%{transform:translate(-50%,-50%) translateY(0) scale(1)}}
+.poster-land{position:absolute;left:0;right:0;bottom:0;height:46%;z-index:2;pointer-events:none;display:flex;justify-content:center}
 .poster-land svg{width:100%;max-width:none;height:100%;display:block;overflow:visible}
-.poster-inner{position:relative;z-index:2;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;
+.poster-inner{position:relative;z-index:3;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;
   padding:calc(env(safe-area-inset-top,0px) + clamp(24px,4.6vh,44px)) 20px calc(env(safe-area-inset-bottom,0px) + clamp(150px,21vh,190px))}
 .p-top{display:flex;flex-direction:column;align-items:center}
 .p-eyebrow{margin:0;font:400 12.5px var(--serif);letter-spacing:.32em;text-indent:.32em;color:var(--crimson)}
@@ -92,7 +103,8 @@ a{color:inherit}
 .p-title{margin:6px 0 0;font:400 clamp(17px,4.7vw,24px)/1.5 var(--serif);letter-spacing:.12em;text-indent:.12em;color:var(--navy)}
 .p-names{margin:12px 0 0;font:400 12.5px var(--serif);letter-spacing:.32em;text-indent:.32em;color:#59626e}
 .sun-wrap{margin:auto;display:flex;flex-direction:column;align-items:center;padding-top:6px}
-.sun-btn{position:relative;display:block;width:min(55vw,222px);aspect-ratio:1;border-radius:50%;padding:0;border:0;background:none;-webkit-tap-highlight-color:transparent}
+.sun-btn{position:relative;display:block;width:min(55vw,222px);aspect-ratio:1;border-radius:50%;padding:0;border:0;background:none;-webkit-tap-highlight-color:transparent;animation:sunBloom 2s cubic-bezier(.22,1,.36,1) both}
+@keyframes sunBloom{0%{opacity:0;transform:scale(.92)}55%{opacity:0;transform:scale(.92);animation-timing-function:cubic-bezier(.22,1,.36,1)}100%{opacity:1;transform:scale(1)}}
 .sun-btn::before{content:"";position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(circle, rgba(232,132,72,.55) 0%, rgba(224,112,63,.3) 44%, rgba(224,112,63,0) 71%);z-index:0;animation:glowpulse 4.6s ease-in-out infinite}
 .sun-photo{position:absolute;inset:0;border-radius:50%;overflow:hidden;border:5px solid rgba(255,253,248,.96);box-shadow:0 14px 36px rgba(120,60,20,.35),0 0 0 1px rgba(200,120,60,.32);z-index:1}
 .sun-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 56%}
@@ -270,6 +282,8 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
   </div>
 
   <div class="poster" id="poster" role="button" aria-label="음악과 함께 1년 타임랩스 보기">
+    <div class="sky-warm" aria-hidden="true"></div>
+    <div class="sun-orb" id="sunOrb" aria-hidden="true"></div>
     <div class="poster-land" aria-hidden="true"><svg viewBox="0 -24 400 244" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
 <defs>
 <linearGradient id="pgsun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e79255"/><stop offset="1" stop-color="#b23a2a"/></linearGradient>
@@ -920,6 +934,28 @@ const SHARE_URL = "https://is.gd/wciwXH";
 
   const pad3 = n => String(n).padStart(3, "0");
   const clampDay = d => Math.max(1, Math.min(365, d));
+
+  /* ---------- landing sunrise: align the rising sun orb with the circular photo frame ---------- */
+  const btnPlay = $("btnPlay"), landSvg = poster.querySelector(".poster-land svg");
+  function placeSunOrb(){
+    if(!btnPlay || !landSvg) return;
+    const pr = poster.getBoundingClientRect(), br = btnPlay.getBoundingClientRect(), sr = landSvg.getBoundingClientRect();
+    if(!pr.width || !br.width || !sr.height) return;
+    const cx = br.left + br.width / 2 - pr.left, cy = br.top + br.height / 2 - pr.top;
+    const d = btnPlay.offsetWidth + 4;
+    // poster-land svg: viewBox="0 -24 400 244" preserveAspectRatio="xMidYMax slice" → viewBox bottom(220) sits on the box bottom, box center maps to x=200
+    const sc = Math.max(sr.width / 400, sr.height / 244);
+    const ridgeY = sr.bottom - (220 - 114.5) * sc;              // back mountain ridge at the horizontal centre
+    const startY = ridgeY + d / 2 - Math.max(18, d * 0.22);    // tucked low behind the peaks, top arc peeking over the ridge
+    poster.style.setProperty("--orb-x", cx.toFixed(1) + "px");
+    poster.style.setProperty("--orb-y", cy.toFixed(1) + "px");
+    poster.style.setProperty("--orb-d", d.toFixed(1) + "px");
+    poster.style.setProperty("--orb-rise", Math.max(0, startY - cy).toFixed(1) + "px");
+  }
+  placeSunOrb();
+  window.addEventListener("resize", placeSunOrb);
+  window.addEventListener("load", placeSunOrb);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(placeSunOrb);
 
   /* ---------- preload (next frames ahead so nothing flashes blank) ---------- */
   const cache = new Array(N).fill(null);
