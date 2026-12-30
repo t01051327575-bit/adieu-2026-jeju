@@ -69,7 +69,7 @@ a{color:inherit}
 
 .tl-frame{position:absolute;inset:0;z-index:1;opacity:0;transition:opacity .6s ease;pointer-events:none}
 .stage.running .tl-frame{opacity:1}
-.tl-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;opacity:0;transition:opacity .44s ease;will-change:opacity,transform}
+.tl-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;opacity:0;transition:opacity .3s ease;will-change:opacity,transform}
 .tl-img.on{opacity:1}
 .stage.contain-on .tl-img{object-fit:contain;padding:calc(env(safe-area-inset-top,0px) + 122px) 0 calc(env(safe-area-inset-bottom,0px) + 206px)}
 .tl-img.kb-a{animation:kbA var(--kb,2.2s) linear both}
@@ -159,8 +159,8 @@ a{color:inherit}
 .fin-quote{margin:8px 0 0;font:400 30px/1 var(--serif);color:#c98880;height:22px}
 .fin-msg{margin:8px 0 0;font:400 14.5px/1.88 var(--rounded);color:var(--ivory);letter-spacing:.01em}
 .fin-thanks{margin:12px 0 0;font:400 17px/1.6 var(--serif);color:#fff7ee;letter-spacing:.1em;text-indent:.1em}
-.fin-wish{margin:11px 0 0;font:400 clamp(13.5px,3.75vw,16px)/1.7 var(--serif);color:#f8e3d6;letter-spacing:.02em}
-.fin-bless{margin:14px 0 0;font:700 clamp(18px,4.9vw,24px)/1.42 var(--serif);color:#fff2e4;letter-spacing:.03em}
+.fin-wish{margin:14px 0 0;font:400 clamp(13.5px,3.75vw,16px)/1.7 var(--serif);color:#f8e3d6;letter-spacing:.02em}
+.fin-bless{margin:8px 0 0;font:700 clamp(18px,4.9vw,24px)/1.42 var(--serif);color:#fff2e4;letter-spacing:.03em}
 .fin-sign{margin:8px 0 0;font:400 12.5px var(--serif);letter-spacing:.22em;text-indent:.22em;color:var(--rose)}
 .fin-btns{margin:14px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .btn-copy{border:0;border-radius:999px;background:linear-gradient(180deg,#a83232,#8f2525);color:#fff7ee;font:400 14px var(--rounded);letter-spacing:.04em;padding:11px 19px;box-shadow:0 8px 20px rgba(155,44,44,.28)}
@@ -171,7 +171,7 @@ a{color:inherit}
 .fin-btns .btn-copy.done{background:rgba(241,196,189,.22);border-color:var(--rose)}
 .fin-btns .btn-mini{border:1px solid rgba(241,196,189,.36);color:var(--ivory);background:transparent}
 .fin-date{margin:10px 0 0;font:400 10px var(--serif);letter-spacing:.28em;text-indent:.28em;color:rgba(223,163,155,.72)}
-.fin-land{position:relative;margin-top:4px;width:100%;height:20svh;min-height:104px;max-height:230px;flex:0 0 auto;z-index:1;pointer-events:none;display:flex;justify-content:center}
+.fin-land{position:relative;margin-top:4px;width:100%;height:17svh;min-height:104px;max-height:230px;flex:0 0 auto;z-index:1;pointer-events:none;display:flex;justify-content:center}
 .fin-land svg{width:100%;max-width:none;height:100%;display:block}
 .finale .sun,.greeting .sun{animation:sunrise 2.8s cubic-bezier(.18,.72,.22,1) both}
 .finale .sun-glow,.greeting .sun-glow{animation:glowrise 2.8s ease both}
@@ -262,10 +262,10 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
   .stage.contain-on .tl-img{padding-top:98px;padding-bottom:156px}
 }
 @media (min-width:760px) and (max-height:860px){
-  .fin-land{height:14svh}
-  .fin-inner{padding-top:12px}
+  .fin-land{height:12svh;min-height:88px}
+  .fin-inner{padding-top:10px}
   .fin-wish{margin-top:8px}
-  .fin-bless{margin-top:10px}
+  .fin-bless{margin-top:5px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -327,7 +327,7 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
         <p class="sun-cap"><span class="ico">▶</span>음악과 함께 보기</p>
         <div class="p-bot">
           <button class="btn-ghost" id="btnAlbumTop" type="button">↓ 사진 전체 보기</button>
-          <p class="p-note">DAY 1 — DAY 365 · 74장의 사진</p>
+          <p class="p-note">DAY 1 — DAY 365 · 77장의 사진</p>
         </div>
       </div>
     </div>
@@ -339,7 +339,7 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
       <div class="tl-edge"><i id="tpFill"></i></div>
       <div class="tl-meta">
         <span class="tm-l">1 → 365</span>
-        <span class="tm-r"><b id="metaDay">DAY 001 / 365</b> · <span id="badgePct">0%</span> · <span id="hudCount">1 / 74장</span></span>
+        <span class="tm-r"><b id="metaDay">DAY 001 / 365</b> · <span id="badgePct">0%</span> · <span id="hudCount">1 / 77장</span></span>
       </div>
     </div>
     <div class="daycount" aria-hidden="true">
@@ -362,7 +362,7 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
         </div>
         <div class="ctrl-row">
           <div class="speeds" role="group" aria-label="재생 속도">
-            <button type="button" data-speed="500">0.5s</button><button type="button" data-speed="850" class="on">0.85s</button><button type="button" data-speed="1800">1.8s</button>
+            <button type="button" data-speed="400">0.4s</button><button type="button" data-speed="550" class="on">0.55s</button><button type="button" data-speed="1000">1.0s</button>
           </div>
           <button class="bgm-btn js-bgm" id="btnBgm" type="button" aria-label="배경음악 켜기·끄기" aria-pressed="true">🔊 음악</button>
         </div>
@@ -377,8 +377,8 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
       <span class="fin-rule" aria-hidden="true"></span>
       <figure class="fin-photo"><img src="landing.jpg?v=2" alt="제주 풍림다방 창가에 마주 앉은 두 사람"></figure>
       <p class="fin-quote" aria-hidden="true">“</p>
-      <p class="fin-msg">올해는 큰 상도 받았고,<br>작은 아이, 큰 아이 모두 입시가 있었고<br>이뤄낸 일도 많은 감사한 한 해였습니다.</p>
-      <p class="fin-thanks">덕분입니다. 감사합니다.</p>
+      <p class="fin-msg">올해는 큰 상도 받았고,<br>두 아이 모두 입시를 치르며<br>이뤄낸 일도 많았던 감사한 한 해였습니다.</p>
+      <p class="fin-thanks">모두 곁에서 응원해 주신 덕분입니다.<br>진심으로 감사드립니다.</p>
       <p class="fin-wish">새해에는 건강과 평안이 가득하시기를 기원합니다.</p>
       <p class="fin-bless">2027년 정미년,<br>새해 복 많이 받으세요.</p>
       <p class="fin-sign">장봉환 · 유희진 드림</p>
@@ -417,452 +417,470 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
 <main id="album">
   <section class="album-top">
     <p class="kicker">DAY 1 — DAY 365</p>
-    <h2 class="album-h">2026년, 74장의 하루</h2>
+    <h2 class="album-h">2026년, 77장의 하루</h2>
     <p class="album-desc">사진을 누르면 크게 볼 수 있습니다.<br>DAY 1부터 DAY 365까지, 천천히 내려가 보세요.</p>
-    <nav class="jumps" aria-label="날짜 바로가기"><a href="#day-001">DAY 1</a><a href="#day-185">DAY 185</a><a href="#day-245">DAY 245</a><a href="#day-365">DAY 365</a><a href="#card">2027 인사</a></nav>
+    <nav class="jumps" aria-label="날짜 바로가기"><a href="#day-001">DAY 1</a><a href="#day-183">DAY 183</a><a href="#day-245">DAY 245</a><a href="#day-365">DAY 365</a><a href="#card">2027 인사</a></nav>
   </section>
   <div class="timeline">
 <div class="tl-item" id="day-001" data-lab="DAY 001 · 「2026 요이땅」, 새해의 문을 열며">
 <figure class="card portrait" data-idx="0">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 001, 「2026 요이땅」, 새해의 문을 열며"><span class="frame"><img src="photos/01.jpg?v=2" width="765" height="1200" loading="lazy" decoding="async" alt="DAY 001 · 「2026 요이땅」, 새해의 문을 열며"></span></button>
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 001, 「2026 요이땅」, 새해의 문을 열며"><span class="frame"><img src="photos/01.jpg?v=3" width="765" height="1200" loading="lazy" decoding="async" alt="DAY 001 · 「2026 요이땅」, 새해의 문을 열며"></span></button>
 <figcaption><span class="stamp">DAY 001</span><span class="when">2026. 01. 01</span><span class="cap">「2026 요이땅」, 새해의 문을 열며</span></figcaption>
 </figure>
 </div>
 <div class="tl-item" id="day-006" data-lab="DAY 006 · 하트 속 하늘, 산타 목도리 두 아이">
 <figure class="card tall" data-idx="1">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 006, 하트 속 하늘, 산타 목도리 두 아이"><span class="frame"><img src="photos/02.jpg?v=2" width="675" height="1200" loading="lazy" decoding="async" alt="DAY 006 · 하트 속 하늘, 산타 목도리 두 아이"></span></button>
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 006, 하트 속 하늘, 산타 목도리 두 아이"><span class="frame"><img src="photos/02.jpg?v=3" width="675" height="1200" loading="lazy" decoding="async" alt="DAY 006 · 하트 속 하늘, 산타 목도리 두 아이"></span></button>
 <figcaption><span class="stamp">DAY 006</span><span class="when">2026. 01. 06</span><span class="cap">하트 속 하늘, 산타 목도리 두 아이</span></figcaption>
 </figure>
 </div>
 <div class="tl-item" id="day-011" data-lab="DAY 011 · 창구에서 만난 오늘의 얼굴">
 <figure class="card land" data-idx="2">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 011, 창구에서 만난 오늘의 얼굴"><span class="frame"><img src="photos/03.jpg?v=2" width="1200" height="554" loading="lazy" decoding="async" alt="DAY 011 · 창구에서 만난 오늘의 얼굴"></span></button>
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 011, 창구에서 만난 오늘의 얼굴"><span class="frame"><img src="photos/03.jpg?v=3" width="1200" height="554" loading="lazy" decoding="async" alt="DAY 011 · 창구에서 만난 오늘의 얼굴"></span></button>
 <figcaption><span class="stamp">DAY 011</span><span class="when">2026. 01. 11</span><span class="cap">창구에서 만난 오늘의 얼굴</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-016" data-lab="DAY 016 · 하트 풍선 아래 생일 파티">
+<div class="tl-item" id="day-015" data-lab="DAY 015 · 하트 풍선 아래 생일 파티">
 <figure class="card portrait" data-idx="3">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 016, 하트 풍선 아래 생일 파티"><span class="frame"><img src="photos/04.jpg?v=2" width="1200" height="1078" loading="lazy" decoding="async" alt="DAY 016 · 하트 풍선 아래 생일 파티"></span></button>
-<figcaption><span class="stamp">DAY 016</span><span class="when">2026. 01. 16</span><span class="cap">하트 풍선 아래 생일 파티</span></figcaption>
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 015, 하트 풍선 아래 생일 파티"><span class="frame"><img src="photos/04.jpg?v=3" width="1200" height="1078" loading="lazy" decoding="async" alt="DAY 015 · 하트 풍선 아래 생일 파티"></span></button>
+<figcaption><span class="stamp">DAY 015</span><span class="when">2026. 01. 15</span><span class="cap">하트 풍선 아래 생일 파티</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-021" data-lab="DAY 021 · 「BETTER ME」 거울 앞에서">
+<div class="tl-item" id="day-020" data-lab="DAY 020 · 「BETTER ME」 거울 앞에서">
 <figure class="card tall" data-idx="4">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 021, 「BETTER ME」 거울 앞에서"><span class="frame"><img src="photos/05.jpg?v=2" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 021 · 「BETTER ME」 거울 앞에서"></span></button>
-<figcaption><span class="stamp">DAY 021</span><span class="when">2026. 01. 21</span><span class="cap">「BETTER ME」 거울 앞에서</span></figcaption>
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 020, 「BETTER ME」 거울 앞에서"><span class="frame"><img src="photos/05.jpg?v=3" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 020 · 「BETTER ME」 거울 앞에서"></span></button>
+<figcaption><span class="stamp">DAY 020</span><span class="when">2026. 01. 20</span><span class="cap">「BETTER ME」 거울 앞에서</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-026" data-lab="DAY 026 · 교복 입은 우진이와 브이">
+<div class="tl-item" id="day-025" data-lab="DAY 025 · 교복 입은 우진이와 브이">
 <figure class="card portrait" data-idx="5">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 026, 교복 입은 우진이와 브이"><span class="frame"><img src="photos/06.jpg?v=2" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 026 · 교복 입은 우진이와 브이"></span></button>
-<figcaption><span class="stamp">DAY 026</span><span class="when">2026. 01. 26</span><span class="cap">교복 입은 우진이와 브이</span></figcaption>
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 025, 교복 입은 우진이와 브이"><span class="frame"><img src="photos/06.jpg?v=3" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 025 · 교복 입은 우진이와 브이"></span></button>
+<figcaption><span class="stamp">DAY 025</span><span class="when">2026. 01. 25</span><span class="cap">교복 입은 우진이와 브이</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-031" data-lab="DAY 031 · 「AMUSING」 분홍 거울 속 우리">
+<div class="tl-item" id="day-030" data-lab="DAY 030 · 「AMUSING」 분홍 거울 속 우리">
 <figure class="card tall" data-idx="6">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 031, 「AMUSING」 분홍 거울 속 우리"><span class="frame"><img src="photos/07.jpg?v=2" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 031 · 「AMUSING」 분홍 거울 속 우리"></span></button>
-<figcaption><span class="stamp">DAY 031</span><span class="when">2026. 01. 31</span><span class="cap">「AMUSING」 분홍 거울 속 우리</span></figcaption>
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 030, 「AMUSING」 분홍 거울 속 우리"><span class="frame"><img src="photos/07.jpg?v=3" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 030 · 「AMUSING」 분홍 거울 속 우리"></span></button>
+<figcaption><span class="stamp">DAY 030</span><span class="when">2026. 01. 30</span><span class="cap">「AMUSING」 분홍 거울 속 우리</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-036" data-lab="DAY 036 · 굿모닝펫 데스크, 마스코트와 함께">
+<div class="tl-item" id="day-035" data-lab="DAY 035 · 굿모닝펫 데스크, 마스코트와 함께">
 <figure class="card tall" data-idx="7">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 036, 굿모닝펫 데스크, 마스코트와 함께"><span class="frame"><img src="photos/08.jpg?v=2" width="675" height="1200" loading="lazy" decoding="async" alt="DAY 036 · 굿모닝펫 데스크, 마스코트와 함께"></span></button>
-<figcaption><span class="stamp">DAY 036</span><span class="when">2026. 02. 05</span><span class="cap">굿모닝펫 데스크, 마스코트와 함께</span></figcaption>
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 035, 굿모닝펫 데스크, 마스코트와 함께"><span class="frame"><img src="photos/08.jpg?v=3" width="675" height="1200" loading="lazy" decoding="async" alt="DAY 035 · 굿모닝펫 데스크, 마스코트와 함께"></span></button>
+<figcaption><span class="stamp">DAY 035</span><span class="when">2026. 02. 04</span><span class="cap">굿모닝펫 데스크, 마스코트와 함께</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-041" data-lab="DAY 041 · 한옥 처마 아래, 나란히 한 장">
+<div class="tl-item" id="day-039" data-lab="DAY 039 · 한옥 처마 아래, 나란히 한 장">
 <figure class="card portrait" data-idx="8">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 041, 한옥 처마 아래, 나란히 한 장"><span class="frame"><img src="photos/09.jpg?v=2" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 041 · 한옥 처마 아래, 나란히 한 장"></span></button>
-<figcaption><span class="stamp">DAY 041</span><span class="when">2026. 02. 10</span><span class="cap">한옥 처마 아래, 나란히 한 장</span></figcaption>
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 039, 한옥 처마 아래, 나란히 한 장"><span class="frame"><img src="photos/09.jpg?v=3" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 039 · 한옥 처마 아래, 나란히 한 장"></span></button>
+<figcaption><span class="stamp">DAY 039</span><span class="when">2026. 02. 08</span><span class="cap">한옥 처마 아래, 나란히 한 장</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-046" data-lab="DAY 046 · 카페에서, 둘러앉은 우리">
+<div class="tl-item" id="day-044" data-lab="DAY 044 · 카페에서, 둘러앉은 우리">
 <figure class="card portrait" data-idx="9">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 046, 카페에서, 둘러앉은 우리"><span class="frame"><img src="photos/10.jpg?v=2" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 046 · 카페에서, 둘러앉은 우리"></span></button>
-<figcaption><span class="stamp">DAY 046</span><span class="when">2026. 02. 15</span><span class="cap">카페에서, 둘러앉은 우리</span></figcaption>
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 044, 카페에서, 둘러앉은 우리"><span class="frame"><img src="photos/10.jpg?v=3" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 044 · 카페에서, 둘러앉은 우리"></span></button>
+<figcaption><span class="stamp">DAY 044</span><span class="when">2026. 02. 13</span><span class="cap">카페에서, 둘러앉은 우리</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-051" data-lab="DAY 051 · 들판에 하얀 천을 날리며">
+<div class="tl-item" id="day-049" data-lab="DAY 049 · 들판에 하얀 천을 날리며">
 <figure class="card land" data-idx="10">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 051, 들판에 하얀 천을 날리며"><span class="frame"><img src="photos/11.jpg?v=2" width="1200" height="800" loading="lazy" decoding="async" alt="DAY 051 · 들판에 하얀 천을 날리며"></span></button>
-<figcaption><span class="stamp">DAY 051</span><span class="when">2026. 02. 20</span><span class="cap">들판에 하얀 천을 날리며</span></figcaption>
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 049, 들판에 하얀 천을 날리며"><span class="frame"><img src="photos/11.jpg?v=3" width="1200" height="800" loading="lazy" decoding="async" alt="DAY 049 · 들판에 하얀 천을 날리며"></span></button>
+<figcaption><span class="stamp">DAY 049</span><span class="when">2026. 02. 18</span><span class="cap">들판에 하얀 천을 날리며</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-056" data-lab="DAY 056 · 가족사진 — 우리 가족, 한 장">
+<div class="tl-item" id="day-054" data-lab="DAY 054 · 가족사진 — 우리 가족, 한 장">
 <figure class="card portrait" data-idx="11">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 056, 가족사진 — 우리 가족, 한 장"><span class="frame"><img src="photos/12.jpg?v=2" width="800" height="1200" loading="lazy" decoding="async" alt="DAY 056 · 가족사진 — 우리 가족, 한 장"></span></button>
-<figcaption><span class="stamp">DAY 056</span><span class="when">2026. 02. 25</span><span class="cap">가족사진 — 우리 가족, 한 장</span></figcaption>
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 054, 가족사진 — 우리 가족, 한 장"><span class="frame"><img src="photos/12.jpg?v=3" width="800" height="1200" loading="lazy" decoding="async" alt="DAY 054 · 가족사진 — 우리 가족, 한 장"></span></button>
+<figcaption><span class="stamp">DAY 054</span><span class="when">2026. 02. 23</span><span class="cap">가족사진 — 우리 가족, 한 장</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-061" data-lab="DAY 061 · 꽃다발 들고, 손잡고 걷던 길">
+<div class="tl-item" id="day-058" data-lab="DAY 058 · 꽃다발 들고, 손잡고 걷던 길">
 <figure class="card land" data-idx="12">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 061, 꽃다발 들고, 손잡고 걷던 길"><span class="frame"><img src="photos/13.jpg?v=2" width="1200" height="800" loading="lazy" decoding="async" alt="DAY 061 · 꽃다발 들고, 손잡고 걷던 길"></span></button>
-<figcaption><span class="stamp">DAY 061</span><span class="when">2026. 03. 02</span><span class="cap">꽃다발 들고, 손잡고 걷던 길</span></figcaption>
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 058, 꽃다발 들고, 손잡고 걷던 길"><span class="frame"><img src="photos/13.jpg?v=3" width="1200" height="800" loading="lazy" decoding="async" alt="DAY 058 · 꽃다발 들고, 손잡고 걷던 길"></span></button>
+<figcaption><span class="stamp">DAY 058</span><span class="when">2026. 02. 27</span><span class="cap">꽃다발 들고, 손잡고 걷던 길</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-066" data-lab="DAY 066 · 「Noble」, 발 담그고 손하트">
+<div class="tl-item" id="day-063" data-lab="DAY 063 · 「Noble」, 발 담그고 손하트">
 <figure class="card portrait" data-idx="13">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 066, 「Noble」, 발 담그고 손하트"><span class="frame"><img src="photos/14.jpg?v=2" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 066 · 「Noble」, 발 담그고 손하트"></span></button>
-<figcaption><span class="stamp">DAY 066</span><span class="when">2026. 03. 07</span><span class="cap">「Noble」, 발 담그고 손하트</span></figcaption>
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 063, 「Noble」, 발 담그고 손하트"><span class="frame"><img src="photos/14.jpg?v=3" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 063 · 「Noble」, 발 담그고 손하트"></span></button>
+<figcaption><span class="stamp">DAY 063</span><span class="when">2026. 03. 04</span><span class="cap">「Noble」, 발 담그고 손하트</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-071" data-lab="DAY 071 · 같은 들판, 하늘을 올려다보며">
-<figure class="card land" data-idx="14">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 071, 같은 들판, 하늘을 올려다보며"><span class="frame"><img src="photos/15.jpg?v=2" width="1200" height="800" loading="lazy" decoding="async" alt="DAY 071 · 같은 들판, 하늘을 올려다보며"></span></button>
-<figcaption><span class="stamp">DAY 071</span><span class="when">2026. 03. 12</span><span class="cap">같은 들판, 하늘을 올려다보며</span></figcaption>
+<div class="tl-item" id="day-068" data-lab="DAY 068 · 슈퍼히어로 아빠, 생일을 축하해">
+<figure class="card portrait" data-idx="14">
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 068, 슈퍼히어로 아빠, 생일을 축하해"><span class="frame"><img src="photos/15.jpg?v=3" width="716" height="1000" loading="lazy" decoding="async" alt="DAY 068 · 슈퍼히어로 아빠, 생일을 축하해"></span></button>
+<figcaption><span class="stamp">DAY 068</span><span class="when">2026. 03. 09</span><span class="cap">슈퍼히어로 아빠, 생일을 축하해</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-076" data-lab="DAY 076 · 「Happy HEEJIN Day」">
+<div class="tl-item" id="day-073" data-lab="DAY 073 · 「Happy HEEJIN Day」">
 <figure class="card portrait" data-idx="15">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 076, 「Happy HEEJIN Day」"><span class="frame"><img src="photos/16.jpg?v=2" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 076 · 「Happy HEEJIN Day」"></span></button>
-<figcaption><span class="stamp">DAY 076</span><span class="when">2026. 03. 17</span><span class="cap">「Happy HEEJIN Day」</span></figcaption>
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 073, 「Happy HEEJIN Day」"><span class="frame"><img src="photos/16.jpg?v=3" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 073 · 「Happy HEEJIN Day」"></span></button>
+<figcaption><span class="stamp">DAY 073</span><span class="when">2026. 03. 14</span><span class="cap">「Happy HEEJIN Day」</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-081" data-lab="DAY 081 · 하트 풍선과 꽃다발, 축하의 날">
+<div class="tl-item" id="day-078" data-lab="DAY 078 · 하트 풍선과 꽃다발, 축하의 날">
 <figure class="card portrait" data-idx="16">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 081, 하트 풍선과 꽃다발, 축하의 날"><span class="frame"><img src="photos/17.jpg?v=2" width="1200" height="1108" loading="lazy" decoding="async" alt="DAY 081 · 하트 풍선과 꽃다발, 축하의 날"></span></button>
-<figcaption><span class="stamp">DAY 081</span><span class="when">2026. 03. 22</span><span class="cap">하트 풍선과 꽃다발, 축하의 날</span></figcaption>
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 078, 하트 풍선과 꽃다발, 축하의 날"><span class="frame"><img src="photos/17.jpg?v=3" width="1200" height="1108" loading="lazy" decoding="async" alt="DAY 078 · 하트 풍선과 꽃다발, 축하의 날"></span></button>
+<figcaption><span class="stamp">DAY 078</span><span class="when">2026. 03. 19</span><span class="cap">하트 풍선과 꽃다발, 축하의 날</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-086" data-lab="DAY 086 · 흰 가운 입은 원장님의 하루">
+<div class="tl-item" id="day-082" data-lab="DAY 082 · 흰 가운 입은 원장님의 하루">
 <figure class="card tall" data-idx="17">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 086, 흰 가운 입은 원장님의 하루"><span class="frame"><img src="photos/18.jpg?v=2" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 086 · 흰 가운 입은 원장님의 하루"></span></button>
-<figcaption><span class="stamp">DAY 086</span><span class="when">2026. 03. 27</span><span class="cap">흰 가운 입은 원장님의 하루</span></figcaption>
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 082, 흰 가운 입은 원장님의 하루"><span class="frame"><img src="photos/18.jpg?v=3" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 082 · 흰 가운 입은 원장님의 하루"></span></button>
+<figcaption><span class="stamp">DAY 082</span><span class="when">2026. 03. 23</span><span class="cap">흰 가운 입은 원장님의 하루</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-091" data-lab="DAY 091 · 철길 위에서, 교복 입고 한 장">
-<figure class="card land" data-idx="18">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 091, 철길 위에서, 교복 입고 한 장"><span class="frame"><img src="photos/19.jpg?v=2" width="1200" height="800" loading="lazy" decoding="async" alt="DAY 091 · 철길 위에서, 교복 입고 한 장"></span></button>
-<figcaption><span class="stamp">DAY 091</span><span class="when">2026. 04. 01</span><span class="cap">철길 위에서, 교복 입고 한 장</span></figcaption>
+<div class="tl-item" id="day-087" data-lab="DAY 087 · 수술실에서, 집도하는 원장님">
+<figure class="card portrait" data-idx="18">
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 087, 수술실에서, 집도하는 원장님"><span class="frame"><img src="photos/19.jpg?v=3" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 087 · 수술실에서, 집도하는 원장님"></span></button>
+<figcaption><span class="stamp">DAY 087</span><span class="when">2026. 03. 28</span><span class="cap">수술실에서, 집도하는 원장님</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-096" data-lab="DAY 096 · 일식당에서, 한 상 가득">
-<figure class="card portrait" data-idx="19">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 096, 일식당에서, 한 상 가득"><span class="frame"><img src="photos/20.jpg?v=2" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 096 · 일식당에서, 한 상 가득"></span></button>
-<figcaption><span class="stamp">DAY 096</span><span class="when">2026. 04. 06</span><span class="cap">일식당에서, 한 상 가득</span></figcaption>
+<div class="tl-item" id="day-092" data-lab="DAY 092 · 철길 위에서, 교복 입고 한 장">
+<figure class="card land" data-idx="19">
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 092, 철길 위에서, 교복 입고 한 장"><span class="frame"><img src="photos/20.jpg?v=3" width="1200" height="800" loading="lazy" decoding="async" alt="DAY 092 · 철길 위에서, 교복 입고 한 장"></span></button>
+<figcaption><span class="stamp">DAY 092</span><span class="when">2026. 04. 02</span><span class="cap">철길 위에서, 교복 입고 한 장</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-101" data-lab="DAY 101 · 커다란 고양이 앞에서, 셋이서">
-<figure class="card tall" data-idx="20">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 101, 커다란 고양이 앞에서, 셋이서"><span class="frame"><img src="photos/21.jpg?v=2" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 101 · 커다란 고양이 앞에서, 셋이서"></span></button>
-<figcaption><span class="stamp">DAY 101</span><span class="when">2026. 04. 11</span><span class="cap">커다란 고양이 앞에서, 셋이서</span></figcaption>
+<div class="tl-item" id="day-097" data-lab="DAY 097 · 일식당에서, 한 상 가득">
+<figure class="card portrait" data-idx="20">
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 097, 일식당에서, 한 상 가득"><span class="frame"><img src="photos/21.jpg?v=3" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 097 · 일식당에서, 한 상 가득"></span></button>
+<figcaption><span class="stamp">DAY 097</span><span class="when">2026. 04. 07</span><span class="cap">일식당에서, 한 상 가득</span></figcaption>
+</figure>
+</div>
+<div class="tl-item" id="day-102" data-lab="DAY 102 · 커다란 고양이 앞에서, 셋이서">
+<figure class="card tall" data-idx="21">
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 102, 커다란 고양이 앞에서, 셋이서"><span class="frame"><img src="photos/22.jpg?v=3" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 102 · 커다란 고양이 앞에서, 셋이서"></span></button>
+<figcaption><span class="stamp">DAY 102</span><span class="when">2026. 04. 12</span><span class="cap">커다란 고양이 앞에서, 셋이서</span></figcaption>
 </figure>
 </div>
 <div class="tl-item" id="day-106" data-lab="DAY 106 · 어둠 속, 서로에게 기댄 초상">
-<figure class="card portrait" data-idx="21">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 106, 어둠 속, 서로에게 기댄 초상"><span class="frame"><img src="photos/22.jpg?v=2" width="994" height="1200" loading="lazy" decoding="async" alt="DAY 106 · 어둠 속, 서로에게 기댄 초상"></span></button>
+<figure class="card portrait" data-idx="22">
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 106, 어둠 속, 서로에게 기댄 초상"><span class="frame"><img src="photos/23.jpg?v=3" width="994" height="1200" loading="lazy" decoding="async" alt="DAY 106 · 어둠 속, 서로에게 기댄 초상"></span></button>
 <figcaption><span class="stamp">DAY 106</span><span class="when">2026. 04. 16</span><span class="cap">어둠 속, 서로에게 기댄 초상</span></figcaption>
 </figure>
 </div>
 <div class="tl-item" id="day-111" data-lab="DAY 111 · International Exchange Program — 세계의 수의사들과">
-<figure class="card portrait" data-idx="22">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 111, International Exchange Program — 세계의 수의사들과"><span class="frame"><img src="photos/23.jpg?v=2" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 111 · International Exchange Program — 세계의 수의사들과"></span></button>
+<figure class="card portrait" data-idx="23">
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 111, International Exchange Program — 세계의 수의사들과"><span class="frame"><img src="photos/24.jpg?v=3" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 111 · International Exchange Program — 세계의 수의사들과"></span></button>
 <figcaption><span class="stamp">DAY 111</span><span class="when">2026. 04. 21</span><span class="cap">International Exchange Program — 세계의 수의사들과</span></figcaption>
 </figure>
 </div>
 <div class="tl-item" id="day-116" data-lab="DAY 116 · 붉은 장미 한 송이, 스튜디오에서">
-<figure class="card portrait" data-idx="23">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 116, 붉은 장미 한 송이, 스튜디오에서"><span class="frame"><img src="photos/24.jpg?v=2" width="800" height="1200" loading="lazy" decoding="async" alt="DAY 116 · 붉은 장미 한 송이, 스튜디오에서"></span></button>
+<figure class="card portrait" data-idx="24">
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 116, 붉은 장미 한 송이, 스튜디오에서"><span class="frame"><img src="photos/25.jpg?v=3" width="800" height="1200" loading="lazy" decoding="async" alt="DAY 116 · 붉은 장미 한 송이, 스튜디오에서"></span></button>
 <figcaption><span class="stamp">DAY 116</span><span class="when">2026. 04. 26</span><span class="cap">붉은 장미 한 송이, 스튜디오에서</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-121" data-lab="DAY 121 · 카메라 앞에서도 우리답게">
-<figure class="card land" data-idx="24">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 121, 카메라 앞에서도 우리답게"><span class="frame"><img src="photos/25.jpg?v=2" width="1200" height="675" loading="lazy" decoding="async" alt="DAY 121 · 카메라 앞에서도 우리답게"></span></button>
-<figcaption><span class="stamp">DAY 121</span><span class="when">2026. 05. 01</span><span class="cap">카메라 앞에서도 우리답게</span></figcaption>
-</figure>
-</div>
-<div class="tl-item" id="day-126" data-lab="DAY 126 · 네이비 수트와 블랙 드레스">
+<div class="tl-item" id="day-121" data-lab="DAY 121 · 가족사진 — 검은 배경 앞, 우리 넷과 두 강아지">
 <figure class="card portrait" data-idx="25">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 126, 네이비 수트와 블랙 드레스"><span class="frame"><img src="photos/26.jpg?v=2" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 126 · 네이비 수트와 블랙 드레스"></span></button>
-<figcaption><span class="stamp">DAY 126</span><span class="when">2026. 05. 06</span><span class="cap">네이비 수트와 블랙 드레스</span></figcaption>
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 121, 가족사진 — 검은 배경 앞, 우리 넷과 두 강아지"><span class="frame"><img src="photos/26.jpg?v=3" width="750" height="1200" loading="lazy" decoding="async" alt="DAY 121 · 가족사진 — 검은 배경 앞, 우리 넷과 두 강아지"></span></button>
+<figcaption><span class="stamp">DAY 121</span><span class="when">2026. 05. 01</span><span class="cap">가족사진 — 검은 배경 앞, 우리 넷과 두 강아지</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-131" data-lab="DAY 131 · 족욕 데이트, 손하트">
-<figure class="card portrait" data-idx="26">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 131, 족욕 데이트, 손하트"><span class="frame"><img src="photos/27.jpg?v=2" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 131 · 족욕 데이트, 손하트"></span></button>
-<figcaption><span class="stamp">DAY 131</span><span class="when">2026. 05. 11</span><span class="cap">족욕 데이트, 손하트</span></figcaption>
+<div class="tl-item" id="day-126" data-lab="DAY 126 · 카메라 앞에서도 우리답게">
+<figure class="card land" data-idx="26">
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 126, 카메라 앞에서도 우리답게"><span class="frame"><img src="photos/27.jpg?v=3" width="1200" height="675" loading="lazy" decoding="async" alt="DAY 126 · 카메라 앞에서도 우리답게"></span></button>
+<figcaption><span class="stamp">DAY 126</span><span class="when">2026. 05. 06</span><span class="cap">카메라 앞에서도 우리답게</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-136" data-lab="DAY 136 · 왕관 쓰고, 생일 케이크">
+<div class="tl-item" id="day-130" data-lab="DAY 130 · 네이비 수트와 블랙 드레스">
 <figure class="card portrait" data-idx="27">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 136, 왕관 쓰고, 생일 케이크"><span class="frame"><img src="photos/28.jpg?v=2" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 136 · 왕관 쓰고, 생일 케이크"></span></button>
-<figcaption><span class="stamp">DAY 136</span><span class="when">2026. 05. 16</span><span class="cap">왕관 쓰고, 생일 케이크</span></figcaption>
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 130, 네이비 수트와 블랙 드레스"><span class="frame"><img src="photos/28.jpg?v=3" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 130 · 네이비 수트와 블랙 드레스"></span></button>
+<figcaption><span class="stamp">DAY 130</span><span class="when">2026. 05. 10</span><span class="cap">네이비 수트와 블랙 드레스</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-141" data-lab="DAY 141 · 같은 자리, 손잡고 한 장">
-<figure class="card tall" data-idx="28">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 141, 같은 자리, 손잡고 한 장"><span class="frame"><img src="photos/29.jpg?v=2" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 141 · 같은 자리, 손잡고 한 장"></span></button>
-<figcaption><span class="stamp">DAY 141</span><span class="when">2026. 05. 21</span><span class="cap">같은 자리, 손잡고 한 장</span></figcaption>
+<div class="tl-item" id="day-135" data-lab="DAY 135 · 족욕 데이트, 손하트">
+<figure class="card portrait" data-idx="28">
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 135, 족욕 데이트, 손하트"><span class="frame"><img src="photos/29.jpg?v=3" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 135 · 족욕 데이트, 손하트"></span></button>
+<figcaption><span class="stamp">DAY 135</span><span class="when">2026. 05. 15</span><span class="cap">족욕 데이트, 손하트</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-146" data-lab="DAY 146 · 개원 20주년, 빨간 리본을 풀며">
+<div class="tl-item" id="day-140" data-lab="DAY 140 · 왕관 쓰고, 생일 케이크">
 <figure class="card portrait" data-idx="29">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 146, 개원 20주년, 빨간 리본을 풀며"><span class="frame"><img src="photos/30.jpg?v=2" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 146 · 개원 20주년, 빨간 리본을 풀며"></span></button>
-<figcaption><span class="stamp">DAY 146</span><span class="when">2026. 05. 26</span><span class="cap">개원 20주년, 빨간 리본을 풀며</span></figcaption>
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 140, 왕관 쓰고, 생일 케이크"><span class="frame"><img src="photos/30.jpg?v=3" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 140 · 왕관 쓰고, 생일 케이크"></span></button>
+<figcaption><span class="stamp">DAY 140</span><span class="when">2026. 05. 20</span><span class="cap">왕관 쓰고, 생일 케이크</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-151" data-lab="DAY 151 · 「1인병원 우수사례」 앞에서">
-<figure class="card portrait" data-idx="30">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 151, 「1인병원 우수사례」 앞에서"><span class="frame"><img src="photos/31.jpg?v=2" width="1200" height="895" loading="lazy" decoding="async" alt="DAY 151 · 「1인병원 우수사례」 앞에서"></span></button>
-<figcaption><span class="stamp">DAY 151</span><span class="when">2026. 05. 31</span><span class="cap">「1인병원 우수사례」 앞에서</span></figcaption>
+<div class="tl-item" id="day-145" data-lab="DAY 145 · 같은 자리, 손잡고 한 장">
+<figure class="card tall" data-idx="30">
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 145, 같은 자리, 손잡고 한 장"><span class="frame"><img src="photos/31.jpg?v=3" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 145 · 같은 자리, 손잡고 한 장"></span></button>
+<figcaption><span class="stamp">DAY 145</span><span class="when">2026. 05. 25</span><span class="cap">같은 자리, 손잡고 한 장</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-156" data-lab="DAY 156 · 동네 언덕, 두 아이와 산책">
-<figure class="card tall" data-idx="31">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 156, 동네 언덕, 두 아이와 산책"><span class="frame"><img src="photos/32.jpg?v=2" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 156 · 동네 언덕, 두 아이와 산책"></span></button>
-<figcaption><span class="stamp">DAY 156</span><span class="when">2026. 06. 05</span><span class="cap">동네 언덕, 두 아이와 산책</span></figcaption>
+<div class="tl-item" id="day-149" data-lab="DAY 149 · 개원 20주년, 빨간 리본을 풀며">
+<figure class="card portrait" data-idx="31">
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 149, 개원 20주년, 빨간 리본을 풀며"><span class="frame"><img src="photos/32.jpg?v=3" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 149 · 개원 20주년, 빨간 리본을 풀며"></span></button>
+<figcaption><span class="stamp">DAY 149</span><span class="when">2026. 05. 29</span><span class="cap">개원 20주년, 빨간 리본을 풀며</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-161" data-lab="DAY 161 · 건국대 경영학 세미나 — 「오늘이 소중합니다」">
+<div class="tl-item" id="day-154" data-lab="DAY 154 · 「1인병원 우수사례」 앞에서">
 <figure class="card portrait" data-idx="32">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 161, 건국대 경영학 세미나 — 「오늘이 소중합니다」"><span class="frame"><img src="photos/33.jpg?v=2" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 161 · 건국대 경영학 세미나 — 「오늘이 소중합니다」"></span></button>
-<figcaption><span class="stamp">DAY 161</span><span class="when">2026. 06. 24 · 건국대 경영학 세미나</span><span class="cap">건국대 경영학 세미나 — 「오늘이 소중합니다」</span></figcaption>
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 154, 「1인병원 우수사례」 앞에서"><span class="frame"><img src="photos/33.jpg?v=3" width="1200" height="895" loading="lazy" decoding="async" alt="DAY 154 · 「1인병원 우수사례」 앞에서"></span></button>
+<figcaption><span class="stamp">DAY 154</span><span class="when">2026. 06. 03</span><span class="cap">「1인병원 우수사례」 앞에서</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-166" data-lab="DAY 166 · 감사패를 받습니다">
-<figure class="card portrait" data-idx="33">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 166, 감사패를 받습니다"><span class="frame"><img src="photos/34.jpg?v=2" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 166 · 감사패를 받습니다"></span></button>
-<figcaption><span class="stamp">DAY 166</span><span class="when">2026. 06. 24</span><span class="cap">감사패를 받습니다</span></figcaption>
+<div class="tl-item" id="day-159" data-lab="DAY 159 · 동네 언덕, 두 아이와 산책">
+<figure class="card tall" data-idx="33">
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 159, 동네 언덕, 두 아이와 산책"><span class="frame"><img src="photos/34.jpg?v=3" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 159 · 동네 언덕, 두 아이와 산책"></span></button>
+<figcaption><span class="stamp">DAY 159</span><span class="when">2026. 06. 08</span><span class="cap">동네 언덕, 두 아이와 산책</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-171" data-lab="DAY 171 · 강연장에 띄운 원장님의 하루">
+<div class="tl-item" id="day-164" data-lab="DAY 164 · 건국대 경영학 세미나 — 「오늘이 소중합니다」">
 <figure class="card portrait" data-idx="34">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 171, 강연장에 띄운 원장님의 하루"><span class="frame"><img src="photos/35.jpg?v=2" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 171 · 강연장에 띄운 원장님의 하루"></span></button>
-<figcaption><span class="stamp">DAY 171</span><span class="when">2026. 06. 24</span><span class="cap">강연장에 띄운 원장님의 하루</span></figcaption>
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 164, 건국대 경영학 세미나 — 「오늘이 소중합니다」"><span class="frame"><img src="photos/35.jpg?v=3" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 164 · 건국대 경영학 세미나 — 「오늘이 소중합니다」"></span></button>
+<figcaption><span class="stamp">DAY 164</span><span class="when">2026. 06. 24 · 건국대 경영학 세미나</span><span class="cap">건국대 경영학 세미나 — 「오늘이 소중합니다」</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-176" data-lab="DAY 176 · 「2.5일만 일하는 장봉환 원장 · 진심경영 유희진 실장」">
+<div class="tl-item" id="day-169" data-lab="DAY 169 · 감사패를 받습니다">
 <figure class="card portrait" data-idx="35">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 176, 「2.5일만 일하는 장봉환 원장 · 진심경영 유희진 실장」"><span class="frame"><img src="photos/36.jpg?v=2" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 176 · 「2.5일만 일하는 장봉환 원장 · 진심경영 유희진 실장」"></span></button>
-<figcaption><span class="stamp">DAY 176</span><span class="when">2026. 06. 24</span><span class="cap">「2.5일만 일하는 장봉환 원장 · 진심경영 유희진 실장」</span></figcaption>
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 169, 감사패를 받습니다"><span class="frame"><img src="photos/36.jpg?v=3" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 169 · 감사패를 받습니다"></span></button>
+<figcaption><span class="stamp">DAY 169</span><span class="when">2026. 06. 24</span><span class="cap">감사패를 받습니다</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-181" data-lab="DAY 181 · 유카타 입고, 바다 앞에서">
-<figure class="card tall" data-idx="36">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 181, 유카타 입고, 바다 앞에서"><span class="frame"><img src="photos/37.jpg?v=2" width="716" height="1200" loading="lazy" decoding="async" alt="DAY 181 · 유카타 입고, 바다 앞에서"></span></button>
-<figcaption><span class="stamp">DAY 181</span><span class="when">후쿠오카</span><span class="cap">유카타 입고, 바다 앞에서</span></figcaption>
+<div class="tl-item" id="day-173" data-lab="DAY 173 · 강연장에 띄운 원장님의 하루">
+<figure class="card portrait" data-idx="36">
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 173, 강연장에 띄운 원장님의 하루"><span class="frame"><img src="photos/37.jpg?v=3" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 173 · 강연장에 띄운 원장님의 하루"></span></button>
+<figcaption><span class="stamp">DAY 173</span><span class="when">2026. 06. 24</span><span class="cap">강연장에 띄운 원장님의 하루</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-185" data-lab="DAY 185 · 푸른 숲길 가족 나들이">
+<div class="tl-item" id="day-178" data-lab="DAY 178 · 「2.5일만 일하는 장봉환 원장 · 진심경영 유희진 실장」">
 <figure class="card portrait" data-idx="37">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 185, 푸른 숲길 가족 나들이"><span class="frame"><img src="photos/38.jpg?v=2" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 185 · 푸른 숲길 가족 나들이"></span></button>
-<figcaption><span class="stamp">DAY 185</span><span class="when">2026. 07. 04</span><span class="cap">푸른 숲길 가족 나들이</span></figcaption>
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 178, 「2.5일만 일하는 장봉환 원장 · 진심경영 유희진 실장」"><span class="frame"><img src="photos/38.jpg?v=3" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 178 · 「2.5일만 일하는 장봉환 원장 · 진심경영 유희진 실장」"></span></button>
+<figcaption><span class="stamp">DAY 178</span><span class="when">2026. 06. 24</span><span class="cap">「2.5일만 일하는 장봉환 원장 · 진심경영 유희진 실장」</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-190" data-lab="DAY 190 · 「굿모닝펫을 소개합니다」 강연 무대">
+<div class="tl-item" id="day-183" data-lab="DAY 183 · 가족사진 — 하얀 스튜디오, 뽀뽀 한 장">
 <figure class="card portrait" data-idx="38">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 190, 「굿모닝펫을 소개합니다」 강연 무대"><span class="frame"><img src="photos/39.jpg?v=2" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 190 · 「굿모닝펫을 소개합니다」 강연 무대"></span></button>
-<figcaption><span class="stamp">DAY 190</span><span class="when">2026. 07. 09</span><span class="cap">「굿모닝펫을 소개합니다」 강연 무대</span></figcaption>
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 183, 가족사진 — 하얀 스튜디오, 뽀뽀 한 장"><span class="frame"><img src="photos/39.jpg?v=3" width="801" height="1200" loading="lazy" decoding="async" alt="DAY 183 · 가족사진 — 하얀 스튜디오, 뽀뽀 한 장"></span></button>
+<figcaption><span class="stamp">DAY 183</span><span class="when">2026. 07. 02</span><span class="cap">가족사진 — 하얀 스튜디오, 뽀뽀 한 장</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-195" data-lab="DAY 195 · 후쿠오카 타워에서">
+<div class="tl-item" id="day-188" data-lab="DAY 188 · 유카타 입고, 바다 앞에서">
 <figure class="card tall" data-idx="39">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 195, 후쿠오카 타워에서"><span class="frame"><img src="photos/40.jpg?v=2" width="516" height="1200" loading="lazy" decoding="async" alt="DAY 195 · 후쿠오카 타워에서"></span></button>
-<figcaption><span class="stamp">DAY 195</span><span class="when">후쿠오카</span><span class="cap">후쿠오카 타워에서</span></figcaption>
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 188, 유카타 입고, 바다 앞에서"><span class="frame"><img src="photos/40.jpg?v=3" width="716" height="1200" loading="lazy" decoding="async" alt="DAY 188 · 유카타 입고, 바다 앞에서"></span></button>
+<figcaption><span class="stamp">DAY 188</span><span class="when">후쿠오카</span><span class="cap">유카타 입고, 바다 앞에서</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-200" data-lab="DAY 200 · 두산베어스 유니폼 입고, 한 상">
+<div class="tl-item" id="day-193" data-lab="DAY 193 · 푸른 숲길 가족 나들이">
 <figure class="card portrait" data-idx="40">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 200, 두산베어스 유니폼 입고, 한 상"><span class="frame"><img src="photos/41.jpg?v=2" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 200 · 두산베어스 유니폼 입고, 한 상"></span></button>
-<figcaption><span class="stamp">DAY 200</span><span class="when">2026. 07. 19</span><span class="cap">두산베어스 유니폼 입고, 한 상</span></figcaption>
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 193, 푸른 숲길 가족 나들이"><span class="frame"><img src="photos/41.jpg?v=3" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 193 · 푸른 숲길 가족 나들이"></span></button>
+<figcaption><span class="stamp">DAY 193</span><span class="when">2026. 07. 12</span><span class="cap">푸른 숲길 가족 나들이</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-205" data-lab="DAY 205 · ARA 총회식에서">
+<div class="tl-item" id="day-197" data-lab="DAY 197 · 「굿모닝펫을 소개합니다」 강연 무대">
 <figure class="card portrait" data-idx="41">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 205, ARA 총회식에서"><span class="frame"><img src="photos/42.jpg?v=2" width="800" height="1200" loading="lazy" decoding="async" alt="DAY 205 · ARA 총회식에서"></span></button>
-<figcaption><span class="stamp">DAY 205</span><span class="when">2026. 07. 24</span><span class="cap">ARA 총회식에서</span></figcaption>
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 197, 「굿모닝펫을 소개합니다」 강연 무대"><span class="frame"><img src="photos/42.jpg?v=3" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 197 · 「굿모닝펫을 소개합니다」 강연 무대"></span></button>
+<figcaption><span class="stamp">DAY 197</span><span class="when">2026. 07. 16</span><span class="cap">「굿모닝펫을 소개합니다」 강연 무대</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-210" data-lab="DAY 210 · 같은 캠페인, 한 장 더">
-<figure class="card portrait" data-idx="42">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 210, 같은 캠페인, 한 장 더"><span class="frame"><img src="photos/43.jpg?v=2" width="1200" height="1200" loading="lazy" decoding="async" alt="DAY 210 · 같은 캠페인, 한 장 더"></span></button>
-<figcaption><span class="stamp">DAY 210</span><span class="when">2026. 08. 08</span><span class="cap">같은 캠페인, 한 장 더</span></figcaption>
+<div class="tl-item" id="day-202" data-lab="DAY 202 · 후쿠오카 타워에서">
+<figure class="card tall" data-idx="42">
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 202, 후쿠오카 타워에서"><span class="frame"><img src="photos/43.jpg?v=3" width="516" height="1200" loading="lazy" decoding="async" alt="DAY 202 · 후쿠오카 타워에서"></span></button>
+<figcaption><span class="stamp">DAY 202</span><span class="when">후쿠오카</span><span class="cap">후쿠오카 타워에서</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-215" data-lab="DAY 215 · 바다와 누아">
+<div class="tl-item" id="day-207" data-lab="DAY 207 · 난간 위 비둘기와, 한 줌 마음">
 <figure class="card tall" data-idx="43">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 215, 바다와 누아"><span class="frame"><img src="photos/44.jpg?v=2" width="701" height="1200" loading="lazy" decoding="async" alt="DAY 215 · 바다와 누아"></span></button>
-<figcaption><span class="stamp">DAY 215</span><span class="when">2026. 08. 03</span><span class="cap">바다와 누아</span></figcaption>
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 207, 난간 위 비둘기와, 한 줌 마음"><span class="frame"><img src="photos/44.jpg?v=3" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 207 · 난간 위 비둘기와, 한 줌 마음"></span></button>
+<figcaption><span class="stamp">DAY 207</span><span class="when">2026. 07. 26</span><span class="cap">난간 위 비둘기와, 한 줌 마음</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-220" data-lab="DAY 220 · 세계 고양이의 날 — Catch Me 사료기부 챌린지">
+<div class="tl-item" id="day-212" data-lab="DAY 212 · 두산베어스 유니폼 입고, 한 상">
 <figure class="card portrait" data-idx="44">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 220, 세계 고양이의 날 — Catch Me 사료기부 챌린지"><span class="frame"><img src="photos/45.jpg?v=2" width="1200" height="1200" loading="lazy" decoding="async" alt="DAY 220 · 세계 고양이의 날 — Catch Me 사료기부 챌린지"></span></button>
-<figcaption><span class="stamp">DAY 220</span><span class="when">2026. 08. 08 · 세계 고양이의 날</span><span class="cap">세계 고양이의 날 — Catch Me 사료기부 챌린지</span></figcaption>
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 212, 두산베어스 유니폼 입고, 한 상"><span class="frame"><img src="photos/45.jpg?v=3" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 212 · 두산베어스 유니폼 입고, 한 상"></span></button>
+<figcaption><span class="stamp">DAY 212</span><span class="when">2026. 07. 31</span><span class="cap">두산베어스 유니폼 입고, 한 상</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-225" data-lab="DAY 225 · 우진이와 엄지척">
-<figure class="card portrait" data-idx="45">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 225, 우진이와 엄지척"><span class="frame"><img src="photos/46.jpg?v=2" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 225 · 우진이와 엄지척"></span></button>
-<figcaption><span class="stamp">DAY 225</span><span class="when">2026. 08. 13</span><span class="cap">우진이와 엄지척</span></figcaption>
+<div class="tl-item" id="day-217" data-lab="DAY 217 · 샹들리에 아래, 우리 두 사람">
+<figure class="card tall" data-idx="45">
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 217, 샹들리에 아래, 우리 두 사람"><span class="frame"><img src="photos/46.jpg?v=3" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 217 · 샹들리에 아래, 우리 두 사람"></span></button>
+<figcaption><span class="stamp">DAY 217</span><span class="when">2026. 08. 05</span><span class="cap">샹들리에 아래, 우리 두 사람</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-230" data-lab="DAY 230 · 밤 강변, 넷이서">
+<div class="tl-item" id="day-221" data-lab="DAY 221 · ARA 총회식에서">
 <figure class="card portrait" data-idx="46">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 230, 밤 강변, 넷이서"><span class="frame"><img src="photos/47.jpg?v=2" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 230 · 밤 강변, 넷이서"></span></button>
-<figcaption><span class="stamp">DAY 230</span><span class="when">2026. 08. 18</span><span class="cap">밤 강변, 넷이서</span></figcaption>
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 221, ARA 총회식에서"><span class="frame"><img src="photos/47.jpg?v=3" width="800" height="1200" loading="lazy" decoding="async" alt="DAY 221 · ARA 총회식에서"></span></button>
+<figcaption><span class="stamp">DAY 221</span><span class="when">2026. 08. 09</span><span class="cap">ARA 총회식에서</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-235" data-lab="DAY 235 · BVC 2026 부산 — 감사패 전달">
-<figure class="card portrait" data-idx="47">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 235, BVC 2026 부산 — 감사패 전달"><span class="frame"><img src="photos/48.jpg?v=2" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 235 · BVC 2026 부산 — 감사패 전달"></span></button>
-<figcaption><span class="stamp">DAY 235</span><span class="when">2026. 08. 29 — 30 · BVC 부산</span><span class="cap">BVC 2026 부산 — 감사패 전달</span></figcaption>
+<div class="tl-item" id="day-226" data-lab="DAY 226 · 바다와 누아">
+<figure class="card tall" data-idx="47">
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 226, 바다와 누아"><span class="frame"><img src="photos/48.jpg?v=3" width="701" height="1200" loading="lazy" decoding="async" alt="DAY 226 · 바다와 누아"></span></button>
+<figcaption><span class="stamp">DAY 226</span><span class="when">2026. 08. 14</span><span class="cap">바다와 누아</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-240" data-lab="DAY 240 · 개나리유치원 Presentation Day">
-<figure class="card land" data-idx="48">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 240, 개나리유치원 Presentation Day"><span class="frame"><img src="photos/49.jpg?v=2" width="1200" height="554" loading="lazy" decoding="async" alt="DAY 240 · 개나리유치원 Presentation Day"></span></button>
-<figcaption><span class="stamp">DAY 240</span><span class="when">2026. 08. 28</span><span class="cap">개나리유치원 Presentation Day</span></figcaption>
+<div class="tl-item" id="day-231" data-lab="DAY 231 · 세계 고양이의 날 — Catch Me 사료기부 챌린지">
+<figure class="card portrait" data-idx="48">
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 231, 세계 고양이의 날 — Catch Me 사료기부 챌린지"><span class="frame"><img src="photos/49.jpg?v=3" width="1200" height="1200" loading="lazy" decoding="async" alt="DAY 231 · 세계 고양이의 날 — Catch Me 사료기부 챌린지"></span></button>
+<figcaption><span class="stamp">DAY 231</span><span class="when">2026. 08. 08 · 세계 고양이의 날</span><span class="cap">세계 고양이의 날 — Catch Me 사료기부 챌린지</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-245" data-lab="DAY 245 · 2026 대한민국 반려동물 문화대상 — 포토월">
+<div class="tl-item" id="day-236" data-lab="DAY 236 · 우진이와 엄지척">
 <figure class="card portrait" data-idx="49">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 245, 2026 대한민국 반려동물 문화대상 — 포토월"><span class="frame"><img src="photos/50.jpg?v=2" width="1010" height="1200" loading="lazy" decoding="async" alt="DAY 245 · 2026 대한민국 반려동물 문화대상 — 포토월"></span></button>
-<figcaption><span class="stamp">DAY 245</span><span class="when">2026. 11. 26 · 대한민국 반려동물 문화대상</span><span class="cap">2026 대한민국 반려동물 문화대상 — 포토월</span></figcaption>
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 236, 우진이와 엄지척"><span class="frame"><img src="photos/50.jpg?v=3" width="1200" height="900" loading="lazy" decoding="async" alt="DAY 236 · 우진이와 엄지척"></span></button>
+<figcaption><span class="stamp">DAY 236</span><span class="when">2026. 08. 24</span><span class="cap">우진이와 엄지척</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-250" data-lab="DAY 250 · 동백꽃 앞에서">
+<div class="tl-item" id="day-240" data-lab="DAY 240 · 밤 강변, 넷이서">
 <figure class="card portrait" data-idx="50">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 250, 동백꽃 앞에서"><span class="frame"><img src="photos/51.jpg?v=2" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 250 · 동백꽃 앞에서"></span></button>
-<figcaption><span class="stamp">DAY 250</span><span class="when">2026. 12 · 제주</span><span class="cap">동백꽃 앞에서</span></figcaption>
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 240, 밤 강변, 넷이서"><span class="frame"><img src="photos/51.jpg?v=3" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 240 · 밤 강변, 넷이서"></span></button>
+<figcaption><span class="stamp">DAY 240</span><span class="when">2026. 08. 28</span><span class="cap">밤 강변, 넷이서</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-255" data-lab="DAY 255 · 허주형 회장님과 손잡고">
+<div class="tl-item" id="day-245" data-lab="DAY 245 · BVC 2026 부산 — 감사패 전달">
 <figure class="card portrait" data-idx="51">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 255, 허주형 회장님과 손잡고"><span class="frame"><img src="photos/52.jpg?v=2" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 255 · 허주형 회장님과 손잡고"></span></button>
-<figcaption><span class="stamp">DAY 255</span><span class="when">2026. 11. 26</span><span class="cap">허주형 회장님과 손잡고</span></figcaption>
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 245, BVC 2026 부산 — 감사패 전달"><span class="frame"><img src="photos/52.jpg?v=3" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 245 · BVC 2026 부산 — 감사패 전달"></span></button>
+<figcaption><span class="stamp">DAY 245</span><span class="when">2026. 08. 29 — 30 · BVC 부산</span><span class="cap">BVC 2026 부산 — 감사패 전달</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-260" data-lab="DAY 260 · 창가에 마주 앉아">
-<figure class="card portrait" data-idx="52">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 260, 창가에 마주 앉아"><span class="frame"><img src="photos/53.jpg?v=2" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 260 · 창가에 마주 앉아"></span></button>
-<figcaption><span class="stamp">DAY 260</span><span class="when">2026. 12 · 제주</span><span class="cap">창가에 마주 앉아</span></figcaption>
+<div class="tl-item" id="day-250" data-lab="DAY 250 · 개나리유치원 Presentation Day">
+<figure class="card land" data-idx="52">
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 250, 개나리유치원 Presentation Day"><span class="frame"><img src="photos/53.jpg?v=3" width="1200" height="554" loading="lazy" decoding="async" alt="DAY 250 · 개나리유치원 Presentation Day"></span></button>
+<figcaption><span class="stamp">DAY 250</span><span class="when">2026. 09. 07</span><span class="cap">개나리유치원 Presentation Day</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-265" data-lab="DAY 265 · 수의사회 귀빈들과 함께">
+<div class="tl-item" id="day-255" data-lab="DAY 255 · 2026 대한민국 반려동물 문화대상 — 포토월">
 <figure class="card portrait" data-idx="53">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 265, 수의사회 귀빈들과 함께"><span class="frame"><img src="photos/54.jpg?v=2" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 265 · 수의사회 귀빈들과 함께"></span></button>
-<figcaption><span class="stamp">DAY 265</span><span class="when">2026. 11. 26</span><span class="cap">수의사회 귀빈들과 함께</span></figcaption>
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 255, 2026 대한민국 반려동물 문화대상 — 포토월"><span class="frame"><img src="photos/54.jpg?v=3" width="1010" height="1200" loading="lazy" decoding="async" alt="DAY 255 · 2026 대한민국 반려동물 문화대상 — 포토월"></span></button>
+<figcaption><span class="stamp">DAY 255</span><span class="when">2026. 11. 26 · 대한민국 반려동물 문화대상</span><span class="cap">2026 대한민국 반려동물 문화대상 — 포토월</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-270" data-lab="DAY 270 · 같은 자리, 정면으로">
+<div class="tl-item" id="day-260" data-lab="DAY 260 · 동백꽃 앞에서">
 <figure class="card portrait" data-idx="54">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 270, 같은 자리, 정면으로"><span class="frame"><img src="photos/55.jpg?v=2" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 270 · 같은 자리, 정면으로"></span></button>
-<figcaption><span class="stamp">DAY 270</span><span class="when">2026. 12 · 제주</span><span class="cap">같은 자리, 정면으로</span></figcaption>
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 260, 동백꽃 앞에서"><span class="frame"><img src="photos/55.jpg?v=3" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 260 · 동백꽃 앞에서"></span></button>
+<figcaption><span class="stamp">DAY 260</span><span class="when">2026. 12 · 제주</span><span class="cap">동백꽃 앞에서</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-275" data-lab="DAY 275 · 수능 시험장 앞, 아빠와 아들">
-<figure class="card tall" data-idx="55">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 275, 수능 시험장 앞, 아빠와 아들"><span class="frame"><img src="photos/56.jpg?v=2" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 275 · 수능 시험장 앞, 아빠와 아들"></span></button>
-<figcaption><span class="stamp">DAY 275</span><span class="when">2026. 11 · 수능</span><span class="cap">수능 시험장 앞, 아빠와 아들</span></figcaption>
+<div class="tl-item" id="day-264" data-lab="DAY 264 · 수의사회 귀빈들과 함께">
+<figure class="card portrait" data-idx="55">
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 264, 수의사회 귀빈들과 함께"><span class="frame"><img src="photos/56.jpg?v=3" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 264 · 수의사회 귀빈들과 함께"></span></button>
+<figcaption><span class="stamp">DAY 264</span><span class="when">2026. 11. 26</span><span class="cap">수의사회 귀빈들과 함께</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-280" data-lab="DAY 280 · 포토월에서, 꽃다발 가득">
-<figure class="card portrait" data-idx="56">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 280, 포토월에서, 꽃다발 가득"><span class="frame"><img src="photos/57.jpg?v=2" width="920" height="1200" loading="lazy" decoding="async" alt="DAY 280 · 포토월에서, 꽃다발 가득"></span></button>
-<figcaption><span class="stamp">DAY 280</span><span class="when">2026. 11. 26</span><span class="cap">포토월에서, 꽃다발 가득</span></figcaption>
+<div class="tl-item" id="day-269" data-lab="DAY 269 · 수능 시험장 앞, 아빠와 아들">
+<figure class="card tall" data-idx="56">
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 269, 수능 시험장 앞, 아빠와 아들"><span class="frame"><img src="photos/57.jpg?v=3" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 269 · 수능 시험장 앞, 아빠와 아들"></span></button>
+<figcaption><span class="stamp">DAY 269</span><span class="when">2026. 11 · 수능</span><span class="cap">수능 시험장 앞, 아빠와 아들</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-285" data-lab="DAY 285 · 크리스마스트리 앞, 꽃받침 투샷">
+<div class="tl-item" id="day-274" data-lab="DAY 274 · 포토월에서, 꽃다발 가득">
 <figure class="card portrait" data-idx="57">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 285, 크리스마스트리 앞, 꽃받침 투샷"><span class="frame"><img src="photos/58.jpg?v=2" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 285 · 크리스마스트리 앞, 꽃받침 투샷"></span></button>
-<figcaption><span class="stamp">DAY 285</span><span class="when">2026. 12 · 크리스마스</span><span class="cap">크리스마스트리 앞, 꽃받침 투샷</span></figcaption>
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 274, 포토월에서, 꽃다발 가득"><span class="frame"><img src="photos/58.jpg?v=3" width="920" height="1200" loading="lazy" decoding="async" alt="DAY 274 · 포토월에서, 꽃다발 가득"></span></button>
+<figcaption><span class="stamp">DAY 274</span><span class="when">2026. 11. 26</span><span class="cap">포토월에서, 꽃다발 가득</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-290" data-lab="DAY 290 · 꽃으로 빚은 곰 앞에서">
+<div class="tl-item" id="day-279" data-lab="DAY 279 · 꽃으로 빚은 곰 앞에서">
 <figure class="card portrait" data-idx="58">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 290, 꽃으로 빚은 곰 앞에서"><span class="frame"><img src="photos/59.jpg?v=2" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 290 · 꽃으로 빚은 곰 앞에서"></span></button>
-<figcaption><span class="stamp">DAY 290</span><span class="when">2026. 12 · 제주</span><span class="cap">꽃으로 빚은 곰 앞에서</span></figcaption>
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 279, 꽃으로 빚은 곰 앞에서"><span class="frame"><img src="photos/59.jpg?v=3" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 279 · 꽃으로 빚은 곰 앞에서"></span></button>
+<figcaption><span class="stamp">DAY 279</span><span class="when">2026. 12 · 제주</span><span class="cap">꽃으로 빚은 곰 앞에서</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-295" data-lab="DAY 295 · 무대 위 두 사람">
+<div class="tl-item" id="day-284" data-lab="DAY 284 · 무대 위 두 사람">
 <figure class="card portrait" data-idx="59">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 295, 무대 위 두 사람"><span class="frame"><img src="photos/60.jpg?v=2" width="860" height="1200" loading="lazy" decoding="async" alt="DAY 295 · 무대 위 두 사람"></span></button>
-<figcaption><span class="stamp">DAY 295</span><span class="when">2026. 11. 26</span><span class="cap">무대 위 두 사람</span></figcaption>
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 284, 무대 위 두 사람"><span class="frame"><img src="photos/60.jpg?v=3" width="860" height="1200" loading="lazy" decoding="async" alt="DAY 284 · 무대 위 두 사람"></span></button>
+<figcaption><span class="stamp">DAY 284</span><span class="when">2026. 11. 26</span><span class="cap">무대 위 두 사람</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-300" data-lab="DAY 300 · 같은 트리 앞, 서로 보며 웃음">
+<div class="tl-item" id="day-288" data-lab="DAY 288 · 같은 트리 앞, 서로 보며 웃음">
 <figure class="card portrait" data-idx="60">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 300, 같은 트리 앞, 서로 보며 웃음"><span class="frame"><img src="photos/61.jpg?v=2" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 300 · 같은 트리 앞, 서로 보며 웃음"></span></button>
-<figcaption><span class="stamp">DAY 300</span><span class="when">2026. 12 · 크리스마스</span><span class="cap">같은 트리 앞, 서로 보며 웃음</span></figcaption>
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 288, 같은 트리 앞, 서로 보며 웃음"><span class="frame"><img src="photos/61.jpg?v=3" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 288 · 같은 트리 앞, 서로 보며 웃음"></span></button>
+<figcaption><span class="stamp">DAY 288</span><span class="when">2026. 12 · 크리스마스</span><span class="cap">같은 트리 앞, 서로 보며 웃음</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-305" data-lab="DAY 305 · 하얀 등대 앞에서">
+<div class="tl-item" id="day-293" data-lab="DAY 293 · 하얀 등대 앞에서">
 <figure class="card land" data-idx="61">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 305, 하얀 등대 앞에서"><span class="frame"><img src="photos/62.jpg?v=2" width="1200" height="554" loading="lazy" decoding="async" alt="DAY 305 · 하얀 등대 앞에서"></span></button>
-<figcaption><span class="stamp">DAY 305</span><span class="when">2026. 12 · 제주</span><span class="cap">하얀 등대 앞에서</span></figcaption>
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 293, 하얀 등대 앞에서"><span class="frame"><img src="photos/62.jpg?v=3" width="1200" height="554" loading="lazy" decoding="async" alt="DAY 293 · 하얀 등대 앞에서"></span></button>
+<figcaption><span class="stamp">DAY 293</span><span class="when">2026. 12 · 제주</span><span class="cap">하얀 등대 앞에서</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-310" data-lab="DAY 310 · 상장과 트로피, 영광의 순간">
+<div class="tl-item" id="day-298" data-lab="DAY 298 · 상장과 트로피, 영광의 순간">
 <figure class="card portrait" data-idx="62">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 310, 상장과 트로피, 영광의 순간"><span class="frame"><img src="photos/63.jpg?v=2" width="1200" height="1086" loading="lazy" decoding="async" alt="DAY 310 · 상장과 트로피, 영광의 순간"></span></button>
-<figcaption><span class="stamp">DAY 310</span><span class="when">2026. 11. 26</span><span class="cap">상장과 트로피, 영광의 순간</span></figcaption>
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 298, 상장과 트로피, 영광의 순간"><span class="frame"><img src="photos/63.jpg?v=3" width="1200" height="1086" loading="lazy" decoding="async" alt="DAY 298 · 상장과 트로피, 영광의 순간"></span></button>
+<figcaption><span class="stamp">DAY 298</span><span class="when">2026. 11. 26</span><span class="cap">상장과 트로피, 영광의 순간</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-315" data-lab="DAY 315 · 광화문 전광판 앞, 셋이서">
+<div class="tl-item" id="day-303" data-lab="DAY 303 · 광화문 전광판 앞, 셋이서">
 <figure class="card tall" data-idx="63">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 315, 광화문 전광판 앞, 셋이서"><span class="frame"><img src="photos/64.jpg?v=2" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 315 · 광화문 전광판 앞, 셋이서"></span></button>
-<figcaption><span class="stamp">DAY 315</span><span class="when">2026. 11. 26</span><span class="cap">광화문 전광판 앞, 셋이서</span></figcaption>
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 303, 광화문 전광판 앞, 셋이서"><span class="frame"><img src="photos/64.jpg?v=3" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 303 · 광화문 전광판 앞, 셋이서"></span></button>
+<figcaption><span class="stamp">DAY 303</span><span class="when">2026. 11. 26</span><span class="cap">광화문 전광판 앞, 셋이서</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-320" data-lab="DAY 320 · 해안 길 표지판 앞, 부원장님">
+<div class="tl-item" id="day-308" data-lab="DAY 308 · 해안 길 표지판 앞, 부원장님">
 <figure class="card tall" data-idx="64">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 320, 해안 길 표지판 앞, 부원장님"><span class="frame"><img src="photos/65.jpg?v=2" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 320 · 해안 길 표지판 앞, 부원장님"></span></button>
-<figcaption><span class="stamp">DAY 320</span><span class="when">2026. 12 · 제주</span><span class="cap">해안 길 표지판 앞, 부원장님</span></figcaption>
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 308, 해안 길 표지판 앞, 부원장님"><span class="frame"><img src="photos/65.jpg?v=3" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 308 · 해안 길 표지판 앞, 부원장님"></span></button>
+<figcaption><span class="stamp">DAY 308</span><span class="when">2026. 12 · 제주</span><span class="cap">해안 길 표지판 앞, 부원장님</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-325" data-lab="DAY 325 · 온 가족이 함께한 시상식">
+<div class="tl-item" id="day-312" data-lab="DAY 312 · 온 가족이 함께한 시상식">
 <figure class="card tall" data-idx="65">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 325, 온 가족이 함께한 시상식"><span class="frame"><img src="photos/66.jpg?v=2" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 325 · 온 가족이 함께한 시상식"></span></button>
-<figcaption><span class="stamp">DAY 325</span><span class="when">2026. 11. 26</span><span class="cap">온 가족이 함께한 시상식</span></figcaption>
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 312, 온 가족이 함께한 시상식"><span class="frame"><img src="photos/66.jpg?v=3" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 312 · 온 가족이 함께한 시상식"></span></button>
+<figcaption><span class="stamp">DAY 312</span><span class="when">2026. 11. 26</span><span class="cap">온 가족이 함께한 시상식</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-330" data-lab="DAY 330 · 문화대상 액자가 걸린 데스크에서">
-<figure class="card land" data-idx="66">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 330, 문화대상 액자가 걸린 데스크에서"><span class="frame"><img src="photos/67.jpg?v=2" width="1200" height="554" loading="lazy" decoding="async" alt="DAY 330 · 문화대상 액자가 걸린 데스크에서"></span></button>
-<figcaption><span class="stamp">DAY 330</span><span class="when">2026. 11 — 12</span><span class="cap">문화대상 액자가 걸린 데스크에서</span></figcaption>
+<div class="tl-item" id="day-317" data-lab="DAY 317 · 같은 자리, 원장님">
+<figure class="card tall" data-idx="66">
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 317, 같은 자리, 원장님"><span class="frame"><img src="photos/67.jpg?v=3" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 317 · 같은 자리, 원장님"></span></button>
+<figcaption><span class="stamp">DAY 317</span><span class="when">2026. 12 · 제주</span><span class="cap">같은 자리, 원장님</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-335" data-lab="DAY 335 · 같은 자리, 원장님">
+<div class="tl-item" id="day-322" data-lab="DAY 322 · 「더 빛날 것이기에」 앞에서">
 <figure class="card tall" data-idx="67">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 335, 같은 자리, 원장님"><span class="frame"><img src="photos/68.jpg?v=2" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 335 · 같은 자리, 원장님"></span></button>
-<figcaption><span class="stamp">DAY 335</span><span class="when">2026. 12 · 제주</span><span class="cap">같은 자리, 원장님</span></figcaption>
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 322, 「더 빛날 것이기에」 앞에서"><span class="frame"><img src="photos/68.jpg?v=3" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 322 · 「더 빛날 것이기에」 앞에서"></span></button>
+<figcaption><span class="stamp">DAY 322</span><span class="when">2026. 11. 26</span><span class="cap">「더 빛날 것이기에」 앞에서</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-340" data-lab="DAY 340 · 「더 빛날 것이기에」 앞에서">
-<figure class="card tall" data-idx="68">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 340, 「더 빛날 것이기에」 앞에서"><span class="frame"><img src="photos/69.jpg?v=2" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 340 · 「더 빛날 것이기에」 앞에서"></span></button>
-<figcaption><span class="stamp">DAY 340</span><span class="when">2026. 11. 26</span><span class="cap">「더 빛날 것이기에」 앞에서</span></figcaption>
+<div class="tl-item" id="day-327" data-lab="DAY 327 · 공항에서, 출발 셀카">
+<figure class="card portrait" data-idx="68">
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 327, 공항에서, 출발 셀카"><span class="frame"><img src="photos/69.jpg?v=3" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 327 · 공항에서, 출발 셀카"></span></button>
+<figcaption><span class="stamp">DAY 327</span><span class="when">2026. 12 · 공항</span><span class="cap">공항에서, 출발 셀카</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-345" data-lab="DAY 345 · 공항에서, 출발 셀카">
-<figure class="card portrait" data-idx="69">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 345, 공항에서, 출발 셀카"><span class="frame"><img src="photos/70.jpg?v=2" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 345 · 공항에서, 출발 셀카"></span></button>
-<figcaption><span class="stamp">DAY 345</span><span class="when">2026. 12 · 공항</span><span class="cap">공항에서, 출발 셀카</span></figcaption>
+<div class="tl-item" id="day-331" data-lab="DAY 331 · 공항을 걷는 원장님">
+<figure class="card tall" data-idx="69">
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 331, 공항을 걷는 원장님"><span class="frame"><img src="photos/70.jpg?v=3" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 331 · 공항을 걷는 원장님"></span></button>
+<figcaption><span class="stamp">DAY 331</span><span class="when">2026. 12 · 공항</span><span class="cap">공항을 걷는 원장님</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-350" data-lab="DAY 350 · 공항을 걷는 원장님">
-<figure class="card tall" data-idx="70">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 350, 공항을 걷는 원장님"><span class="frame"><img src="photos/71.jpg?v=2" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 350 · 공항을 걷는 원장님"></span></button>
-<figcaption><span class="stamp">DAY 350</span><span class="when">2026. 12 · 공항</span><span class="cap">공항을 걷는 원장님</span></figcaption>
+<div class="tl-item" id="day-336" data-lab="DAY 336 · 「서로. 마주 보기. 웃기」">
+<figure class="card portrait" data-idx="70">
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 336, 「서로. 마주 보기. 웃기」"><span class="frame"><img src="photos/71.jpg?v=3" width="945" height="976" loading="lazy" decoding="async" alt="DAY 336 · 「서로. 마주 보기. 웃기」"></span></button>
+<figcaption><span class="stamp">DAY 336</span><span class="when">2026. 12 · 크리스마스</span><span class="cap">「서로. 마주 보기. 웃기」</span></figcaption>
 </figure>
 </div>
-<div class="tl-item" id="day-355" data-lab="DAY 355 · 「서로. 마주 보기. 웃기」">
-<figure class="card portrait" data-idx="71">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 355, 「서로. 마주 보기. 웃기」"><span class="frame"><img src="photos/72.jpg?v=2" width="945" height="976" loading="lazy" decoding="async" alt="DAY 355 · 「서로. 마주 보기. 웃기」"></span></button>
-<figcaption><span class="stamp">DAY 355</span><span class="when">2026. 12 · 크리스마스</span><span class="cap">「서로. 마주 보기. 웃기」</span></figcaption>
+<div class="tl-item" id="day-341" data-lab="DAY 341 · 「항상 바르게 살겠습니다」 — 크리스마스 손편지">
+<figure class="card tall" data-idx="71">
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 341, 「항상 바르게 살겠습니다」 — 크리스마스 손편지"><span class="frame"><img src="photos/72.jpg?v=3" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 341 · 「항상 바르게 살겠습니다」 — 크리스마스 손편지"></span></button>
+<figcaption><span class="stamp">DAY 341</span><span class="when">2026. 12 · 크리스마스</span><span class="cap">「항상 바르게 살겠습니다」 — 크리스마스 손편지</span></figcaption>
+</figure>
+</div>
+<div class="tl-item" id="day-346" data-lab="DAY 346 · 제주 AI 캠프 — 스크린 속 강연">
+<figure class="card land" data-idx="72">
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 346, 제주 AI 캠프 — 스크린 속 강연"><span class="frame"><img src="photos/73.jpg?v=3" width="1200" height="676" loading="lazy" decoding="async" alt="DAY 346 · 제주 AI 캠프 — 스크린 속 강연"></span></button>
+<figcaption><span class="stamp">DAY 346</span><span class="when">2026. 12 · 제주</span><span class="cap">제주 AI 캠프 — 스크린 속 강연</span></figcaption>
+</figure>
+</div>
+<div class="tl-item" id="day-351" data-lab="DAY 351 · 제주 AI 캠프 — 노트북 너머, 다 함께">
+<figure class="card tall" data-idx="73">
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 351, 제주 AI 캠프 — 노트북 너머, 다 함께"><span class="frame"><img src="photos/74.jpg?v=3" width="554" height="1200" loading="lazy" decoding="async" alt="DAY 351 · 제주 AI 캠프 — 노트북 너머, 다 함께"></span></button>
+<figcaption><span class="stamp">DAY 351</span><span class="when">2026. 12 · 제주</span><span class="cap">제주 AI 캠프 — 노트북 너머, 다 함께</span></figcaption>
+</figure>
+</div>
+<div class="tl-item" id="day-355" data-lab="DAY 355 · 창가에 마주 앉아">
+<figure class="card portrait" data-idx="74">
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 355, 창가에 마주 앉아"><span class="frame"><img src="photos/75.jpg?v=3" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 355 · 창가에 마주 앉아"></span></button>
+<figcaption><span class="stamp">DAY 355</span><span class="when">2026. 12 · 제주</span><span class="cap">창가에 마주 앉아</span></figcaption>
 </figure>
 </div>
 <div class="tl-item" id="day-360" data-lab="DAY 360 · ADIEU 2026 · JEJU">
-<figure class="card tall" data-idx="72">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 360, ADIEU 2026 · JEJU"><span class="frame"><img src="photos/73.jpg?v=2" width="480" height="853" loading="lazy" decoding="async" alt="DAY 360 · ADIEU 2026 · JEJU"></span></button>
+<figure class="card tall" data-idx="75">
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 360, ADIEU 2026 · JEJU"><span class="frame"><img src="photos/76.jpg?v=3" width="480" height="853" loading="lazy" decoding="async" alt="DAY 360 · ADIEU 2026 · JEJU"></span></button>
 <figcaption><span class="stamp">DAY 360</span><span class="when">2026. 12. 22 — 25 · 제주</span><span class="cap">ADIEU 2026 · JEJU</span></figcaption>
 </figure>
 </div>
 <div class="tl-item" id="day-365" data-lab="DAY 365 · 바다가 담긴 창, 두 팔 벌린 우리">
-<figure class="card portrait" data-idx="73">
-<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 365, 바다가 담긴 창, 두 팔 벌린 우리"><span class="frame"><img src="photos/74.jpg?v=2" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 365 · 바다가 담긴 창, 두 팔 벌린 우리"></span></button>
+<figure class="card portrait" data-idx="76">
+<button class="ph" type="button" aria-label="사진 크게 보기 — DAY 365, 바다가 담긴 창, 두 팔 벌린 우리"><span class="frame"><img src="photos/77.jpg?v=3" width="900" height="1200" loading="lazy" decoding="async" alt="DAY 365 · 바다가 담긴 창, 두 팔 벌린 우리"></span></button>
 <figcaption><span class="stamp">DAY 365</span><span class="when">2026. 12. 22 — 25 · 제주</span><span class="cap">바다가 담긴 창, 두 팔 벌린 우리</span></figcaption>
 </figure>
 </div>
@@ -880,8 +898,8 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
     <span class="fin-rule" aria-hidden="true"></span>
     <figure class="fin-photo"><img src="landing.jpg?v=2" alt="제주 풍림다방 창가에 마주 앉은 두 사람" loading="lazy"></figure>
     <p class="fin-quote" aria-hidden="true">“</p>
-    <p class="fin-msg">올해는 큰 상도 받았고,<br>작은 아이, 큰 아이 모두 입시가 있었고<br>이뤄낸 일도 많은 감사한 한 해였습니다.</p>
-    <p class="fin-thanks">덕분입니다. 감사합니다.</p>
+    <p class="fin-msg">올해는 큰 상도 받았고,<br>두 아이 모두 입시를 치르며<br>이뤄낸 일도 많았던 감사한 한 해였습니다.</p>
+    <p class="fin-thanks">모두 곁에서 응원해 주신 덕분입니다.<br>진심으로 감사드립니다.</p>
     <p class="fin-wish">새해에는 건강과 평안이 가득하시기를 기원합니다.</p>
     <p class="fin-bless">2027년 정미년,<br>새해 복 많이 받으세요.</p>
     <p class="fin-sign">장봉환 · 유희진 드림</p>
@@ -917,7 +935,7 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
 </section>
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="사진 크게 보기">
-  <div class="lb-top"><span class="lb-count" id="lbCount">1 / 74장</span><button class="lb-close" id="lbClose" type="button" aria-label="닫기">✕</button></div>
+  <div class="lb-top"><span class="lb-count" id="lbCount">1 / 77장</span><button class="lb-close" id="lbClose" type="button" aria-label="닫기">✕</button></div>
   <div class="lb-imgwrap"><img id="lbImg" alt=""></div>
   <div class="lb-bot"><span class="lb-when" id="lbWhen"></span><span class="lb-cap" id="lbCap"></span></div>
   <button class="lb-nav prev" id="lbPrev" type="button" aria-label="이전 사진">‹</button>
@@ -928,7 +946,7 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
 <audio id="bgm" src="bgm.mp3?v=2" preload="auto" loop></audio>
 
 <script>
-const DATA = {"photos":[{"s":"photos/01.jpg?v=2","w":765,"h":1200,"d":1,"ds":"2026. 01. 01","t":"","c":"「2026 요이땅」, 새해의 문을 열며"},{"s":"photos/02.jpg?v=2","w":675,"h":1200,"d":6,"ds":"2026. 01. 06","t":"","c":"하트 속 하늘, 산타 목도리 두 아이"},{"s":"photos/03.jpg?v=2","w":1200,"h":554,"d":11,"ds":"2026. 01. 11","t":"","c":"창구에서 만난 오늘의 얼굴"},{"s":"photos/04.jpg?v=2","w":1200,"h":1078,"d":16,"ds":"2026. 01. 16","t":"","c":"하트 풍선 아래 생일 파티"},{"s":"photos/05.jpg?v=2","w":554,"h":1200,"d":21,"ds":"2026. 01. 21","t":"","c":"「BETTER ME」 거울 앞에서"},{"s":"photos/06.jpg?v=2","w":900,"h":1200,"d":26,"ds":"2026. 01. 26","t":"","c":"교복 입은 우진이와 브이"},{"s":"photos/07.jpg?v=2","w":554,"h":1200,"d":31,"ds":"2026. 01. 31","t":"","c":"「AMUSING」 분홍 거울 속 우리"},{"s":"photos/08.jpg?v=2","w":675,"h":1200,"d":36,"ds":"2026. 02. 05","t":"","c":"굿모닝펫 데스크, 마스코트와 함께"},{"s":"photos/09.jpg?v=2","w":900,"h":1200,"d":41,"ds":"2026. 02. 10","t":"","c":"한옥 처마 아래, 나란히 한 장"},{"s":"photos/10.jpg?v=2","w":1200,"h":900,"d":46,"ds":"2026. 02. 15","t":"","c":"카페에서, 둘러앉은 우리"},{"s":"photos/11.jpg?v=2","w":1200,"h":800,"d":51,"ds":"2026. 02. 20","t":"","c":"들판에 하얀 천을 날리며"},{"s":"photos/12.jpg?v=2","w":800,"h":1200,"d":56,"ds":"2026. 02. 25","t":"","c":"가족사진 — 우리 가족, 한 장"},{"s":"photos/13.jpg?v=2","w":1200,"h":800,"d":61,"ds":"2026. 03. 02","t":"","c":"꽃다발 들고, 손잡고 걷던 길"},{"s":"photos/14.jpg?v=2","w":900,"h":1200,"d":66,"ds":"2026. 03. 07","t":"","c":"「Noble」, 발 담그고 손하트"},{"s":"photos/15.jpg?v=2","w":1200,"h":800,"d":71,"ds":"2026. 03. 12","t":"","c":"같은 들판, 하늘을 올려다보며"},{"s":"photos/16.jpg?v=2","w":900,"h":1200,"d":76,"ds":"2026. 03. 17","t":"","c":"「Happy HEEJIN Day」"},{"s":"photos/17.jpg?v=2","w":1200,"h":1108,"d":81,"ds":"2026. 03. 22","t":"","c":"하트 풍선과 꽃다발, 축하의 날"},{"s":"photos/18.jpg?v=2","w":554,"h":1200,"d":86,"ds":"2026. 03. 27","t":"","c":"흰 가운 입은 원장님의 하루"},{"s":"photos/19.jpg?v=2","w":1200,"h":800,"d":91,"ds":"2026. 04. 01","t":"","c":"철길 위에서, 교복 입고 한 장"},{"s":"photos/20.jpg?v=2","w":1200,"h":900,"d":96,"ds":"2026. 04. 06","t":"","c":"일식당에서, 한 상 가득"},{"s":"photos/21.jpg?v=2","w":554,"h":1200,"d":101,"ds":"2026. 04. 11","t":"","c":"커다란 고양이 앞에서, 셋이서"},{"s":"photos/22.jpg?v=2","w":994,"h":1200,"d":106,"ds":"2026. 04. 16","t":"","c":"어둠 속, 서로에게 기댄 초상"},{"s":"photos/23.jpg?v=2","w":1200,"h":900,"d":111,"ds":"2026. 04. 21","t":"","c":"International Exchange Program — 세계의 수의사들과"},{"s":"photos/24.jpg?v=2","w":800,"h":1200,"d":116,"ds":"2026. 04. 26","t":"","c":"붉은 장미 한 송이, 스튜디오에서"},{"s":"photos/25.jpg?v=2","w":1200,"h":675,"d":121,"ds":"2026. 05. 01","t":"","c":"카메라 앞에서도 우리답게"},{"s":"photos/26.jpg?v=2","w":900,"h":1200,"d":126,"ds":"2026. 05. 06","t":"","c":"네이비 수트와 블랙 드레스"},{"s":"photos/27.jpg?v=2","w":900,"h":1200,"d":131,"ds":"2026. 05. 11","t":"","c":"족욕 데이트, 손하트"},{"s":"photos/28.jpg?v=2","w":1200,"h":900,"d":136,"ds":"2026. 05. 16","t":"","c":"왕관 쓰고, 생일 케이크"},{"s":"photos/29.jpg?v=2","w":554,"h":1200,"d":141,"ds":"2026. 05. 21","t":"","c":"같은 자리, 손잡고 한 장"},{"s":"photos/30.jpg?v=2","w":1200,"h":900,"d":146,"ds":"2026. 05. 26","t":"","c":"개원 20주년, 빨간 리본을 풀며"},{"s":"photos/31.jpg?v=2","w":1200,"h":895,"d":151,"ds":"2026. 05. 31","t":"","c":"「1인병원 우수사례」 앞에서"},{"s":"photos/32.jpg?v=2","w":554,"h":1200,"d":156,"ds":"2026. 06. 05","t":"","c":"동네 언덕, 두 아이와 산책"},{"s":"photos/33.jpg?v=2","w":1200,"h":900,"d":161,"ds":"2026. 06. 10","t":"2026. 06. 24 · 건국대 경영학 세미나","c":"건국대 경영학 세미나 — 「오늘이 소중합니다」"},{"s":"photos/34.jpg?v=2","w":1200,"h":900,"d":166,"ds":"2026. 06. 15","t":"2026. 06. 24","c":"감사패를 받습니다"},{"s":"photos/35.jpg?v=2","w":900,"h":1200,"d":171,"ds":"2026. 06. 20","t":"2026. 06. 24","c":"강연장에 띄운 원장님의 하루"},{"s":"photos/36.jpg?v=2","w":1200,"h":900,"d":176,"ds":"2026. 06. 25","t":"2026. 06. 24","c":"「2.5일만 일하는 장봉환 원장 · 진심경영 유희진 실장」"},{"s":"photos/37.jpg?v=2","w":716,"h":1200,"d":181,"ds":"2026. 06. 30","t":"후쿠오카","c":"유카타 입고, 바다 앞에서"},{"s":"photos/38.jpg?v=2","w":900,"h":1200,"d":185,"ds":"2026. 07. 04","t":"","c":"푸른 숲길 가족 나들이"},{"s":"photos/39.jpg?v=2","w":1200,"h":900,"d":190,"ds":"2026. 07. 09","t":"","c":"「굿모닝펫을 소개합니다」 강연 무대"},{"s":"photos/40.jpg?v=2","w":516,"h":1200,"d":195,"ds":"2026. 07. 14","t":"후쿠오카","c":"후쿠오카 타워에서"},{"s":"photos/41.jpg?v=2","w":1200,"h":900,"d":200,"ds":"2026. 07. 19","t":"","c":"두산베어스 유니폼 입고, 한 상"},{"s":"photos/42.jpg?v=2","w":800,"h":1200,"d":205,"ds":"2026. 07. 24","t":"","c":"ARA 총회식에서"},{"s":"photos/43.jpg?v=2","w":1200,"h":1200,"d":210,"ds":"2026. 07. 29","t":"2026. 08. 08","c":"같은 캠페인, 한 장 더"},{"s":"photos/44.jpg?v=2","w":701,"h":1200,"d":215,"ds":"2026. 08. 03","t":"","c":"바다와 누아"},{"s":"photos/45.jpg?v=2","w":1200,"h":1200,"d":220,"ds":"2026. 08. 08","t":"2026. 08. 08 · 세계 고양이의 날","c":"세계 고양이의 날 — Catch Me 사료기부 챌린지"},{"s":"photos/46.jpg?v=2","w":1200,"h":900,"d":225,"ds":"2026. 08. 13","t":"","c":"우진이와 엄지척"},{"s":"photos/47.jpg?v=2","w":900,"h":1200,"d":230,"ds":"2026. 08. 18","t":"","c":"밤 강변, 넷이서"},{"s":"photos/48.jpg?v=2","w":900,"h":1200,"d":235,"ds":"2026. 08. 23","t":"2026. 08. 29 — 30 · BVC 부산","c":"BVC 2026 부산 — 감사패 전달"},{"s":"photos/49.jpg?v=2","w":1200,"h":554,"d":240,"ds":"2026. 08. 28","t":"","c":"개나리유치원 Presentation Day"},{"s":"photos/50.jpg?v=2","w":1010,"h":1200,"d":245,"ds":"2026. 09. 02","t":"2026. 11. 26 · 대한민국 반려동물 문화대상","c":"2026 대한민국 반려동물 문화대상 — 포토월"},{"s":"photos/51.jpg?v=2","w":900,"h":1200,"d":250,"ds":"2026. 09. 07","t":"2026. 12 · 제주","c":"동백꽃 앞에서"},{"s":"photos/52.jpg?v=2","w":900,"h":1200,"d":255,"ds":"2026. 09. 12","t":"2026. 11. 26","c":"허주형 회장님과 손잡고"},{"s":"photos/53.jpg?v=2","w":900,"h":1200,"d":260,"ds":"2026. 09. 17","t":"2026. 12 · 제주","c":"창가에 마주 앉아"},{"s":"photos/54.jpg?v=2","w":900,"h":1200,"d":265,"ds":"2026. 09. 22","t":"2026. 11. 26","c":"수의사회 귀빈들과 함께"},{"s":"photos/55.jpg?v=2","w":900,"h":1200,"d":270,"ds":"2026. 09. 27","t":"2026. 12 · 제주","c":"같은 자리, 정면으로"},{"s":"photos/56.jpg?v=2","w":554,"h":1200,"d":275,"ds":"2026. 10. 02","t":"2026. 11 · 수능","c":"수능 시험장 앞, 아빠와 아들"},{"s":"photos/57.jpg?v=2","w":920,"h":1200,"d":280,"ds":"2026. 10. 07","t":"2026. 11. 26","c":"포토월에서, 꽃다발 가득"},{"s":"photos/58.jpg?v=2","w":900,"h":1200,"d":285,"ds":"2026. 10. 12","t":"2026. 12 · 크리스마스","c":"크리스마스트리 앞, 꽃받침 투샷"},{"s":"photos/59.jpg?v=2","w":900,"h":1200,"d":290,"ds":"2026. 10. 17","t":"2026. 12 · 제주","c":"꽃으로 빚은 곰 앞에서"},{"s":"photos/60.jpg?v=2","w":860,"h":1200,"d":295,"ds":"2026. 10. 22","t":"2026. 11. 26","c":"무대 위 두 사람"},{"s":"photos/61.jpg?v=2","w":900,"h":1200,"d":300,"ds":"2026. 10. 27","t":"2026. 12 · 크리스마스","c":"같은 트리 앞, 서로 보며 웃음"},{"s":"photos/62.jpg?v=2","w":1200,"h":554,"d":305,"ds":"2026. 11. 01","t":"2026. 12 · 제주","c":"하얀 등대 앞에서"},{"s":"photos/63.jpg?v=2","w":1200,"h":1086,"d":310,"ds":"2026. 11. 06","t":"2026. 11. 26","c":"상장과 트로피, 영광의 순간"},{"s":"photos/64.jpg?v=2","w":554,"h":1200,"d":315,"ds":"2026. 11. 11","t":"2026. 11. 26","c":"광화문 전광판 앞, 셋이서"},{"s":"photos/65.jpg?v=2","w":554,"h":1200,"d":320,"ds":"2026. 11. 16","t":"2026. 12 · 제주","c":"해안 길 표지판 앞, 부원장님"},{"s":"photos/66.jpg?v=2","w":554,"h":1200,"d":325,"ds":"2026. 11. 21","t":"2026. 11. 26","c":"온 가족이 함께한 시상식"},{"s":"photos/67.jpg?v=2","w":1200,"h":554,"d":330,"ds":"2026. 11. 26","t":"2026. 11 — 12","c":"문화대상 액자가 걸린 데스크에서"},{"s":"photos/68.jpg?v=2","w":554,"h":1200,"d":335,"ds":"2026. 12. 01","t":"2026. 12 · 제주","c":"같은 자리, 원장님"},{"s":"photos/69.jpg?v=2","w":554,"h":1200,"d":340,"ds":"2026. 12. 06","t":"2026. 11. 26","c":"「더 빛날 것이기에」 앞에서"},{"s":"photos/70.jpg?v=2","w":900,"h":1200,"d":345,"ds":"2026. 12. 11","t":"2026. 12 · 공항","c":"공항에서, 출발 셀카"},{"s":"photos/71.jpg?v=2","w":554,"h":1200,"d":350,"ds":"2026. 12. 16","t":"2026. 12 · 공항","c":"공항을 걷는 원장님"},{"s":"photos/72.jpg?v=2","w":945,"h":976,"d":355,"ds":"2026. 12. 21","t":"2026. 12 · 크리스마스","c":"「서로. 마주 보기. 웃기」"},{"s":"photos/73.jpg?v=2","w":480,"h":853,"d":360,"ds":"2026. 12. 26","t":"2026. 12. 22 — 25 · 제주","c":"ADIEU 2026 · JEJU"},{"s":"photos/74.jpg?v=2","w":900,"h":1200,"d":365,"ds":"2026. 12. 31","t":"2026. 12. 22 — 25 · 제주","c":"바다가 담긴 창, 두 팔 벌린 우리"}]};
+const DATA = {"photos":[{"s":"photos/01.jpg?v=3","w":765,"h":1200,"d":1,"ds":"2026. 01. 01","t":"","c":"「2026 요이땅」, 새해의 문을 열며"},{"s":"photos/02.jpg?v=3","w":675,"h":1200,"d":6,"ds":"2026. 01. 06","t":"","c":"하트 속 하늘, 산타 목도리 두 아이"},{"s":"photos/03.jpg?v=3","w":1200,"h":554,"d":11,"ds":"2026. 01. 11","t":"","c":"창구에서 만난 오늘의 얼굴"},{"s":"photos/04.jpg?v=3","w":1200,"h":1078,"d":15,"ds":"2026. 01. 15","t":"","c":"하트 풍선 아래 생일 파티"},{"s":"photos/05.jpg?v=3","w":554,"h":1200,"d":20,"ds":"2026. 01. 20","t":"","c":"「BETTER ME」 거울 앞에서"},{"s":"photos/06.jpg?v=3","w":900,"h":1200,"d":25,"ds":"2026. 01. 25","t":"","c":"교복 입은 우진이와 브이"},{"s":"photos/07.jpg?v=3","w":554,"h":1200,"d":30,"ds":"2026. 01. 30","t":"","c":"「AMUSING」 분홍 거울 속 우리"},{"s":"photos/08.jpg?v=3","w":675,"h":1200,"d":35,"ds":"2026. 02. 04","t":"","c":"굿모닝펫 데스크, 마스코트와 함께"},{"s":"photos/09.jpg?v=3","w":900,"h":1200,"d":39,"ds":"2026. 02. 08","t":"","c":"한옥 처마 아래, 나란히 한 장"},{"s":"photos/10.jpg?v=3","w":1200,"h":900,"d":44,"ds":"2026. 02. 13","t":"","c":"카페에서, 둘러앉은 우리"},{"s":"photos/11.jpg?v=3","w":1200,"h":800,"d":49,"ds":"2026. 02. 18","t":"","c":"들판에 하얀 천을 날리며"},{"s":"photos/12.jpg?v=3","w":800,"h":1200,"d":54,"ds":"2026. 02. 23","t":"","c":"가족사진 — 우리 가족, 한 장"},{"s":"photos/13.jpg?v=3","w":1200,"h":800,"d":58,"ds":"2026. 02. 27","t":"","c":"꽃다발 들고, 손잡고 걷던 길"},{"s":"photos/14.jpg?v=3","w":900,"h":1200,"d":63,"ds":"2026. 03. 04","t":"","c":"「Noble」, 발 담그고 손하트"},{"s":"photos/15.jpg?v=3","w":716,"h":1000,"d":68,"ds":"2026. 03. 09","t":"","c":"슈퍼히어로 아빠, 생일을 축하해"},{"s":"photos/16.jpg?v=3","w":900,"h":1200,"d":73,"ds":"2026. 03. 14","t":"","c":"「Happy HEEJIN Day」"},{"s":"photos/17.jpg?v=3","w":1200,"h":1108,"d":78,"ds":"2026. 03. 19","t":"","c":"하트 풍선과 꽃다발, 축하의 날"},{"s":"photos/18.jpg?v=3","w":554,"h":1200,"d":82,"ds":"2026. 03. 23","t":"","c":"흰 가운 입은 원장님의 하루"},{"s":"photos/19.jpg?v=3","w":1200,"h":900,"d":87,"ds":"2026. 03. 28","t":"","c":"수술실에서, 집도하는 원장님"},{"s":"photos/20.jpg?v=3","w":1200,"h":800,"d":92,"ds":"2026. 04. 02","t":"","c":"철길 위에서, 교복 입고 한 장"},{"s":"photos/21.jpg?v=3","w":1200,"h":900,"d":97,"ds":"2026. 04. 07","t":"","c":"일식당에서, 한 상 가득"},{"s":"photos/22.jpg?v=3","w":554,"h":1200,"d":102,"ds":"2026. 04. 12","t":"","c":"커다란 고양이 앞에서, 셋이서"},{"s":"photos/23.jpg?v=3","w":994,"h":1200,"d":106,"ds":"2026. 04. 16","t":"","c":"어둠 속, 서로에게 기댄 초상"},{"s":"photos/24.jpg?v=3","w":1200,"h":900,"d":111,"ds":"2026. 04. 21","t":"","c":"International Exchange Program — 세계의 수의사들과"},{"s":"photos/25.jpg?v=3","w":800,"h":1200,"d":116,"ds":"2026. 04. 26","t":"","c":"붉은 장미 한 송이, 스튜디오에서"},{"s":"photos/26.jpg?v=3","w":750,"h":1200,"d":121,"ds":"2026. 05. 01","t":"","c":"가족사진 — 검은 배경 앞, 우리 넷과 두 강아지"},{"s":"photos/27.jpg?v=3","w":1200,"h":675,"d":126,"ds":"2026. 05. 06","t":"","c":"카메라 앞에서도 우리답게"},{"s":"photos/28.jpg?v=3","w":900,"h":1200,"d":130,"ds":"2026. 05. 10","t":"","c":"네이비 수트와 블랙 드레스"},{"s":"photos/29.jpg?v=3","w":900,"h":1200,"d":135,"ds":"2026. 05. 15","t":"","c":"족욕 데이트, 손하트"},{"s":"photos/30.jpg?v=3","w":1200,"h":900,"d":140,"ds":"2026. 05. 20","t":"","c":"왕관 쓰고, 생일 케이크"},{"s":"photos/31.jpg?v=3","w":554,"h":1200,"d":145,"ds":"2026. 05. 25","t":"","c":"같은 자리, 손잡고 한 장"},{"s":"photos/32.jpg?v=3","w":1200,"h":900,"d":149,"ds":"2026. 05. 29","t":"","c":"개원 20주년, 빨간 리본을 풀며"},{"s":"photos/33.jpg?v=3","w":1200,"h":895,"d":154,"ds":"2026. 06. 03","t":"","c":"「1인병원 우수사례」 앞에서"},{"s":"photos/34.jpg?v=3","w":554,"h":1200,"d":159,"ds":"2026. 06. 08","t":"","c":"동네 언덕, 두 아이와 산책"},{"s":"photos/35.jpg?v=3","w":1200,"h":900,"d":164,"ds":"2026. 06. 13","t":"2026. 06. 24 · 건국대 경영학 세미나","c":"건국대 경영학 세미나 — 「오늘이 소중합니다」"},{"s":"photos/36.jpg?v=3","w":1200,"h":900,"d":169,"ds":"2026. 06. 18","t":"2026. 06. 24","c":"감사패를 받습니다"},{"s":"photos/37.jpg?v=3","w":900,"h":1200,"d":173,"ds":"2026. 06. 22","t":"2026. 06. 24","c":"강연장에 띄운 원장님의 하루"},{"s":"photos/38.jpg?v=3","w":1200,"h":900,"d":178,"ds":"2026. 06. 27","t":"2026. 06. 24","c":"「2.5일만 일하는 장봉환 원장 · 진심경영 유희진 실장」"},{"s":"photos/39.jpg?v=3","w":801,"h":1200,"d":183,"ds":"2026. 07. 02","t":"","c":"가족사진 — 하얀 스튜디오, 뽀뽀 한 장"},{"s":"photos/40.jpg?v=3","w":716,"h":1200,"d":188,"ds":"2026. 07. 07","t":"후쿠오카","c":"유카타 입고, 바다 앞에서"},{"s":"photos/41.jpg?v=3","w":900,"h":1200,"d":193,"ds":"2026. 07. 12","t":"","c":"푸른 숲길 가족 나들이"},{"s":"photos/42.jpg?v=3","w":1200,"h":900,"d":197,"ds":"2026. 07. 16","t":"","c":"「굿모닝펫을 소개합니다」 강연 무대"},{"s":"photos/43.jpg?v=3","w":516,"h":1200,"d":202,"ds":"2026. 07. 21","t":"후쿠오카","c":"후쿠오카 타워에서"},{"s":"photos/44.jpg?v=3","w":554,"h":1200,"d":207,"ds":"2026. 07. 26","t":"","c":"난간 위 비둘기와, 한 줌 마음"},{"s":"photos/45.jpg?v=3","w":1200,"h":900,"d":212,"ds":"2026. 07. 31","t":"","c":"두산베어스 유니폼 입고, 한 상"},{"s":"photos/46.jpg?v=3","w":554,"h":1200,"d":217,"ds":"2026. 08. 05","t":"","c":"샹들리에 아래, 우리 두 사람"},{"s":"photos/47.jpg?v=3","w":800,"h":1200,"d":221,"ds":"2026. 08. 09","t":"","c":"ARA 총회식에서"},{"s":"photos/48.jpg?v=3","w":701,"h":1200,"d":226,"ds":"2026. 08. 14","t":"","c":"바다와 누아"},{"s":"photos/49.jpg?v=3","w":1200,"h":1200,"d":231,"ds":"2026. 08. 19","t":"2026. 08. 08 · 세계 고양이의 날","c":"세계 고양이의 날 — Catch Me 사료기부 챌린지"},{"s":"photos/50.jpg?v=3","w":1200,"h":900,"d":236,"ds":"2026. 08. 24","t":"","c":"우진이와 엄지척"},{"s":"photos/51.jpg?v=3","w":900,"h":1200,"d":240,"ds":"2026. 08. 28","t":"","c":"밤 강변, 넷이서"},{"s":"photos/52.jpg?v=3","w":900,"h":1200,"d":245,"ds":"2026. 09. 02","t":"2026. 08. 29 — 30 · BVC 부산","c":"BVC 2026 부산 — 감사패 전달"},{"s":"photos/53.jpg?v=3","w":1200,"h":554,"d":250,"ds":"2026. 09. 07","t":"","c":"개나리유치원 Presentation Day"},{"s":"photos/54.jpg?v=3","w":1010,"h":1200,"d":255,"ds":"2026. 09. 12","t":"2026. 11. 26 · 대한민국 반려동물 문화대상","c":"2026 대한민국 반려동물 문화대상 — 포토월"},{"s":"photos/55.jpg?v=3","w":900,"h":1200,"d":260,"ds":"2026. 09. 17","t":"2026. 12 · 제주","c":"동백꽃 앞에서"},{"s":"photos/56.jpg?v=3","w":900,"h":1200,"d":264,"ds":"2026. 09. 21","t":"2026. 11. 26","c":"수의사회 귀빈들과 함께"},{"s":"photos/57.jpg?v=3","w":554,"h":1200,"d":269,"ds":"2026. 09. 26","t":"2026. 11 · 수능","c":"수능 시험장 앞, 아빠와 아들"},{"s":"photos/58.jpg?v=3","w":920,"h":1200,"d":274,"ds":"2026. 10. 01","t":"2026. 11. 26","c":"포토월에서, 꽃다발 가득"},{"s":"photos/59.jpg?v=3","w":900,"h":1200,"d":279,"ds":"2026. 10. 06","t":"2026. 12 · 제주","c":"꽃으로 빚은 곰 앞에서"},{"s":"photos/60.jpg?v=3","w":860,"h":1200,"d":284,"ds":"2026. 10. 11","t":"2026. 11. 26","c":"무대 위 두 사람"},{"s":"photos/61.jpg?v=3","w":900,"h":1200,"d":288,"ds":"2026. 10. 15","t":"2026. 12 · 크리스마스","c":"같은 트리 앞, 서로 보며 웃음"},{"s":"photos/62.jpg?v=3","w":1200,"h":554,"d":293,"ds":"2026. 10. 20","t":"2026. 12 · 제주","c":"하얀 등대 앞에서"},{"s":"photos/63.jpg?v=3","w":1200,"h":1086,"d":298,"ds":"2026. 10. 25","t":"2026. 11. 26","c":"상장과 트로피, 영광의 순간"},{"s":"photos/64.jpg?v=3","w":554,"h":1200,"d":303,"ds":"2026. 10. 30","t":"2026. 11. 26","c":"광화문 전광판 앞, 셋이서"},{"s":"photos/65.jpg?v=3","w":554,"h":1200,"d":308,"ds":"2026. 11. 04","t":"2026. 12 · 제주","c":"해안 길 표지판 앞, 부원장님"},{"s":"photos/66.jpg?v=3","w":554,"h":1200,"d":312,"ds":"2026. 11. 08","t":"2026. 11. 26","c":"온 가족이 함께한 시상식"},{"s":"photos/67.jpg?v=3","w":554,"h":1200,"d":317,"ds":"2026. 11. 13","t":"2026. 12 · 제주","c":"같은 자리, 원장님"},{"s":"photos/68.jpg?v=3","w":554,"h":1200,"d":322,"ds":"2026. 11. 18","t":"2026. 11. 26","c":"「더 빛날 것이기에」 앞에서"},{"s":"photos/69.jpg?v=3","w":900,"h":1200,"d":327,"ds":"2026. 11. 23","t":"2026. 12 · 공항","c":"공항에서, 출발 셀카"},{"s":"photos/70.jpg?v=3","w":554,"h":1200,"d":331,"ds":"2026. 11. 27","t":"2026. 12 · 공항","c":"공항을 걷는 원장님"},{"s":"photos/71.jpg?v=3","w":945,"h":976,"d":336,"ds":"2026. 12. 02","t":"2026. 12 · 크리스마스","c":"「서로. 마주 보기. 웃기」"},{"s":"photos/72.jpg?v=3","w":554,"h":1200,"d":341,"ds":"2026. 12. 07","t":"2026. 12 · 크리스마스","c":"「항상 바르게 살겠습니다」 — 크리스마스 손편지"},{"s":"photos/73.jpg?v=3","w":1200,"h":676,"d":346,"ds":"2026. 12. 12","t":"2026. 12 · 제주","c":"제주 AI 캠프 — 스크린 속 강연"},{"s":"photos/74.jpg?v=3","w":554,"h":1200,"d":351,"ds":"2026. 12. 17","t":"2026. 12 · 제주","c":"제주 AI 캠프 — 노트북 너머, 다 함께"},{"s":"photos/75.jpg?v=3","w":900,"h":1200,"d":355,"ds":"2026. 12. 21","t":"2026. 12 · 제주","c":"창가에 마주 앉아"},{"s":"photos/76.jpg?v=3","w":480,"h":853,"d":360,"ds":"2026. 12. 26","t":"2026. 12. 22 — 25 · 제주","c":"ADIEU 2026 · JEJU"},{"s":"photos/77.jpg?v=3","w":900,"h":1200,"d":365,"ds":"2026. 12. 31","t":"2026. 12. 22 — 25 · 제주","c":"바다가 담긴 창, 두 팔 벌린 우리"}]};
 const SHARE_URL = "https://is.gd/wciwXH";
 (function(){
   "use strict";
@@ -937,9 +955,9 @@ const SHARE_URL = "https://is.gd/wciwXH";
   const stage = $("stage"), poster = $("poster"), hud = $("hud"), finale = $("finale"), ambient = $("ambient");
   const tlA = $("tlA"), tlB = $("tlB"), bgm = $("bgm");
   const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let idx = -1, playing = false, speed = 850, mode = "poster";
+  let idx = -1, playing = false, speed = 550, mode = "poster";
   let timer = null, loadWait = null, cleanT = null, rafId = 0, layerFlip = 0;
-  let frameStart = 0, frameDur = 850, dayFrom = 1, dayTo = 1, elapsed = 0;
+  let frameStart = 0, frameDur = 550, dayFrom = 1, dayTo = 1, elapsed = 0;
 
   const pad3 = n => String(n).padStart(3, "0");
   const clampDay = d => Math.max(1, Math.min(365, d));
@@ -1032,14 +1050,14 @@ const SHARE_URL = "https://is.gd/wciwXH";
     if(inEl.getAttribute("src") !== p.s) inEl.src = p.s;
     outEl.style.zIndex = 2;
     void inEl.offsetWidth;
-    inEl.style.setProperty("--kb", Math.max(1400, Math.round(frameDur + 600)) + "ms");
-    inEl.style.transitionDuration = reduced ? "0ms" : "440ms";
+    inEl.style.setProperty("--kb", Math.max(900, Math.round(frameDur + 400)) + "ms");
+    inEl.style.transitionDuration = reduced ? "0ms" : "300ms";
     if(!reduced) inEl.classList.add(i % 2 === 0 ? "kb-a" : "kb-b");
     inEl.classList.add("on");
     cleanT = setTimeout(() => {
       outEl.classList.remove("on", "kb-a", "kb-b");
       outEl.style.transitionDuration = "0ms";
-    }, 470);
+    }, 330);
     ambient.style.backgroundImage = "url('" + p.s + "')";
   }
 
