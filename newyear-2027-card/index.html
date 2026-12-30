@@ -68,7 +68,7 @@ a{color:inherit}
 .tl-frame{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 78px) 14px calc(env(safe-area-inset-bottom,0px) + 132px);opacity:0;transition:opacity .6s ease}
 .stage.running .tl-frame{opacity:1}
 .tl-img{position:absolute;max-width:calc(100% - 24px);max-height:calc(100% - 210px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));width:auto;height:auto;border-radius:6px;box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08);
-  opacity:0;transition:opacity .42s ease;will-change:opacity,transform;object-fit:contain}
+  opacity:0;transition:opacity .32s ease;will-change:opacity,transform;object-fit:contain}
 .tl-img.on{opacity:1}
 .tl-img.kb-a{animation:kbA var(--kb,2.2s) linear both}
 .tl-img.kb-b{animation:kbB var(--kb,2.2s) linear both}
@@ -92,6 +92,7 @@ a{color:inherit}
 .p-note{margin:16px 0 0;font:400 11.5px var(--sans);color:#8a8f97;letter-spacing:.08em}
 .poster-land{position:absolute;left:0;right:0;bottom:0;height:54%;z-index:1;pointer-events:none}
 .poster-land{display:flex;justify-content:center}
+.poster-land svg,.fin-land svg,.g-land svg{overflow:visible}
 .poster-land svg{width:100%;max-width:820px;height:100%;display:block}
 .poster .sun{animation:sunrise 2.8s cubic-bezier(.18,.72,.22,1) both}
 .poster .sun-glow{animation:glowrise 2.8s ease both}
@@ -778,6 +779,7 @@ const SHARE_URL = "https://is.gd/wciwXH";
     on.src = p.s;
     void on.offsetWidth;
     on.style.setProperty("--kb", Math.max(1200, Math.round(speed * 2.2)) + "ms");
+    on.style.transitionDuration = Math.min(420, Math.max(170, Math.round(speed * 0.34))) + "ms";
     if(!reduced) on.classList.add(i % 2 === 0 ? "kb-a" : "kb-b");
     on.classList.add("on");
     ambient.style.backgroundImage = "url('" + p.s + "')";
