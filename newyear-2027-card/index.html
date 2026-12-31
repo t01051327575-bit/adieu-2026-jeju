@@ -174,6 +174,10 @@ a{color:inherit}
 .fin-wish{margin:14px 0 0;font:400 clamp(13.5px,3.75vw,16px)/1.7 var(--serif);color:#f8e3d6;letter-spacing:.02em}
 .fin-bless{margin:8px 0 0;font:700 clamp(18px,4.9vw,24px)/1.42 var(--serif);color:#fff2e4;letter-spacing:.03em}
 .fin-sign{margin:8px 0 0;font:400 12.5px var(--serif);letter-spacing:.22em;text-indent:.22em;color:var(--rose)}
+.fin-sigs{display:flex;justify-content:center;align-items:flex-end;gap:24px;margin:7px 0 0}
+.fin-sig-img{display:block;line-height:0}
+.fin-sig-img img{display:block;width:auto;height:24px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.22))}
+.fin-sig-img.yoo img{height:38px}
 .fin-btns{margin:14px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .btn-copy{border:0;border-radius:999px;background:linear-gradient(180deg,#a83232,#8f2525);color:#fff7ee;font:400 14px var(--rounded);letter-spacing:.04em;padding:11px 19px;box-shadow:0 8px 20px rgba(155,44,44,.28)}
 .btn-copy:active{transform:scale(.97)}
@@ -402,6 +406,8 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
       <p class="fin-wish">새해에는 건강과 평안이 가득하시기를 기원합니다.</p>
       <p class="fin-bless">2027년 정미년,<br>새해 복 많이 받으세요.</p>
       <p class="fin-sign">장봉환 · 유희진 드림</p>
+      
+<div class="fin-sigs" role="img" aria-label="두 분 친필 사인"><span class="fin-sig-img jang"><img src="assets/sig-jang.png?v=1" width="508" height="220" alt="장봉환 친필 사인" loading="lazy" decoding="async"></span><span class="fin-sig-img yoo"><img src="assets/sig-yoo.png?v=1" width="774" height="354" alt="유희진 친필 사인" loading="lazy" decoding="async"></span></div>
       <div class="fin-btns">
         <button class="btn-copy js-copy" type="button">링크 복사</button>
         <button class="btn-mini" id="finReplay" type="button">↺ 다시 보기</button>
@@ -1093,6 +1099,8 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
     <p class="fin-wish">새해에는 건강과 평안이 가득하시기를 기원합니다.</p>
     <p class="fin-bless">2027년 정미년,<br>새해 복 많이 받으세요.</p>
     <p class="fin-sign">장봉환 · 유희진 드림</p>
+    
+<div class="fin-sigs" role="img" aria-label="두 분 친필 사인"><span class="fin-sig-img jang"><img src="assets/sig-jang.png?v=1" width="508" height="220" alt="장봉환 친필 사인" loading="lazy" decoding="async"></span><span class="fin-sig-img yoo"><img src="assets/sig-yoo.png?v=1" width="774" height="354" alt="유희진 친필 사인" loading="lazy" decoding="async"></span></div>
     <div class="fin-btns">
       <button class="btn-copy js-copy" type="button">링크 복사</button>
       <button class="btn-mini" id="cardReplay" type="button">↺ 타임랩스 다시 보기</button>
