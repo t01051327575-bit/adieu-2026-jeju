@@ -189,10 +189,21 @@ a{color:inherit}
 .fin-wish{margin:14px 0 0;font:400 clamp(13.5px,3.75vw,16px)/1.7 var(--serif);color:#f8e3d6;letter-spacing:.02em}
 .fin-bless{margin:8px 0 0;font:700 clamp(18px,4.9vw,24px)/1.42 var(--serif);color:#fff2e4;letter-spacing:.03em}
 .fin-sign{margin:8px 0 0;font:400 12.5px var(--serif);letter-spacing:.22em;text-indent:.22em;color:var(--rose)}
-.fin-sigs{display:flex;justify-content:center;align-items:flex-end;gap:24px;margin:7px 0 0}
-.fin-sig-img{display:block;line-height:0}
-.fin-sig-img img{display:block;width:auto;height:24px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.22))}
-.fin-sig-img.yoo img{height:38px}
+/* v5.3 — 두 분 친필 사인: 이름 획 높이를 같게(20.5px) 맞추고 시각 중심선을 한 줄로 (장 획 0~215/220 · 유 이름획 85~222/354) */
+.fin-sigs{display:flex;justify-content:center;align-items:flex-start;gap:22px;margin:9px 0 0}
+.fin-sig-img{display:block;line-height:0;position:relative}
+.fin-sig-img img{display:block;width:auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.22))}
+.fin-sig-img.jang{top:12.6px}
+.fin-sig-img.jang img{height:20.9px}
+.fin-sig-img.yoo img{height:52.6px}
+/* v5.3 — 타자기 인사(#card .fin-bless) + 커서 + 완료 후 사인·누아 영상 강조 */
+.tw-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.tw-caret{display:inline-block;width:.07em;height:.9em;margin-left:.06em;vertical-align:-.08em;border-radius:1px;background:#fff2e4;box-shadow:0 0 9px rgba(255,226,180,.7);animation:twBlink .82s steps(1,end) infinite}
+@keyframes twBlink{0%,52%{opacity:1}53%,100%{opacity:0}}
+#card.tw-done .fin-sig-img img{animation:sigGlow 2.2s ease-out both}
+#card.tw-done .fv-frame{animation:fvGlow 2.2s ease-out both}
+@keyframes sigGlow{0%{filter:drop-shadow(0 1px 2px rgba(0,0,0,.22)) brightness(1)}28%{filter:drop-shadow(0 0 15px rgba(255,224,170,.92)) brightness(1.28)}100%{filter:drop-shadow(0 0 7px rgba(249,216,166,.6)) brightness(1.08)}}
+@keyframes fvGlow{0%{box-shadow:0 10px 26px rgba(20,0,0,.32)}28%{box-shadow:0 0 0 2px rgba(249,216,166,.72),0 0 30px rgba(255,196,110,.6),0 10px 26px rgba(20,0,0,.32)}100%{box-shadow:0 0 0 1px rgba(249,216,166,.6),0 0 17px rgba(255,196,110,.32),0 10px 26px rgba(20,0,0,.32)}}
 .fin-btns{margin:14px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .btn-copy{border:0;border-radius:999px;background:linear-gradient(180deg,#a83232,#8f2525);color:#fff7ee;font:400 14px var(--rounded);letter-spacing:.04em;padding:11px 19px;box-shadow:0 8px 20px rgba(155,44,44,.28)}
 .btn-copy:active{transform:scale(.97)}
@@ -1165,6 +1176,7 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
     <div class="fin-btns">
       <button class="btn-copy js-copy" type="button">リンクをコピー</button>
       <button class="btn-mini" id="cardReplay" type="button">↺ タイムラプスをもう一度見る</button>
+      <button class="btn-mini tw-replay" id="twReplay" type="button">↺ あいさつをもう一度</button>
     </div>
     <p class="fin-date">DAY 1 — DAY 365 · 2026. 01. 01 — 12. 31</p>
     <div class="fin-video">
@@ -1658,6 +1670,7 @@ const SHARE_URL = "https://is.gd/fqsFux";
   let bgmMuted = false, bgmFailed = false, volT = null;
   function paintBgm(){
     const on = !bgmMuted && !bgmFailed;
+    document.documentElement.dataset.bgm = on ? "on" : "off";
     document.querySelectorAll(".js-bgm").forEach(b => {
       b.textContent = on ? "🔊 音楽" : "🔇 ミュート";
       b.setAttribute("aria-pressed", on ? "true" : "false");
@@ -1858,6 +1871,196 @@ const SHARE_URL = "https://is.gd/fqsFux";
   v.addEventListener("volumechange", paint);
   v.addEventListener("canplay", function(){ if(v.paused && v.muted) tryPlay(); });
   paint();
+})();
+</script>
+<script>
+/* v5.3 — #card 마지막 인사 타이핑(글자소 grapheme cluster 단위) + 부드러운 타자기 소리(Web Audio 합성) + 다시 보기 */
+(function(){
+  "use strict";
+  var card = document.getElementById("card");
+  if(!card) return;
+  var el = card.querySelector(".fin-bless");
+  if(!el) return;
+  var replayBtn = document.getElementById("twReplay");
+  var reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var originalHTML = el.innerHTML;
+  var canSeg = !!(window.Intl && window.Intl.Segmenter);
+
+  /* <br> 로 나눈 줄 조각 — 태그가 섞여도 글자만 취한다 */
+  var parts = originalHTML.split(/<br\s*\/?>/i).map(function(s){
+    var d = document.createElement("div"); d.innerHTML = s; return d.textContent || "";
+  });
+  var nonAscii = /[^\x00-\x7F]/.test(parts.join(""));
+  /* 글자소 단위로 안전하게 못 쪼개는 구형 브라우저와 prefers-reduced-motion 은 즉시 완성 상태 */
+  if(reduced || (!canSeg && nonAscii)){
+    card.classList.add("tw-done");
+    if(replayBtn) replayBtn.style.display = "none";
+    return;
+  }
+  function splitGraphemes(str){
+    if(canSeg){
+      var seg = new Intl.Segmenter(undefined, {granularity:"grapheme"});
+      return Array.from(seg.segment(str), function(x){ return x.segment; });
+    }
+    return Array.from(str);
+  }
+  var gparts = parts.map(splitGraphemes);
+  var flat = [], lineStarts = [];
+  gparts.forEach(function(g, i){ if(i) lineStarts.push(flat.length); flat = flat.concat(g); });
+  var total = flat.length;
+  if(!total){ if(replayBtn) replayBtn.style.display = "none"; return; }
+
+  function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  var CARET = '<span class="tw-caret" aria-hidden="true"></span>';
+  var outEl = null, shown = 0, phase = "idle", timer = null, io = null, minH = 0;
+
+  function buildHtml(n, caret){
+    var out = "", cnt = 0, placed = !caret;
+    for(var i=0;i<gparts.length;i++){
+      var g = gparts[i];
+      var take = Math.max(0, Math.min(g.length, n - cnt));
+      if(take > 0) out += esc(g.slice(0, take).join(""));
+      cnt += take;
+      if(!placed && cnt >= n){ out += CARET; placed = true; }
+      if(i < gparts.length - 1) out += "<br>";
+    }
+    if(!placed) out += CARET;
+    return out;
+  }
+  function mount(){
+    el.innerHTML = '<span class="tw-sr">' + esc(parts.join(" ")) + '</span><span class="tw-out" aria-hidden="true"></span>';
+    outEl = el.querySelector(".tw-out");
+  }
+  function paint(caret){ if(outEl) outEl.innerHTML = buildHtml(shown, caret); }
+  function setH(){ if(minH > 0) el.style.minHeight = minH + "px"; }
+  function measure(){
+    el.innerHTML = originalHTML; el.style.minHeight = "";
+    var h = el.offsetHeight; if(h > minH) minH = h;
+  }
+
+  /* ---- 소리: Web Audio 합성 타자기 — 아주 짧고 부드러운 저중음 틱/탭 (로우패스 1.2~1.8kHz · gain 0.04~0.08 · 고주파·삐 소리 없음) ---- */
+  var AC = window.AudioContext || window.webkitAudioContext;
+  var actx = null, noiseBuf = null;
+  function unlockAudio(){
+    if(!AC) return;
+    try{
+      if(!actx){
+        actx = new AC();
+        var sr = actx.sampleRate, len = Math.max(1, Math.floor(sr * 0.08));
+        noiseBuf = actx.createBuffer(1, len, sr);
+        var d = noiseBuf.getChannelData(0);
+        for(var i=0;i<len;i++){ d[i] = Math.random() * 2 - 1; }   /* 평평한 노이즈 — 길이(모양)는 아래 gain 엔벨로프가 만든다 */
+      }
+      if(actx.state === "suspended") actx.resume();
+    }catch(e){ actx = null; }
+  }
+  ["pointerdown","touchstart","keydown","click"].forEach(function(ev){
+    document.addEventListener(ev, unlockAudio, {passive:true});
+  });
+  function soundAllowed(){
+    if(!actx || actx.state !== "running" || !noiseBuf) return false;
+    return document.documentElement.getAttribute("data-bgm") !== "off";
+  }
+  function clack(kind){
+    if(!soundAllowed()) return;
+    try{
+      var t = actx.currentTime + 0.002;
+      var strong = kind === "ret", soft = kind === "soft";
+      var amp = (strong ? 0.075 : soft ? 0.042 : 0.055) * (0.88 + Math.random() * 0.26);   /* 0.04 ~ 0.08 */
+      /* 부드러운 저중음 탭 — 로우패스(1.2~1.8kHz)로 날카로운 고주파를 걷어 낸 짧은 '톡' */
+      var src = actx.createBufferSource(); src.buffer = noiseBuf;
+      src.playbackRate.value = strong ? 0.68 : 0.82 + Math.random() * 0.22;
+      var lp = actx.createBiquadFilter(); lp.type = "lowpass";
+      lp.frequency.value = strong ? 1200 + Math.random() * 140 : 1280 + Math.random() * 480;
+      lp.Q.value = 0.65;
+      var g = actx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(amp, t + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + (strong ? 0.08 : 0.05));
+      src.connect(lp); lp.connect(g); g.connect(actx.destination);
+      src.start(t); src.stop(t + 0.1);
+      /* 아주 낮은 나무 몸통 울림(80~115Hz) — 0.05초 만에 사라져 '삐' 소리로 들리지 않는다 */
+      var o = actx.createOscillator(); o.type = "sine";
+      o.frequency.setValueAtTime(strong ? 100 : 115 + Math.random() * 18, t);
+      o.frequency.exponentialRampToValueAtTime(strong ? 60 : 74, t + 0.04);
+      var og = actx.createGain();
+      og.gain.setValueAtTime(0.0001, t);
+      og.gain.exponentialRampToValueAtTime(amp * 0.5, t + 0.005);
+      og.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
+      o.connect(og); og.connect(actx.destination);
+      o.start(t); o.stop(t + 0.06);
+    }catch(e){}
+  }
+
+  /* ---- 타이핑 ---- */
+  var PUNCT = /[.,!?。、，！？…·]/;
+  function tick(){
+    if(shown >= total) return;
+    shown++;
+    paint(true);
+    var ch = flat[shown - 1];
+    var punct = PUNCT.test(ch);
+    var nextLine = lineStarts.indexOf(shown) !== -1;
+    clack(punct ? "soft" : "key");
+    var d = 78 + Math.random() * 44;
+    if(punct) d += 170;
+    if(nextLine){ d += 300; setTimeout(function(){ clack("ret"); }, 260); }
+    if(shown >= total){ timer = setTimeout(finish, 640); return; }
+    timer = setTimeout(tick, d);
+  }
+  function begin(){
+    if(phase === "typing") return;
+    if(timer){ clearTimeout(timer); timer = null; }
+    card.classList.remove("tw-done");
+    if(!outEl || !el.querySelector(".tw-out")) mount();
+    setH();
+    phase = "typing";
+    shown = 0; paint(true);
+    timer = setTimeout(tick, 520);
+  }
+  function finish(){
+    timer = null;
+    el.innerHTML = originalHTML;
+    el.style.minHeight = "";
+    shown = 0; outEl = null;
+    phase = "done";
+    card.classList.add("tw-done");
+  }
+  function idle(){
+    if(timer){ clearTimeout(timer); timer = null; }
+    card.classList.remove("tw-done");
+    measure();                 /* 원문으로 한 번 재어 최종 높이를 잡아 둔다(타이핑 중 줄 흔들림 방지) */
+    mount(); setH(); shown = 0; paint(true);
+    phase = "idle";
+  }
+  function watch(){
+    if(io){ io.disconnect(); io = null; }
+    if(!("IntersectionObserver" in window)){ begin(); return; }
+    io = new IntersectionObserver(function(ents){
+      for(var i=0;i<ents.length;i++){
+        var e = ents[i];
+        if(e.isIntersecting && e.intersectionRatio >= 0.45 && phase === "idle"){
+          if(io){ io.disconnect(); io = null; }
+          begin();
+          return;
+        }
+      }
+    }, {threshold:[0, 0.45, 0.8]});
+    io.observe(el);
+  }
+
+  idle();
+  watch();
+  if(document.fonts && document.fonts.ready && document.fonts.ready.then){
+    document.fonts.ready.then(function(){ if(phase === "idle"){ idle(); } });
+  }
+  if(replayBtn){
+    replayBtn.addEventListener("click", function(){
+      unlockAudio();
+      if(io){ io.disconnect(); io = null; }
+      begin();
+    });
+  }
 })();
 </script>
 </body>
