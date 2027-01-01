@@ -204,8 +204,10 @@ a{color:inherit}
 .fin-date{margin:10px 0 0;font:400 10px var(--serif);letter-spacing:.28em;text-indent:.28em;color:rgba(223,163,155,.72)}
 .fin-land{position:relative;margin-top:4px;width:100%;height:17svh;min-height:104px;max-height:230px;flex:0 0 auto;z-index:1;pointer-events:none;display:flex;justify-content:center}
 .fin-land svg{width:100%;max-width:none;height:100%;display:block}
-.finale .sun,.greeting .sun{animation:sunrise 2.8s cubic-bezier(.18,.72,.22,1) both}
-.finale .sun-glow,.greeting .sun-glow{animation:glowrise 2.8s ease both}
+.finale .sun{animation:sunrise 2.8s cubic-bezier(.18,.72,.22,1) both, finaleSunAmb 12s 3.2s ease-in-out infinite alternate}
+.finale .sun-glow{animation:glowrise 2.8s ease both, finaleGlowAmb 9s 3.2s ease-in-out infinite alternate}
+@keyframes finaleSunAmb{0%{transform:translateY(6px);opacity:.78}100%{transform:translateY(0);opacity:1}}
+@keyframes finaleGlowAmb{0%{opacity:.7}100%{opacity:1}}
 @keyframes sunrise{0%{transform:translateY(84px)}100%{transform:translateY(0)}}
 @keyframes glowrise{0%{opacity:0}60%{opacity:1}100%{opacity:1}}
 .bgm-float{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;z-index:9;border:1px solid rgba(241,196,189,.45);border-radius:999px;background:rgba(40,4,5,.35);color:var(--ivory);font:400 12px var(--rounded);letter-spacing:.03em;padding:8px 13px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
@@ -251,7 +253,22 @@ main{display:block}
 .greeting .fin-land{height:27svh;min-height:130px;max-height:280px;margin-top:8px}
 .greeting .foot{margin:0 auto;padding:2px 0 26px;text-align:center;font:400 10.5px var(--serif);letter-spacing:.28em;text-indent:.28em;color:rgba(223,163,155,.72)}
 .greeting .edge-bar{position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,#9b2c2c 0 50%,#1a365d 50% 100%)}
-.greeting .sun,.greeting .sun-glow{animation:none}
+.greeting::before{content:"";position:absolute;left:50%;bottom:-110px;width:min(170%,760px);aspect-ratio:2/1;transform:translateX(-50%);border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(closest-side,rgba(255,176,110,.22) 0%,rgba(240,146,92,.12) 40%,rgba(240,146,92,0) 72%);animation:greetDawn 11s ease-in-out infinite alternate}
+.greeting .fin-inner,.greeting .fin-land,.greeting .foot,.greeting .langsw{position:relative;z-index:1}
+.greeting .sun{animation:greetSunRise 12s ease-in-out infinite alternate}
+.greeting .sun-glow{animation:greetGlow 9s ease-in-out infinite alternate}
+@keyframes greetDawn{0%{opacity:.45;transform:translateX(-50%) scale(.92)}100%{opacity:1;transform:translateX(-50%) scale(1.06)}}
+@keyframes greetSunRise{0%{opacity:.7;transform:translateY(26px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes greetGlow{0%{opacity:.55}100%{opacity:1}}
+.fin-video{position:relative;z-index:1;margin:18px 0 0;padding:14px 0 0;border-top:1px solid rgba(241,196,189,.22)}
+.fv-kicker{margin:0;font:400 10px var(--serif);letter-spacing:.28em;text-indent:.28em;color:rgba(249,216,166,.85)}
+.fv-h{margin:6px 0 0;font:400 clamp(15px,4vw,17px)/1.5 var(--serif);color:#fff2e4;letter-spacing:.03em}
+.fv-frame{margin:11px 0 0;padding:5px;border-radius:12px;background:linear-gradient(160deg,rgba(253,241,233,.16),rgba(249,216,166,.1));border:1px solid rgba(249,216,166,.4);box-shadow:0 10px 26px rgba(20,0,0,.32)}
+.fv-screen{position:relative;border-radius:8px;overflow:hidden;background:#1a0808;aspect-ratio:16/9}
+.fv-video{display:block;width:100%;height:100%;object-fit:cover;background:#f4ecdd}
+.fv-sound{position:absolute;right:8px;bottom:8px;z-index:2;display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:rgba(24,10,10,.68);color:#fff8ee;font:400 12px/1 var(--rounded);letter-spacing:.02em;padding:8px 12px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(0,0,0,.3);-webkit-tap-highlight-color:transparent}
+.fv-sound:active{transform:scale(.96)}
+.fv-sound.on{background:rgba(255,247,232,.94);color:var(--burgundy);border-color:rgba(249,216,166,.8)}
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#1a365d;color:#fff8ee;font:400 13px var(--rounded);padding:11px 18px;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:120;white-space:nowrap}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
@@ -1157,6 +1174,16 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
       <button class="btn-mini" id="cardReplay" type="button">↺ ดูไทม์แลปส์อีกครั้ง</button>
     </div>
     <p class="fin-date">DAY 1 — DAY 365 · 2026. 01. 01 — 12. 31</p>
+    <div class="fin-video">
+      <p class="fv-kicker">GOODMORNING PET · 20 วินาที</p>
+      <h3 class="fv-h">ต้อนรับเช้าวันปีใหม่ 2027 กับ Nua</h3>
+      <div class="fv-frame">
+        <div class="fv-screen">
+          <video class="fv-video js-nua" src="../nua-morning-v4.mp4" poster="../nua-morning-v4-poster.jpg" width="1280" height="720" autoplay muted loop playsinline preload="metadata" aria-label="คำทักทายยามเช้าจาก Nua ในแสงอาทิตย์ — วิดีโอ 20 วินาที"></video>
+          <button type="button" class="fv-sound js-nua-sound" data-on="🔊 เปิดเสียง" data-off="🔇 ปิดเสียง" aria-pressed="false">🔊 เปิดเสียง</button>
+        </div>
+      </div>
+    </div>
   </div>
   <div class="fin-land"><svg viewBox="0 -24 400 244" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
 <defs>
@@ -1816,6 +1843,28 @@ const SHARE_URL = "https://is.gd/iIw1zL";
     else { showToast("ลิงก์: " + url); }
   }
   document.querySelectorAll(".js-copy").forEach(b=>b.addEventListener("click", ()=>copyLink(b)));
+})();
+</script>
+<script>
+(function(){
+  var v = document.querySelector(".js-nua"), b = document.querySelector(".js-nua-sound");
+  if(!v || !b) return;
+  var ON = b.getAttribute("data-on") || "🔊", OFF = b.getAttribute("data-off") || "🔇";
+  function paint(){
+    var on = !v.muted;
+    b.textContent = on ? OFF : ON;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  }
+  function tryPlay(){ try { var p = v.play(); if(p && p.catch) p.catch(function(){}); } catch(e){} }
+  b.addEventListener("click", function(){
+    v.muted = !v.muted;
+    if(!v.muted && v.paused) tryPlay();
+    paint();
+  });
+  v.addEventListener("volumechange", paint);
+  v.addEventListener("canplay", function(){ if(v.paused && v.muted) tryPlay(); });
+  paint();
 })();
 </script>
 </body>
