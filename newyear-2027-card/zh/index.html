@@ -175,6 +175,17 @@ a{color:inherit}
 .fin-letter-lead{margin:0;font:400 clamp(13px,3.5vw,14.5px)/1.78 var(--rounded);color:#f8e3d6;letter-spacing:.01em}
 .fin-letter-quote{margin:9px 0 0;font:400 clamp(15.5px,4.3vw,18.5px)/1.62 var(--serif);color:#fff2e4;letter-spacing:.05em}
 .fin-letter-vow{margin:9px 0 0;font:400 clamp(13px,3.5vw,14.5px)/1.8 var(--rounded);color:var(--ivory);letter-spacing:.01em}
+/* v5.1 — scroll cue for the letter & signatures below (1-line label + bobbing down arrow) */
+.fin-cue-cap{margin:9px auto 0;max-width:304px;font:400 clamp(10.5px,2.85vw,11.5px)/1.52 var(--serif);letter-spacing:.04em;color:rgba(249,216,166,.9);text-align:center}
+.fin-cue{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:12;width:46px;height:46px;border-radius:50%;padding:0;border:1px solid rgba(249,216,166,.62);background:rgba(96,16,18,.97);color:#f9d8a6;font:400 16px/1 var(--serif);display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;box-shadow:0 8px 22px rgba(20,0,0,.4),inset 0 0 14px rgba(249,216,166,.16);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);transform:translateX(-50%);transition:opacity .45s ease;animation:cueBob 1.85s ease-in-out infinite}
+.fin-cue .cue-ar{display:block;margin-top:-1px}
+.fin-cue::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(249,216,166,.2);animation:cueRing 2.8s ease-out infinite}
+.fin-cue.gone{opacity:0;pointer-events:none}
+.fin-cue:active{background:rgba(96,18,20,.62)}@media (max-width:759px){#finale .fin-photo,#card .fin-photo{max-width:174px}}
+.fin-scrim{position:fixed;left:0;right:0;bottom:0;height:84px;z-index:11;pointer-events:none;background:linear-gradient(to top,rgba(93,13,16,.99) 0%,rgba(93,13,16,.94) 40%,rgba(93,13,16,.62) 72%,rgba(93,13,16,0) 100%);transition:opacity .45s ease}
+.fin-scrim.gone{opacity:0}
+@keyframes cueBob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,7px)}}
+@keyframes cueRing{0%{opacity:.75;transform:scale(.9)}70%{opacity:0;transform:scale(1.14)}100%{opacity:0;transform:scale(1.14)}}
 .fin-wish{margin:14px 0 0;font:400 clamp(13.5px,3.75vw,16px)/1.7 var(--serif);color:#f8e3d6;letter-spacing:.02em}
 .fin-bless{margin:8px 0 0;font:700 clamp(18px,4.9vw,24px)/1.42 var(--serif);color:#fff2e4;letter-spacing:.03em}
 .fin-sign{margin:8px 0 0;font:400 12.5px var(--serif);letter-spacing:.22em;text-indent:.22em;color:var(--rose)}
@@ -292,6 +303,23 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
   .fin-sign{margin-top:6px}
   .fin-btns{margin-top:10px}
 }
+@media (max-width:759px){
+  .fin-photo{max-width:190px}
+  .fin-quote{margin:6px 0 0;font-size:26px;height:16px}
+  .fin-msg{margin:6px 0 0}
+  .fin-heart{margin:11px 0 0}
+  .fin-thanks{margin:10px 0 0}
+  .fin-letter{margin:13px 0 0;padding:11px 2px 0}
+  .greeting .fin-inner{padding-top:48px}
+}
+@media (max-width:759px) and (max-height:730px){
+  .fin-photo{max-width:170px}
+  .fin-heart{margin-top:9px}
+  .fin-cue{bottom:calc(env(safe-area-inset-bottom,0px) + 10px)}
+}
+@media (min-width:760px){
+  .fin-cue{width:50px;height:50px}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .card{opacity:1;transform:none}
@@ -403,6 +431,9 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
       <p class="fin-head">ADIEU 2026 · 我们夫妇</p>
       <span class="fin-rule" aria-hidden="true"></span>
       <figure class="fin-photo"><img src="../assets/letter_youngjun.jpg?v=1" width="800" height="1197" alt="实习学生英俊留下的手写信：“我会一直正直地生活。谢谢您。”"></figure>
+      <p class="fin-cue-cap">向下滑动，查看手写信与签名 ↓</p>
+      <span class="fin-scrim" id="finScrim" aria-hidden="true"></span>
+      <button class="fin-cue" id="finCue" type="button" aria-label="向下滑动查看手写信与签名"><span class="cue-ar" aria-hidden="true">↓</span></button>
       <p class="fin-quote" aria-hidden="true">“</p>
       <p class="fin-msg">2026年对我们来说，是充满意义与感恩的一年。<br>我们荣获了重要的奖项，女儿和儿子也都在今年迎来了人生中重要的升学考试。</p>
       <p class="fin-heart">怀着愿您吃得好、睡得香，<br>迎来“美好早晨（早安）”的真心，<br>今年我们一直陪伴在您身边；<br>新的一年，也会怀着不变的真心，<br>一生与您同行。</p>
@@ -1096,6 +1127,9 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
     <p class="fin-head">ADIEU 2026 · 我们夫妇</p>
     <span class="fin-rule" aria-hidden="true"></span>
     <figure class="fin-photo"><img src="../assets/letter_youngjun.jpg?v=1" width="800" height="1197" alt="实习学生英俊留下的手写信：“我会一直正直地生活。谢谢您。”" loading="lazy"></figure>
+      <p class="fin-cue-cap">向下滑动，查看手写信与签名 ↓</p>
+      <span class="fin-scrim" id="cardScrim" aria-hidden="true"></span>
+      <button class="fin-cue" id="cardCue" type="button" aria-label="向下滑动查看手写信与签名"><span class="cue-ar" aria-hidden="true">↓</span></button>
     <p class="fin-quote" aria-hidden="true">“</p>
     <p class="fin-msg">2026年对我们来说，是充满意义与感恩的一年。<br>我们荣获了重要的奖项，女儿和儿子也都在今年迎来了人生中重要的升学考试。</p>
     <p class="fin-heart">怀着愿您吃得好、睡得香，<br>迎来“美好早晨（早安）”的真心，<br>今年我们一直陪伴在您身边；<br>新的一年，也会怀着不变的真心，<br>一生与您同行。</p>
@@ -1703,6 +1737,50 @@ const SHARE_URL = "https://is.gd/YBXbH4";
     const t = e.changedTouches[0]; const dx = t.clientX - tx, dy = t.clientY - ty;
     if(Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.4){ stepLb(dx < 0 ? 1 : -1); }
   }, {passive:true});
+
+  /* ---------- v5.1 scroll cue: hint that the letter & signatures continue below ---------- */
+  (function(){
+    const cueF = $("finCue"), cueC = $("cardCue");
+    const sigF = document.querySelector("#finale .fin-sigs"), sigC = document.querySelector("#card .fin-sigs");
+    const letF = document.querySelector("#finale .fin-letter"), letC = document.querySelector("#card .fin-letter");
+    const cardSec = document.getElementById("card");
+    if(!cueF || !cueC || !sigF || !sigC) return;
+    let seenF = false, seenC = false, inCard = false;
+    const scrF = $("finScrim"), scrC = $("cardScrim");
+    function paint(){
+      const hideF = seenF || finale.hidden, hideC = seenC || !inCard || !finale.hidden;
+      cueF.classList.toggle("gone", hideF);
+      cueC.classList.toggle("gone", hideC);
+      if(scrF) scrF.classList.toggle("gone", hideF);
+      if(scrC) scrC.classList.toggle("gone", hideC);
+    }
+    if("IntersectionObserver" in window){
+      const near = (el, fn) => {
+        const io = new IntersectionObserver(es => { es.forEach(e => { if(e.isIntersecting && e.intersectionRatio >= 0.22) fn(); }); }, {threshold:[0, 0.22, 0.5]});
+        io.observe(el);
+      };
+      near(sigF, () => { seenF = true; paint(); });
+      near(sigC, () => { seenC = true; paint(); });
+      const ioCard = new IntersectionObserver(es => { es.forEach(e => { inCard = e.isIntersecting; }); paint(); }, {threshold:0});
+      ioCard.observe(cardSec);
+    } else { cueF.classList.add("gone"); cueC.classList.add("gone"); }
+    if(window.MutationObserver){
+      new MutationObserver(paint).observe(finale, {attributes:true, attributeFilter:["hidden", "class"]});
+    }
+    paint();
+    function goTo(letter, scroller, pad){
+      if(!letter) return;
+      const r = letter.getBoundingClientRect();
+      if(scroller){
+        const base = scroller.getBoundingClientRect().top;
+        scroller.scrollTo({top: Math.max(0, scroller.scrollTop + (r.top - base) - pad), behavior: reduced ? "auto" : "smooth"});
+      } else {
+        window.scrollTo({top: Math.max(0, (window.scrollY || window.pageYOffset) + r.top - pad), behavior: reduced ? "auto" : "smooth"});
+      }
+    }
+    cueF.addEventListener("click", (e) => { e.stopPropagation(); goTo(letF, finale, 14); });
+    cueC.addEventListener("click", (e) => { e.stopPropagation(); goTo(letC, null, 62); });
+  })();
 
   /* ---------- copy link / share ---------- */
   const toast = $("toast"); let toastT = null;
