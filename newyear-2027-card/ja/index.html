@@ -242,6 +242,24 @@ main{display:block}
 .tl-end-day{margin:0;font:700 15px var(--serif);letter-spacing:.32em;text-indent:.32em;color:var(--crimson)}
 .tl-end-arrow{margin:6px 0 0;font-size:17px;color:var(--navy);line-height:1}
 .tl-end-txt{margin:8px 0 0;font:400 14px/1.75 var(--rounded);color:#5c6674}
+/* v7 — DAY 365 직전 소챕터 '길천사': 사진 8장 + 인라인 영상 1개(9초·무음·상세 페이지와 같은 톤) */
+.tl-chapter{position:relative;margin:0 0 30px;padding:2px 0 0;opacity:0;transform:translateY(18px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+.tl-chapter.in{opacity:1;transform:none}
+.tl-chapter::before{content:"";position:absolute;left:-32px;top:4px;width:13px;height:13px;border-radius:50%;background:var(--crimson);border:3px solid var(--bg);box-shadow:0 0 0 1px rgba(155,44,44,.5),0 0 0 5px rgba(192,86,33,.12);z-index:1}
+.tc-kicker{margin:0;font:700 11px var(--serif);letter-spacing:.24em;color:var(--crimson)}
+.tc-title{margin:10px 0 0;font:400 clamp(19px,5.2vw,23px)/1.5 var(--serif);color:var(--navy);letter-spacing:.02em}
+.tc-rule{display:block;width:46px;height:2px;margin:14px 0 0;border-radius:2px;background:linear-gradient(90deg,var(--crimson),rgba(155,44,44,.08))}
+.tc-desc{margin:12px 0 0;font:400 13.5px/1.85 var(--rounded);color:#5c6674}
+.sv-card{position:relative;width:100%;max-width:280px;margin:0;opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+.sv-card.in{opacity:1;transform:none}
+.sv-frame{position:relative;padding:9px;background:#fffdf8;border-radius:3px;box-shadow:0 1px 2px rgba(40,36,28,.1),0 14px 34px -14px rgba(40,36,28,.35);border:1px solid #efe7d8}
+.sv-video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:2px;background:#efeae0}
+.sv-toggle{position:absolute;right:18px;bottom:18px;z-index:2;width:34px;height:34px;border-radius:50%;border:1px solid rgba(26,54,93,.22);background:rgba(255,253,248,.9);color:var(--navy);font:400 10px/1 var(--rounded);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(40,36,28,.18);-webkit-tap-highlight-color:transparent}
+.sv-toggle:active{transform:scale(.95)}
+.sv-card figcaption{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 3px 0}
+.sv-card .stamp{font:700 11.5px var(--serif);letter-spacing:.24em;color:var(--crimson)}
+.sv-card .when{font:400 11px var(--rounded);letter-spacing:.06em;color:var(--muted);margin-top:1px}
+.sv-card .cap{font:400 14.5px/1.55 var(--rounded);color:#333d4b}
 .card{position:relative;width:100%;max-width:360px;margin:0;opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
 .card.in{opacity:1;transform:none}
 .card.land{max-width:520px}
@@ -363,7 +381,7 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .card{opacity:1;transform:none}
+  .card,.tl-chapter,.sv-card{opacity:1;transform:none}
   .tl-img{transition:none}
 }
 </style>
@@ -422,7 +440,7 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
         <p class="sun-cap"><span class="ico">▶</span>音楽と一緒に見る</p>
         <div class="p-bot">
           <button class="btn-ghost" id="btnAlbumTop" type="button">↓ 写真をすべて見る</button>
-          <p class="p-note">DAY 1 — DAY 365 · 106枚の写真</p>
+          <p class="p-note">DAY 1 — DAY 365 · 114枚の写真</p>
           <nav class="langsw" aria-label="言語"><a href="../" hreflang="ko" lang="ko">KR</a><i>·</i><a href="../en/" hreflang="en" lang="en">EN</a><i>·</i><a href="../zh/" hreflang="zh" lang="zh">中文</a><i>·</i><a href="./" class="on" hreflang="ja" lang="ja">日本語</a><i>·</i><a href="../th/" hreflang="th" lang="th">ไทย</a></nav>
         </div>
       </div>
@@ -435,7 +453,7 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
       <div class="tl-edge"><i id="tpFill"></i></div>
       <div class="tl-meta">
         <span class="tm-l">1 → 365</span>
-        <span class="tm-r"><b id="metaDay">DAY 001 / 365</b> · <span id="badgePct">0%</span> · <span id="hudCount">1 / 106 枚</span></span>
+        <span class="tm-r"><b id="metaDay">DAY 001 / 365</b> · <span id="badgePct">0%</span> · <span id="hudCount">1 / 114 枚</span></span>
       </div>
     </div>
     <div class="daycount" aria-hidden="true">
@@ -520,7 +538,7 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
 <main id="album">
   <section class="album-top">
     <p class="kicker">DAY 1 — DAY 365</p>
-    <h2 class="album-h">2026年、106枚の日々</h2>
+    <h2 class="album-h">2026年、114枚の日々</h2>
     <p class="album-desc">写真をタップすると大きく見られます。<br>DAY 1からDAY 365まで、ゆっくりと下へ。</p>
     <nav class="jumps" aria-label="日付へジャンプ"><a href="#day-001">DAY 1</a><a href="#day-185">DAY 185</a><a href="#day-244">DAY 244</a><a href="#day-365">DAY 365</a><a href="#card">2027 ご挨拶</a></nav>
   </section>
@@ -1155,8 +1173,68 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
 <figcaption><span class="stamp">DAY 362</span><span class="when">2026. 12. 22 — 25 · 済州</span><span class="cap">海を映す窓の前で、両腕を広げた私たちです</span></figcaption>
 </figure>
 </div>
+<div class="tl-chapter" id="stray-cats" data-lab="DAY 365 · 道端の小さな天使たち — 言葉のない場所でも、道端の天使たちに寄り添った日々">
+<p class="tc-kicker">DAY 365 · 道端の小さな天使たち</p>
+<h3 class="tc-title">言葉のない場所でも、<br>道端の天使たちに寄り添った日々</h3>
+<span class="tc-rule" aria-hidden="true"></span>
+<p class="tc-desc">病院の扉の外でも続く一日、<br>院長が足を止めるたび、小さな足音が集まってきました。</p>
+</div>
+<div class="tl-item" id="stray-01" data-lab="道端の小さな天使たち · ねこハウスにやってきた子">
+<figure class="card land" data-idx="105">
+<button class="ph" type="button" aria-label="写真を拡大 — 道端の小さな天使たち、ねこハウスにやってきた子"><span class="frame"><img src="../photos/107.jpg?v=7" width="1265" height="881" loading="lazy" decoding="async" alt="道端の小さな天使たち · ねこハウスにやってきた子"></span></button>
+<figcaption><span class="stamp">道端の天使たち</span><span class="when">DAY 365</span><span class="cap">ねこハウスにやってきた子</span></figcaption>
+</figure>
+</div>
+<div class="tl-item" id="stray-video" data-lab="道端の小さな天使たち · 指先でもぐもぐ、茶トラの子のおやつ時間">
+<figure class="sv-card">
+<div class="sv-frame"><video class="sv-video js-stray-video" src="../stray-cats.mp4" poster="../stray-cats-poster.jpg" width="540" height="960" muted loop playsinline preload="metadata" aria-label="道端の小さな天使たち — ねこハウスの茶トラの子のおやつ時間・9秒の動画"></video><button class="sv-toggle js-stray-toggle" type="button" aria-label="道端の天使たちの動画を再生・一時停止" aria-pressed="true">❚❚</button></div>
+<figcaption><span class="stamp">道端の天使たち</span><span class="when">DAY 365 · 9秒</span><span class="cap">指先でもぐもぐ、茶トラの子のおやつ時間</span></figcaption>
+</figure>
+</div>
+<div class="tl-item" id="stray-02" data-lab="道端の小さな天使たち · そっと届けた一食">
+<figure class="card portrait" data-idx="106">
+<button class="ph" type="button" aria-label="写真を拡大 — 道端の小さな天使たち、そっと届けた一食"><span class="frame"><img src="../photos/108.jpg?v=7" width="1257" height="1379" loading="lazy" decoding="async" alt="道端の小さな天使たち · そっと届けた一食"></span></button>
+<figcaption><span class="stamp">道端の天使たち</span><span class="when">DAY 365</span><span class="cap">そっと届けた一食</span></figcaption>
+</figure>
+</div>
+<div class="tl-item" id="stray-03" data-lab="道端の小さな天使たち · 目線を合わせて">
+<figure class="card portrait" data-idx="107">
+<button class="ph" type="button" aria-label="写真を拡大 — 道端の小さな天使たち、目線を合わせて"><span class="frame"><img src="../photos/109.jpg?v=7" width="1109" height="1416" loading="lazy" decoding="async" alt="道端の小さな天使たち · 目線を合わせて"></span></button>
+<figcaption><span class="stamp">道端の天使たち</span><span class="when">DAY 365</span><span class="cap">目線を合わせて</span></figcaption>
+</figure>
+</div>
+<div class="tl-item" id="stray-04" data-lab="道端の小さな天使たち · 岩の上に、もう一皿">
+<figure class="card tall" data-idx="108">
+<button class="ph" type="button" aria-label="写真を拡大 — 道端の小さな天使たち、岩の上に、もう一皿"><span class="frame"><img src="../photos/110.jpg?v=7" width="739" height="1600" loading="lazy" decoding="async" alt="道端の小さな天使たち · 岩の上に、もう一皿"></span></button>
+<figcaption><span class="stamp">道端の天使たち</span><span class="when">DAY 365</span><span class="cap">岩の上に、もう一皿</span></figcaption>
+</figure>
+</div>
+<div class="tl-item" id="stray-05" data-lab="道端の小さな天使たち · 袋から取り出した気持ち">
+<figure class="card tall" data-idx="109">
+<button class="ph" type="button" aria-label="写真を拡大 — 道端の小さな天使たち、袋から取り出した気持ち"><span class="frame"><img src="../photos/111.jpg?v=7" width="739" height="1600" loading="lazy" decoding="async" alt="道端の小さな天使たち · 袋から取り出した気持ち"></span></button>
+<figcaption><span class="stamp">道端の天使たち</span><span class="when">DAY 365</span><span class="cap">袋から取り出した気持ち</span></figcaption>
+</figure>
+</div>
+<div class="tl-item" id="stray-06" data-lab="道端の小さな天使たち · 道端で挨拶した子">
+<figure class="card tall" data-idx="110">
+<button class="ph" type="button" aria-label="写真を拡大 — 道端の小さな天使たち、道端で挨拶した子"><span class="frame"><img src="../photos/112.jpg?v=7" width="739" height="1600" loading="lazy" decoding="async" alt="道端の小さな天使たち · 道端で挨拶した子"></span></button>
+<figcaption><span class="stamp">道端の天使たち</span><span class="when">DAY 365</span><span class="cap">道端で挨拶した子</span></figcaption>
+</figure>
+</div>
+<div class="tl-item" id="stray-07" data-lab="道端の小さな天使たち · ちゅーっと一本のおやつ">
+<figure class="card tall" data-idx="111">
+<button class="ph" type="button" aria-label="写真を拡大 — 道端の小さな天使たち、ちゅーっと一本のおやつ"><span class="frame"><img src="../photos/113.jpg?v=7" width="739" height="1600" loading="lazy" decoding="async" alt="道端の小さな天使たち · ちゅーっと一本のおやつ"></span></button>
+<figcaption><span class="stamp">道端の天使たち</span><span class="when">DAY 365</span><span class="cap">ちゅーっと一本のおやつ</span></figcaption>
+</figure>
+</div>
+<div class="tl-item" id="stray-08" data-lab="道端の小さな天使たち · 道なりにぞろぞろついてくる小さな足あと">
+<figure class="card tall" data-idx="112">
+<button class="ph" type="button" aria-label="写真を拡大 — 道端の小さな天使たち、道なりにぞろぞろついてくる小さな足あと"><span class="frame"><img src="../photos/114.jpg?v=7" width="739" height="1600" loading="lazy" decoding="async" alt="道端の小さな天使たち · 道なりにぞろぞろついてくる小さな足あと"></span></button>
+<figcaption><span class="stamp">道端の天使たち</span><span class="when">DAY 365</span><span class="cap">道なりにぞろぞろついてくる小さな足あと</span></figcaption>
+</figure>
+</div>
 <div class="tl-item" id="day-365" data-lab="DAY 365 · 新年最初の日、一緒に笑った私たちの仲間です">
-<figure class="card portrait" data-idx="105">
+<figure class="card portrait" data-idx="113">
 <button class="ph" type="button" aria-label="写真を拡大 — DAY 365、新年最初の日、一緒に笑った私たちの仲間です"><span class="frame"><img src="../photos/106.jpg?v=7" width="1260" height="1100" loading="lazy" decoding="async" alt="DAY 365 · 新年最初の日、一緒に笑った私たちの仲間です"></span></button>
 <figcaption><span class="stamp">DAY 365</span><span class="when">2027. 1. 1</span><span class="cap">新年最初の日、一緒に笑った私たちの仲間です</span></figcaption>
 </figure>
@@ -1244,7 +1322,7 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
 </section>
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="写真を拡大して見る">
-  <div class="lb-top"><span class="lb-count" id="lbCount">1 / 106 枚</span><button class="lb-close" id="lbClose" type="button" aria-label="閉じる">✕</button></div>
+  <div class="lb-top"><span class="lb-count" id="lbCount">1 / 114 枚</span><button class="lb-close" id="lbClose" type="button" aria-label="閉じる">✕</button></div>
   <div class="lb-imgwrap"><img id="lbImg" alt=""></div>
   <div class="lb-bot"><span class="lb-when" id="lbWhen"></span><span class="lb-cap" id="lbCap"></span></div>
   <button class="lb-nav prev" id="lbPrev" type="button" aria-label="前の写真">‹</button>
@@ -1255,7 +1333,7 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
 <audio id="bgm" src="../bgm.mp3?v=2" preload="auto" loop></audio>
 
 <script>
-const DATA = {"photos":[{"s":"../photos/01.jpg?v=7","w":765,"h":1200,"d":1,"ds":"2026. 01. 01","t":"","c":"「2026、よーいドン！」で新年の扉を開きました"},{"s":"../photos/02.jpg?v=7","w":675,"h":1200,"d":4,"ds":"2026. 01. 04","t":"","c":"ハートの中の空、サンタのマフラーをした二人です"},{"s":"../photos/03.jpg?v=7","w":1200,"h":554,"d":8,"ds":"2026. 01. 08","t":"","c":"窓口で会った今日の顔です"},{"s":"../photos/04.jpg?v=7","w":1200,"h":1078,"d":11,"ds":"2026. 01. 11","t":"","c":"ハートの風船の下でのお誕生日会です"},{"s":"../photos/05.jpg?v=7","w":554,"h":1200,"d":15,"ds":"2026. 01. 15","t":"","c":"「BETTER ME」、鏡の前で"},{"s":"../photos/06.jpg?v=7","w":900,"h":1200,"d":18,"ds":"2026. 01. 18","t":"","c":"制服を着たウジンとピースです"},{"s":"../photos/07.jpg?v=7","w":554,"h":1200,"d":22,"ds":"2026. 01. 22","t":"","c":"「AMUSING」、ピンクの鏡の中の二人です"},{"s":"../photos/08.jpg?v=7","w":675,"h":1200,"d":25,"ds":"2026. 01. 25","t":"","c":"Good Morning Pet の受付で、マスコットと一緒です"},{"s":"../photos/09.jpg?v=7","w":900,"h":1200,"d":29,"ds":"2026. 01. 29","t":"","c":"韓屋の軒先で、並んで一枚です"},{"s":"../photos/10.jpg?v=7","w":1200,"h":900,"d":32,"ds":"2026. 02. 01","t":"","c":"カフェで、輪になって座った私たちです"},{"s":"../photos/11.jpg?v=7","w":1200,"h":800,"d":36,"ds":"2026. 02. 05","t":"","c":"野原で白い布を掲げて"},{"s":"../photos/12.jpg?v=7","w":800,"h":1200,"d":39,"ds":"2026. 02. 08","t":"","c":"家族写真 — 私たち家族の一枚です"},{"s":"../photos/13.jpg?v=7","w":1200,"h":800,"d":43,"ds":"2026. 02. 12","t":"","c":"花束を抱えて、手をつないで歩いた道です"},{"s":"../photos/14.jpg?v=7","w":900,"h":1200,"d":46,"ds":"2026. 02. 15","t":"","c":"「Noble」、足を水につけて指ハートです"},{"s":"../photos/15.jpg?v=7","w":716,"h":1000,"d":50,"ds":"2026. 02. 19","t":"","c":"スーパーヒーローのパパ、お誕生日おめでとう"},{"s":"../photos/16.jpg?v=7","w":900,"h":1200,"d":53,"ds":"2026. 02. 22","t":"","c":"「Happy HEEJIN Day」"},{"s":"../photos/17.jpg?v=7","w":1200,"h":1108,"d":56,"ds":"2026. 02. 25","t":"","c":"ハートの風船と花束、お祝いの日です"},{"s":"../photos/18.jpg?v=7","w":554,"h":1200,"d":60,"ds":"2026. 03. 01","t":"","c":"白衣を着た院長の一日です"},{"s":"../photos/19.jpg?v=7","w":1200,"h":900,"d":63,"ds":"2026. 03. 04","t":"","c":"手術室で、執刀する院長です"},{"s":"../photos/20.jpg?v=7","w":1200,"h":800,"d":67,"ds":"2026. 03. 08","t":"","c":"線路の上で、制服を着て一枚です"},{"s":"../photos/21.jpg?v=7","w":1200,"h":900,"d":70,"ds":"2026. 03. 11","t":"","c":"日本食のお店で、食卓いっぱいに"},{"s":"../photos/22.jpg?v=7","w":554,"h":1200,"d":74,"ds":"2026. 03. 15","t":"","c":"大きな猫の前で、三人です"},{"s":"../photos/23.jpg?v=7","w":994,"h":1200,"d":77,"ds":"2026. 03. 18","t":"","c":"暗闇の中で、寄り添う二人の肖像です"},{"s":"../photos/24.jpg?v=7","w":1200,"h":900,"d":81,"ds":"2026. 03. 22","t":"","c":"International Exchange Program — 世界の獣医師たちと"},{"s":"../photos/25.jpg?v=7","w":800,"h":1200,"d":84,"ds":"2026. 03. 25","t":"","c":"赤いバラを一輪、スタジオで"},{"s":"../photos/26.jpg?v=7","w":750,"h":1200,"d":88,"ds":"2026. 03. 29","t":"","c":"家族写真 — 黒い背景の前、私たち四人と二匹のわんちゃんです"},{"s":"../photos/27.jpg?v=7","w":800,"h":1200,"d":91,"ds":"2026. 04. 01","t":"","c":"モノクロの中で、輝く笑顔です"},{"s":"../photos/28.jpg?v=7","w":1200,"h":675,"d":95,"ds":"2026. 04. 05","t":"","c":"カメラの前でも、私たちらしく"},{"s":"../photos/29.jpg?v=7","w":900,"h":1200,"d":98,"ds":"2026. 04. 08","t":"","c":"ネイビーのスーツと黒いドレスです"},{"s":"../photos/30.jpg?v=7","w":900,"h":1200,"d":102,"ds":"2026. 04. 12","t":"","c":"足湯デート、指ハートです"},{"s":"../photos/31.jpg?v=7","w":642,"h":1200,"d":105,"ds":"2026. 04. 15","t":"","c":"丸い照明の下で、シンギングボウル瞑想です"},{"s":"../photos/32.jpg?v=7","w":1200,"h":900,"d":108,"ds":"2026. 04. 18","t":"2026. 11 · オープン手術室","c":"オープン手術室の前で、等身大パネルと一枚です"},{"s":"../photos/33.jpg?v=7","w":1200,"h":900,"d":112,"ds":"2026. 04. 22","t":"","c":"王冠をかぶって、バースデーケーキです"},{"s":"../photos/34.jpg?v=7","w":554,"h":1200,"d":115,"ds":"2026. 04. 25","t":"","c":"同じ場所で、手をつないで一枚です"},{"s":"../photos/35.jpg?v=7","w":1200,"h":900,"d":119,"ds":"2026. 04. 29","t":"","c":"開院20周年、赤いリボンを解いて"},{"s":"../photos/36.jpg?v=7","w":551,"h":1200,"d":122,"ds":"2026. 05. 02","t":"","c":"韓服姿の母と娘です"},{"s":"../photos/37.jpg?v=7","w":1280,"h":854,"d":126,"ds":"2026. 05. 06","t":"","c":"光の玉を背に、モノクロの母娘です"},{"s":"../photos/38.jpg?v=7","w":1200,"h":895,"d":129,"ds":"2026. 05. 09","t":"","c":"「1人病院の優良事例」の前で"},{"s":"../photos/39.jpg?v=7","w":554,"h":1200,"d":133,"ds":"2026. 05. 13","t":"","c":"近所の丘で、二人の子どもとお散歩です"},{"s":"../photos/40.jpg?v=7","w":900,"h":1200,"d":136,"ds":"2026. 05. 16","t":"","c":"「時間は流れるものではなく、私がつくるもの」— 松の前で、ウジンと"},{"s":"../photos/41.jpg?v=7","w":1200,"h":900,"d":140,"ds":"2026. 05. 20","t":"2026. 06. 24 · 建国大学経営学セミナー","c":"建国大学経営学セミナー — 「今日が大切です」"},{"s":"../photos/42.jpg?v=7","w":1200,"h":900,"d":143,"ds":"2026. 05. 23","t":"2026. 06. 24","c":"感謝牌をいただきました"},{"s":"../photos/43.jpg?v=7","w":900,"h":1200,"d":147,"ds":"2026. 05. 27","t":"2026. 06. 24","c":"講演会場に映した院長の一日です"},{"s":"../photos/44.jpg?v=7","w":1200,"h":900,"d":150,"ds":"2026. 05. 30","t":"2026. 06. 24","c":"「チャン・ボンファン院長 · 真心経営 ユ・ヒジン副院長」"},{"s":"../photos/45.jpg?v=7","w":801,"h":1200,"d":154,"ds":"2026. 06. 03","t":"","c":"家族写真 — 白いスタジオで、キスの一枚です"},{"s":"../photos/46.jpg?v=7","w":984,"h":1200,"d":157,"ds":"2026. 06. 06","t":"","c":"白い白衣、院長のプロフィール写真です"},{"s":"../photos/47.jpg?v=7","w":508,"h":1200,"d":160,"ds":"2026. 06. 09","t":"福岡","c":"福岡タワーの展望台で"},{"s":"../photos/48.jpg?v=7","w":716,"h":1200,"d":164,"ds":"2026. 06. 13","t":"福岡","c":"浴衣を着て、海の前で"},{"s":"../photos/49.jpg?v=7","w":1200,"h":675,"d":167,"ds":"2026. 06. 16","t":"福岡","c":"赤い鳥居の前で、家族四人です"},{"s":"../photos/50.jpg?v=7","w":900,"h":1200,"d":171,"ds":"2026. 06. 20","t":"","c":"緑の森の道で、家族のお出かけです"},{"s":"../photos/51.jpg?v=7","w":1280,"h":961,"d":174,"ds":"2026. 06. 23","t":"佐世保","c":"佐世保の「LOVE」の前で、家族四人です"},{"s":"../photos/52.jpg?v=7","w":1200,"h":900,"d":178,"ds":"2026. 06. 27","t":"2026. 05","c":"娘と、春の日の自撮りです"},{"s":"../photos/53.jpg?v=7","w":554,"h":1200,"d":181,"ds":"2026. 06. 30","t":"2026. 07 · 空港","c":"「Welcome to Korea, Tum!」— 空港の到着ロビーにて"},{"s":"../photos/54.jpg?v=7","w":1200,"h":900,"d":185,"ds":"2026. 07. 04","t":"","c":"「Good Morning Pet をご紹介します」の講演ステージです"},{"s":"../photos/55.jpg?v=7","w":516,"h":1200,"d":188,"ds":"2026. 07. 07","t":"福岡","c":"福岡タワーで"},{"s":"../photos/56.jpg?v=7","w":554,"h":1200,"d":192,"ds":"2026. 07. 11","t":"","c":"手すりの上の鳩と、ひとつかみの心です"},{"s":"../photos/57.jpg?v=7","w":1200,"h":900,"d":195,"ds":"2026. 07. 14","t":"","c":"斗山ベアーズのユニフォームを着て、食卓いっぱいに"},{"s":"../photos/58.jpg?v=7","w":554,"h":1200,"d":199,"ds":"2026. 07. 18","t":"","c":"シャンデリアの下で、私たち二人です"},{"s":"../photos/59.jpg?v=7","w":1280,"h":853,"d":202,"ds":"2026. 07. 21","t":"","c":"大型客船の前で、見つめ合う二人です"},{"s":"../photos/60.jpg?v=7","w":900,"h":1200,"d":206,"ds":"2026. 07. 25","t":"上海","c":"上海外灘（ワイタン）を歩いて"},{"s":"../photos/61.jpg?v=7","w":960,"h":1280,"d":209,"ds":"2026. 07. 28","t":"香港","c":"香港のタクシー乗り場の前で、ジフン先生と"},{"s":"../photos/62.jpg?v=7","w":800,"h":1200,"d":212,"ds":"2026. 07. 31","t":"","c":"ARA総会にて"},{"s":"../photos/63.jpg?v=7","w":554,"h":1200,"d":216,"ds":"2026. 08. 04","t":"","c":"手の上の鳩と、そばの白いわんちゃんです"},{"s":"../photos/64.jpg?v=7","w":701,"h":1200,"d":219,"ds":"2026. 08. 07","t":"","c":"海と、ヌア"},{"s":"../photos/65.jpg?v=7","w":1200,"h":1200,"d":223,"ds":"2026. 08. 11","t":"2026. 08. 08 · 世界猫の日","c":"世界猫の日 — Catch Me フード寄付チャレンジです"},{"s":"../photos/66.jpg?v=7","w":1200,"h":674,"d":226,"ds":"2026. 08. 14","t":"","c":"三世代そろって、一枚の自撮りです"},{"s":"../photos/67.jpg?v=7","w":1200,"h":900,"d":230,"ds":"2026. 08. 18","t":"","c":"ウジンとサムズアップです"},{"s":"../photos/68.jpg?v=7","w":900,"h":1200,"d":233,"ds":"2026. 08. 21","t":"","c":"夜の川辺で、四人です"},{"s":"../photos/69.jpg?v=7","w":900,"h":1200,"d":237,"ds":"2026. 08. 25","t":"","c":"ウジンと道で、一枚の自撮りです"},{"s":"../photos/70.jpg?v=7","w":1280,"h":960,"d":240,"ds":"2026. 08. 28","t":"","c":"車の中で、三人で指ハートとピースです"},{"s":"../photos/71.jpg?v=7","w":900,"h":1200,"d":244,"ds":"2026. 09. 01","t":"2026. 08. 29 — 30 · BVC 釜山","c":"BVC 2026 釜山 — 感謝牌の贈呈です"},{"s":"../photos/72.jpg?v=7","w":1200,"h":900,"d":247,"ds":"2026. 09. 04","t":"","c":"「Good Morning Pet をご紹介します」— 講演会場のひとコマです"},{"s":"../photos/73.jpg?v=7","w":554,"h":1200,"d":251,"ds":"2026. 09. 08","t":"","c":"病院のロビーで、院長とご来賓です"},{"s":"../photos/74.jpg?v=7","w":1200,"h":554,"d":254,"ds":"2026. 09. 11","t":"","c":"ケナリ幼稚園の Presentation Day です"},{"s":"../photos/75.jpg?v=7","w":1010,"h":1200,"d":258,"ds":"2026. 09. 15","t":"2026. 11. 26 · 大韓民国ペット文化大賞","c":"2026 大韓民国ペット文化大賞 — フォトウォールです"},{"s":"../photos/76.jpg?v=7","w":900,"h":1200,"d":261,"ds":"2026. 09. 18","t":"2026. 12 · 済州","c":"椿の花の前で"},{"s":"../photos/77.jpg?v=7","w":900,"h":1200,"d":264,"ds":"2026. 09. 21","t":"2026. 11. 26","c":"獣医師会のご来賓の皆さまとご一緒に"},{"s":"../photos/78.jpg?v=7","w":900,"h":1200,"d":268,"ds":"2026. 09. 25","t":"2026. 12 · 済州","c":"挟才里（ヒョプチェリ）の標識の前で、手をつないで"},{"s":"../photos/79.jpg?v=7","w":554,"h":1200,"d":271,"ds":"2026. 09. 28","t":"2026. 11 · スヌン（大学修学能力試験）","c":"大学修学能力試験（スヌン）の試験会場の前で、父と息子です"},{"s":"../photos/80.jpg?v=7","w":920,"h":1200,"d":275,"ds":"2026. 10. 02","t":"2026. 11. 26","c":"フォトウォールで、花束いっぱいに"},{"s":"../photos/81.jpg?v=7","w":900,"h":1200,"d":278,"ds":"2026. 10. 05","t":"2026. 12 · 済州","c":"花でできたクマの前で"},{"s":"../photos/82.jpg?v=7","w":860,"h":1200,"d":282,"ds":"2026. 10. 09","t":"2026. 11. 26","c":"ステージの上の二人です"},{"s":"../photos/83.jpg?v=7","w":554,"h":1200,"d":285,"ds":"2026. 10. 12","t":"2026. 12 · 済州","c":"風力発電機の前で、両腕を広げた私たちです"},{"s":"../photos/84.jpg?v=7","w":900,"h":1200,"d":289,"ds":"2026. 10. 16","t":"2026. 12 · クリスマス","c":"同じツリーの前で、顔を見合わせて笑います"},{"s":"../photos/85.jpg?v=7","w":1200,"h":554,"d":292,"ds":"2026. 10. 19","t":"2026. 12 · 済州","c":"白い灯台の前で"},{"s":"../photos/86.jpg?v=7","w":1200,"h":1086,"d":296,"ds":"2026. 10. 23","t":"2026. 11. 26","c":"賞状とトロフィー、栄光の瞬間です"},{"s":"../photos/87.jpg?v=7","w":554,"h":1200,"d":299,"ds":"2026. 10. 26","t":"2026. 12 · 済州","c":"白い灯台の前で、正面から"},{"s":"../photos/88.jpg?v=7","w":554,"h":1200,"d":303,"ds":"2026. 10. 30","t":"2026. 11. 26","c":"光化門の電光掲示板の前で、三人です"},{"s":"../photos/89.jpg?v=7","w":554,"h":1200,"d":306,"ds":"2026. 11. 02","t":"2026. 12 · 済州","c":"海岸沿いの道の標識の前で、副院長です"},{"s":"../photos/90.jpg?v=7","w":554,"h":1200,"d":310,"ds":"2026. 11. 06","t":"2026. 11. 26","c":"家族そろって出席した表彰式です"},{"s":"../photos/91.jpg?v=7","w":554,"h":1200,"d":313,"ds":"2026. 11. 09","t":"2026. 12 · 済州","c":"同じ場所で、院長です"},{"s":"../photos/92.jpg?v=7","w":554,"h":1200,"d":316,"ds":"2026. 11. 12","t":"2026. 11. 26","c":"「もっと輝くから」の前で"},{"s":"../photos/93.jpg?v=7","w":900,"h":1200,"d":320,"ds":"2026. 11. 16","t":"2026. 12 · 済州","c":"灯台と風車が見える散歩道を、手をつないで"},{"s":"../photos/94.jpg?v=7","w":900,"h":1200,"d":323,"ds":"2026. 11. 19","t":"2026. 12 · 空港","c":"空港で、出発の自撮りです"},{"s":"../photos/95.jpg?v=7","w":554,"h":1200,"d":327,"ds":"2026. 11. 23","t":"2026. 12 · 空港","c":"空港を歩く院長です"},{"s":"../photos/96.jpg?v=7","w":900,"h":1200,"d":330,"ds":"2026. 11. 26","t":"2026. 12 · 済州","c":"野良猫たちにおやつを"},{"s":"../photos/97.jpg?v=7","w":945,"h":976,"d":334,"ds":"2026. 11. 30","t":"2026. 12 · クリスマス","c":"「お互い。見つめ合う。笑う。」"},{"s":"../photos/98.jpg?v=7","w":554,"h":1200,"d":337,"ds":"2026. 12. 03","t":"2026. 12 · クリスマス","c":"「いつも正しく生きていきます」— クリスマスの手書きの手紙です"},{"s":"../photos/99.jpg?v=7","w":1200,"h":676,"d":341,"ds":"2026. 12. 07","t":"2026. 12 · 済州","c":"済州AIキャンプ — ソファに輪になって座ってバンザイです"},{"s":"../photos/100.jpg?v=7","w":1200,"h":676,"d":344,"ds":"2026. 12. 10","t":"2026. 12 · 済州","c":"済州AIキャンプ — スクリーンの中の講演です"},{"s":"../photos/101.jpg?v=7","w":554,"h":1200,"d":348,"ds":"2026. 12. 14","t":"2026. 12 · 済州","c":"済州AIキャンプ — ノートパソコンの向こうで、みんな一緒です"},{"s":"../photos/102.jpg?v=7","w":900,"h":1200,"d":351,"ds":"2026. 12. 17","t":"2026. 12 · 済州","c":"窓辺に向かい合って座って"},{"s":"../photos/103.jpg?v=7","w":480,"h":853,"d":355,"ds":"2026. 12. 21","t":"2026. 12. 22 — 25 · 済州","c":"ADIEU 2026 · JEJU"},{"s":"../photos/104.jpg?v=7","w":812,"h":1200,"d":358,"ds":"2026. 12. 24","t":"2026. 12 · 済州","c":"海を映す窓の前で、正面から"},{"s":"../photos/105.jpg?v=7","w":900,"h":1200,"d":362,"ds":"2026. 12. 28","t":"2026. 12. 22 — 25 · 済州","c":"海を映す窓の前で、両腕を広げた私たちです"},{"s":"../photos/106.jpg?v=7","w":1260,"h":1100,"d":365,"ds":"2026. 12. 31","t":"2027. 1. 1","c":"新年最初の日、一緒に笑った私たちの仲間です"}]};
+const DATA = {"photos":[{"s":"../photos/01.jpg?v=7","w":765,"h":1200,"d":1,"ds":"2026. 01. 01","t":"","c":"「2026、よーいドン！」で新年の扉を開きました"},{"s":"../photos/02.jpg?v=7","w":675,"h":1200,"d":4,"ds":"2026. 01. 04","t":"","c":"ハートの中の空、サンタのマフラーをした二人です"},{"s":"../photos/03.jpg?v=7","w":1200,"h":554,"d":8,"ds":"2026. 01. 08","t":"","c":"窓口で会った今日の顔です"},{"s":"../photos/04.jpg?v=7","w":1200,"h":1078,"d":11,"ds":"2026. 01. 11","t":"","c":"ハートの風船の下でのお誕生日会です"},{"s":"../photos/05.jpg?v=7","w":554,"h":1200,"d":15,"ds":"2026. 01. 15","t":"","c":"「BETTER ME」、鏡の前で"},{"s":"../photos/06.jpg?v=7","w":900,"h":1200,"d":18,"ds":"2026. 01. 18","t":"","c":"制服を着たウジンとピースです"},{"s":"../photos/07.jpg?v=7","w":554,"h":1200,"d":22,"ds":"2026. 01. 22","t":"","c":"「AMUSING」、ピンクの鏡の中の二人です"},{"s":"../photos/08.jpg?v=7","w":675,"h":1200,"d":25,"ds":"2026. 01. 25","t":"","c":"Good Morning Pet の受付で、マスコットと一緒です"},{"s":"../photos/09.jpg?v=7","w":900,"h":1200,"d":29,"ds":"2026. 01. 29","t":"","c":"韓屋の軒先で、並んで一枚です"},{"s":"../photos/10.jpg?v=7","w":1200,"h":900,"d":32,"ds":"2026. 02. 01","t":"","c":"カフェで、輪になって座った私たちです"},{"s":"../photos/11.jpg?v=7","w":1200,"h":800,"d":36,"ds":"2026. 02. 05","t":"","c":"野原で白い布を掲げて"},{"s":"../photos/12.jpg?v=7","w":800,"h":1200,"d":39,"ds":"2026. 02. 08","t":"","c":"家族写真 — 私たち家族の一枚です"},{"s":"../photos/13.jpg?v=7","w":1200,"h":800,"d":43,"ds":"2026. 02. 12","t":"","c":"花束を抱えて、手をつないで歩いた道です"},{"s":"../photos/14.jpg?v=7","w":900,"h":1200,"d":46,"ds":"2026. 02. 15","t":"","c":"「Noble」、足を水につけて指ハートです"},{"s":"../photos/15.jpg?v=7","w":716,"h":1000,"d":50,"ds":"2026. 02. 19","t":"","c":"スーパーヒーローのパパ、お誕生日おめでとう"},{"s":"../photos/16.jpg?v=7","w":900,"h":1200,"d":53,"ds":"2026. 02. 22","t":"","c":"「Happy HEEJIN Day」"},{"s":"../photos/17.jpg?v=7","w":1200,"h":1108,"d":56,"ds":"2026. 02. 25","t":"","c":"ハートの風船と花束、お祝いの日です"},{"s":"../photos/18.jpg?v=7","w":554,"h":1200,"d":60,"ds":"2026. 03. 01","t":"","c":"白衣を着た院長の一日です"},{"s":"../photos/19.jpg?v=7","w":1200,"h":900,"d":63,"ds":"2026. 03. 04","t":"","c":"手術室で、執刀する院長です"},{"s":"../photos/20.jpg?v=7","w":1200,"h":800,"d":67,"ds":"2026. 03. 08","t":"","c":"線路の上で、制服を着て一枚です"},{"s":"../photos/21.jpg?v=7","w":1200,"h":900,"d":70,"ds":"2026. 03. 11","t":"","c":"日本食のお店で、食卓いっぱいに"},{"s":"../photos/22.jpg?v=7","w":554,"h":1200,"d":74,"ds":"2026. 03. 15","t":"","c":"大きな猫の前で、三人です"},{"s":"../photos/23.jpg?v=7","w":994,"h":1200,"d":77,"ds":"2026. 03. 18","t":"","c":"暗闇の中で、寄り添う二人の肖像です"},{"s":"../photos/24.jpg?v=7","w":1200,"h":900,"d":81,"ds":"2026. 03. 22","t":"","c":"International Exchange Program — 世界の獣医師たちと"},{"s":"../photos/25.jpg?v=7","w":800,"h":1200,"d":84,"ds":"2026. 03. 25","t":"","c":"赤いバラを一輪、スタジオで"},{"s":"../photos/26.jpg?v=7","w":750,"h":1200,"d":88,"ds":"2026. 03. 29","t":"","c":"家族写真 — 黒い背景の前、私たち四人と二匹のわんちゃんです"},{"s":"../photos/27.jpg?v=7","w":800,"h":1200,"d":91,"ds":"2026. 04. 01","t":"","c":"モノクロの中で、輝く笑顔です"},{"s":"../photos/28.jpg?v=7","w":1200,"h":675,"d":95,"ds":"2026. 04. 05","t":"","c":"カメラの前でも、私たちらしく"},{"s":"../photos/29.jpg?v=7","w":900,"h":1200,"d":98,"ds":"2026. 04. 08","t":"","c":"ネイビーのスーツと黒いドレスです"},{"s":"../photos/30.jpg?v=7","w":900,"h":1200,"d":102,"ds":"2026. 04. 12","t":"","c":"足湯デート、指ハートです"},{"s":"../photos/31.jpg?v=7","w":642,"h":1200,"d":105,"ds":"2026. 04. 15","t":"","c":"丸い照明の下で、シンギングボウル瞑想です"},{"s":"../photos/32.jpg?v=7","w":1200,"h":900,"d":108,"ds":"2026. 04. 18","t":"2026. 11 · オープン手術室","c":"オープン手術室の前で、等身大パネルと一枚です"},{"s":"../photos/33.jpg?v=7","w":1200,"h":900,"d":112,"ds":"2026. 04. 22","t":"","c":"王冠をかぶって、バースデーケーキです"},{"s":"../photos/34.jpg?v=7","w":554,"h":1200,"d":115,"ds":"2026. 04. 25","t":"","c":"同じ場所で、手をつないで一枚です"},{"s":"../photos/35.jpg?v=7","w":1200,"h":900,"d":119,"ds":"2026. 04. 29","t":"","c":"開院20周年、赤いリボンを解いて"},{"s":"../photos/36.jpg?v=7","w":551,"h":1200,"d":122,"ds":"2026. 05. 02","t":"","c":"韓服姿の母と娘です"},{"s":"../photos/37.jpg?v=7","w":1280,"h":854,"d":126,"ds":"2026. 05. 06","t":"","c":"光の玉を背に、モノクロの母娘です"},{"s":"../photos/38.jpg?v=7","w":1200,"h":895,"d":129,"ds":"2026. 05. 09","t":"","c":"「1人病院の優良事例」の前で"},{"s":"../photos/39.jpg?v=7","w":554,"h":1200,"d":133,"ds":"2026. 05. 13","t":"","c":"近所の丘で、二人の子どもとお散歩です"},{"s":"../photos/40.jpg?v=7","w":900,"h":1200,"d":136,"ds":"2026. 05. 16","t":"","c":"「時間は流れるものではなく、私がつくるもの」— 松の前で、ウジンと"},{"s":"../photos/41.jpg?v=7","w":1200,"h":900,"d":140,"ds":"2026. 05. 20","t":"2026. 06. 24 · 建国大学経営学セミナー","c":"建国大学経営学セミナー — 「今日が大切です」"},{"s":"../photos/42.jpg?v=7","w":1200,"h":900,"d":143,"ds":"2026. 05. 23","t":"2026. 06. 24","c":"感謝牌をいただきました"},{"s":"../photos/43.jpg?v=7","w":900,"h":1200,"d":147,"ds":"2026. 05. 27","t":"2026. 06. 24","c":"講演会場に映した院長の一日です"},{"s":"../photos/44.jpg?v=7","w":1200,"h":900,"d":150,"ds":"2026. 05. 30","t":"2026. 06. 24","c":"「チャン・ボンファン院長 · 真心経営 ユ・ヒジン副院長」"},{"s":"../photos/45.jpg?v=7","w":801,"h":1200,"d":154,"ds":"2026. 06. 03","t":"","c":"家族写真 — 白いスタジオで、キスの一枚です"},{"s":"../photos/46.jpg?v=7","w":984,"h":1200,"d":157,"ds":"2026. 06. 06","t":"","c":"白い白衣、院長のプロフィール写真です"},{"s":"../photos/47.jpg?v=7","w":508,"h":1200,"d":160,"ds":"2026. 06. 09","t":"福岡","c":"福岡タワーの展望台で"},{"s":"../photos/48.jpg?v=7","w":716,"h":1200,"d":164,"ds":"2026. 06. 13","t":"福岡","c":"浴衣を着て、海の前で"},{"s":"../photos/49.jpg?v=7","w":1200,"h":675,"d":167,"ds":"2026. 06. 16","t":"福岡","c":"赤い鳥居の前で、家族四人です"},{"s":"../photos/50.jpg?v=7","w":900,"h":1200,"d":171,"ds":"2026. 06. 20","t":"","c":"緑の森の道で、家族のお出かけです"},{"s":"../photos/51.jpg?v=7","w":1280,"h":961,"d":174,"ds":"2026. 06. 23","t":"佐世保","c":"佐世保の「LOVE」の前で、家族四人です"},{"s":"../photos/52.jpg?v=7","w":1200,"h":900,"d":178,"ds":"2026. 06. 27","t":"2026. 05","c":"娘と、春の日の自撮りです"},{"s":"../photos/53.jpg?v=7","w":554,"h":1200,"d":181,"ds":"2026. 06. 30","t":"2026. 07 · 空港","c":"「Welcome to Korea, Tum!」— 空港の到着ロビーにて"},{"s":"../photos/54.jpg?v=7","w":1200,"h":900,"d":185,"ds":"2026. 07. 04","t":"","c":"「Good Morning Pet をご紹介します」の講演ステージです"},{"s":"../photos/55.jpg?v=7","w":516,"h":1200,"d":188,"ds":"2026. 07. 07","t":"福岡","c":"福岡タワーで"},{"s":"../photos/56.jpg?v=7","w":554,"h":1200,"d":192,"ds":"2026. 07. 11","t":"","c":"手すりの上の鳩と、ひとつかみの心です"},{"s":"../photos/57.jpg?v=7","w":1200,"h":900,"d":195,"ds":"2026. 07. 14","t":"","c":"斗山ベアーズのユニフォームを着て、食卓いっぱいに"},{"s":"../photos/58.jpg?v=7","w":554,"h":1200,"d":199,"ds":"2026. 07. 18","t":"","c":"シャンデリアの下で、私たち二人です"},{"s":"../photos/59.jpg?v=7","w":1280,"h":853,"d":202,"ds":"2026. 07. 21","t":"","c":"大型客船の前で、見つめ合う二人です"},{"s":"../photos/60.jpg?v=7","w":900,"h":1200,"d":206,"ds":"2026. 07. 25","t":"上海","c":"上海外灘（ワイタン）を歩いて"},{"s":"../photos/61.jpg?v=7","w":960,"h":1280,"d":209,"ds":"2026. 07. 28","t":"香港","c":"香港のタクシー乗り場の前で、ジフン先生と"},{"s":"../photos/62.jpg?v=7","w":800,"h":1200,"d":212,"ds":"2026. 07. 31","t":"","c":"ARA総会にて"},{"s":"../photos/63.jpg?v=7","w":554,"h":1200,"d":216,"ds":"2026. 08. 04","t":"","c":"手の上の鳩と、そばの白いわんちゃんです"},{"s":"../photos/64.jpg?v=7","w":701,"h":1200,"d":219,"ds":"2026. 08. 07","t":"","c":"海と、ヌア"},{"s":"../photos/65.jpg?v=7","w":1200,"h":1200,"d":223,"ds":"2026. 08. 11","t":"2026. 08. 08 · 世界猫の日","c":"世界猫の日 — Catch Me フード寄付チャレンジです"},{"s":"../photos/66.jpg?v=7","w":1200,"h":674,"d":226,"ds":"2026. 08. 14","t":"","c":"三世代そろって、一枚の自撮りです"},{"s":"../photos/67.jpg?v=7","w":1200,"h":900,"d":230,"ds":"2026. 08. 18","t":"","c":"ウジンとサムズアップです"},{"s":"../photos/68.jpg?v=7","w":900,"h":1200,"d":233,"ds":"2026. 08. 21","t":"","c":"夜の川辺で、四人です"},{"s":"../photos/69.jpg?v=7","w":900,"h":1200,"d":237,"ds":"2026. 08. 25","t":"","c":"ウジンと道で、一枚の自撮りです"},{"s":"../photos/70.jpg?v=7","w":1280,"h":960,"d":240,"ds":"2026. 08. 28","t":"","c":"車の中で、三人で指ハートとピースです"},{"s":"../photos/71.jpg?v=7","w":900,"h":1200,"d":244,"ds":"2026. 09. 01","t":"2026. 08. 29 — 30 · BVC 釜山","c":"BVC 2026 釜山 — 感謝牌の贈呈です"},{"s":"../photos/72.jpg?v=7","w":1200,"h":900,"d":247,"ds":"2026. 09. 04","t":"","c":"「Good Morning Pet をご紹介します」— 講演会場のひとコマです"},{"s":"../photos/73.jpg?v=7","w":554,"h":1200,"d":251,"ds":"2026. 09. 08","t":"","c":"病院のロビーで、院長とご来賓です"},{"s":"../photos/74.jpg?v=7","w":1200,"h":554,"d":254,"ds":"2026. 09. 11","t":"","c":"ケナリ幼稚園の Presentation Day です"},{"s":"../photos/75.jpg?v=7","w":1010,"h":1200,"d":258,"ds":"2026. 09. 15","t":"2026. 11. 26 · 大韓民国ペット文化大賞","c":"2026 大韓民国ペット文化大賞 — フォトウォールです"},{"s":"../photos/76.jpg?v=7","w":900,"h":1200,"d":261,"ds":"2026. 09. 18","t":"2026. 12 · 済州","c":"椿の花の前で"},{"s":"../photos/77.jpg?v=7","w":900,"h":1200,"d":264,"ds":"2026. 09. 21","t":"2026. 11. 26","c":"獣医師会のご来賓の皆さまとご一緒に"},{"s":"../photos/78.jpg?v=7","w":900,"h":1200,"d":268,"ds":"2026. 09. 25","t":"2026. 12 · 済州","c":"挟才里（ヒョプチェリ）の標識の前で、手をつないで"},{"s":"../photos/79.jpg?v=7","w":554,"h":1200,"d":271,"ds":"2026. 09. 28","t":"2026. 11 · スヌン（大学修学能力試験）","c":"大学修学能力試験（スヌン）の試験会場の前で、父と息子です"},{"s":"../photos/80.jpg?v=7","w":920,"h":1200,"d":275,"ds":"2026. 10. 02","t":"2026. 11. 26","c":"フォトウォールで、花束いっぱいに"},{"s":"../photos/81.jpg?v=7","w":900,"h":1200,"d":278,"ds":"2026. 10. 05","t":"2026. 12 · 済州","c":"花でできたクマの前で"},{"s":"../photos/82.jpg?v=7","w":860,"h":1200,"d":282,"ds":"2026. 10. 09","t":"2026. 11. 26","c":"ステージの上の二人です"},{"s":"../photos/83.jpg?v=7","w":554,"h":1200,"d":285,"ds":"2026. 10. 12","t":"2026. 12 · 済州","c":"風力発電機の前で、両腕を広げた私たちです"},{"s":"../photos/84.jpg?v=7","w":900,"h":1200,"d":289,"ds":"2026. 10. 16","t":"2026. 12 · クリスマス","c":"同じツリーの前で、顔を見合わせて笑います"},{"s":"../photos/85.jpg?v=7","w":1200,"h":554,"d":292,"ds":"2026. 10. 19","t":"2026. 12 · 済州","c":"白い灯台の前で"},{"s":"../photos/86.jpg?v=7","w":1200,"h":1086,"d":296,"ds":"2026. 10. 23","t":"2026. 11. 26","c":"賞状とトロフィー、栄光の瞬間です"},{"s":"../photos/87.jpg?v=7","w":554,"h":1200,"d":299,"ds":"2026. 10. 26","t":"2026. 12 · 済州","c":"白い灯台の前で、正面から"},{"s":"../photos/88.jpg?v=7","w":554,"h":1200,"d":303,"ds":"2026. 10. 30","t":"2026. 11. 26","c":"光化門の電光掲示板の前で、三人です"},{"s":"../photos/89.jpg?v=7","w":554,"h":1200,"d":306,"ds":"2026. 11. 02","t":"2026. 12 · 済州","c":"海岸沿いの道の標識の前で、副院長です"},{"s":"../photos/90.jpg?v=7","w":554,"h":1200,"d":310,"ds":"2026. 11. 06","t":"2026. 11. 26","c":"家族そろって出席した表彰式です"},{"s":"../photos/91.jpg?v=7","w":554,"h":1200,"d":313,"ds":"2026. 11. 09","t":"2026. 12 · 済州","c":"同じ場所で、院長です"},{"s":"../photos/92.jpg?v=7","w":554,"h":1200,"d":316,"ds":"2026. 11. 12","t":"2026. 11. 26","c":"「もっと輝くから」の前で"},{"s":"../photos/93.jpg?v=7","w":900,"h":1200,"d":320,"ds":"2026. 11. 16","t":"2026. 12 · 済州","c":"灯台と風車が見える散歩道を、手をつないで"},{"s":"../photos/94.jpg?v=7","w":900,"h":1200,"d":323,"ds":"2026. 11. 19","t":"2026. 12 · 空港","c":"空港で、出発の自撮りです"},{"s":"../photos/95.jpg?v=7","w":554,"h":1200,"d":327,"ds":"2026. 11. 23","t":"2026. 12 · 空港","c":"空港を歩く院長です"},{"s":"../photos/96.jpg?v=7","w":900,"h":1200,"d":330,"ds":"2026. 11. 26","t":"2026. 12 · 済州","c":"野良猫たちにおやつを"},{"s":"../photos/97.jpg?v=7","w":945,"h":976,"d":334,"ds":"2026. 11. 30","t":"2026. 12 · クリスマス","c":"「お互い。見つめ合う。笑う。」"},{"s":"../photos/98.jpg?v=7","w":554,"h":1200,"d":337,"ds":"2026. 12. 03","t":"2026. 12 · クリスマス","c":"「いつも正しく生きていきます」— クリスマスの手書きの手紙です"},{"s":"../photos/99.jpg?v=7","w":1200,"h":676,"d":341,"ds":"2026. 12. 07","t":"2026. 12 · 済州","c":"済州AIキャンプ — ソファに輪になって座ってバンザイです"},{"s":"../photos/100.jpg?v=7","w":1200,"h":676,"d":344,"ds":"2026. 12. 10","t":"2026. 12 · 済州","c":"済州AIキャンプ — スクリーンの中の講演です"},{"s":"../photos/101.jpg?v=7","w":554,"h":1200,"d":348,"ds":"2026. 12. 14","t":"2026. 12 · 済州","c":"済州AIキャンプ — ノートパソコンの向こうで、みんな一緒です"},{"s":"../photos/102.jpg?v=7","w":900,"h":1200,"d":351,"ds":"2026. 12. 17","t":"2026. 12 · 済州","c":"窓辺に向かい合って座って"},{"s":"../photos/103.jpg?v=7","w":480,"h":853,"d":355,"ds":"2026. 12. 21","t":"2026. 12. 22 — 25 · 済州","c":"ADIEU 2026 · JEJU"},{"s":"../photos/104.jpg?v=7","w":812,"h":1200,"d":358,"ds":"2026. 12. 24","t":"2026. 12 · 済州","c":"海を映す窓の前で、正面から"},{"s":"../photos/105.jpg?v=7","w":900,"h":1200,"d":362,"ds":"2026. 12. 28","t":"2026. 12. 22 — 25 · 済州","c":"海を映す窓の前で、両腕を広げた私たちです"},{"s":"../photos/107.jpg?v=7","w":1265,"h":881,"d":365,"ds":"2026","t":"道端の小さな天使たち","c":"ねこハウスにやってきた子"},{"s":"../photos/108.jpg?v=7","w":1257,"h":1379,"d":365,"ds":"2026","t":"道端の小さな天使たち","c":"そっと届けた一食"},{"s":"../photos/109.jpg?v=7","w":1109,"h":1416,"d":365,"ds":"2026","t":"道端の小さな天使たち","c":"目線を合わせて"},{"s":"../photos/110.jpg?v=7","w":739,"h":1600,"d":365,"ds":"2026","t":"道端の小さな天使たち","c":"岩の上に、もう一皿"},{"s":"../photos/111.jpg?v=7","w":739,"h":1600,"d":365,"ds":"2026","t":"道端の小さな天使たち","c":"袋から取り出した気持ち"},{"s":"../photos/112.jpg?v=7","w":739,"h":1600,"d":365,"ds":"2026","t":"道端の小さな天使たち","c":"道端で挨拶した子"},{"s":"../photos/113.jpg?v=7","w":739,"h":1600,"d":365,"ds":"2026","t":"道端の小さな天使たち","c":"ちゅーっと一本のおやつ"},{"s":"../photos/114.jpg?v=7","w":739,"h":1600,"d":365,"ds":"2026","t":"道端の小さな天使たち","c":"道なりにぞろぞろついてくる小さな足あと"},{"s":"../photos/106.jpg?v=7","w":1260,"h":1100,"d":365,"ds":"2026. 12. 31","t":"2027. 1. 1","c":"新年最初の日、一緒に笑った私たちの仲間です"}]};
 const SHARE_URL = "https://is.gd/fqsFux";
 (function(){
   "use strict";
@@ -1732,12 +1810,13 @@ const SHARE_URL = "https://is.gd/fqsFux";
 
   /* ---------- reveal on scroll ---------- */
   const cards = Array.from(document.querySelectorAll(".card"));
+  const revealEls = cards.concat(Array.from(document.querySelectorAll(".tl-chapter, .sv-card")));
   if("IntersectionObserver" in window && !reduced){
     const io = new IntersectionObserver((ents)=>{
       ents.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
     }, {rootMargin: "0px 0px -8% 0px", threshold: 0.06});
-    cards.forEach(c=>io.observe(c));
-  } else { cards.forEach(c=>c.classList.add("in")); }
+    revealEls.forEach(c=>io.observe(c));
+  } else { revealEls.forEach(c=>c.classList.add("in")); }
 
   /* ---------- top progress bar / album label ---------- */
   const topbar = $("topbar"), tbFill = $("tbFill"), tbDot = $("tbDot"), tbLab = $("tbLab");
@@ -2244,6 +2323,63 @@ const SHARE_URL = "https://is.gd/fqsFux";
       begin();
     });
   }
+})();
+</script>
+<script>
+/* v7 — 길천사 소챕터 인라인 영상(9초·무음·반복): 화면에 들어오면 재생, 벗어나면 멈춤.
+   prefers-reduced-motion 이면 자동 재생하지 않고 포스터만 보여줍니다(버튼으로 직접 재생 가능). */
+(function(){
+  "use strict";
+  var v = document.querySelector(".js-stray-video");
+  if(!v) return;
+  var btn = document.querySelector(".js-stray-toggle");
+  var reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var userPaused = false, inView = false;
+  function paint(){
+    if(!btn) return;
+    var paused = v.paused;
+    btn.textContent = paused ? "▶" : "❚❚";
+    btn.setAttribute("aria-pressed", paused ? "false" : "true");
+  }
+  function play(force){
+    if(force){ userPaused = false; }
+    else if(reduced || userPaused){ return; }
+    try{ var p = v.play(); if(p && p.catch){ p.catch(function(){}); } }catch(e){}
+  }
+  function pause(){ try{ v.pause(); }catch(e){} }
+  function setInView(on){
+    inView = on;
+    if(on){ play(); } else { pause(); }
+    paint();
+  }
+  if(btn){
+    btn.addEventListener("click", function(e){
+      e.preventDefault(); e.stopPropagation();
+      if(v.paused){ play(true); } else { userPaused = true; pause(); }
+      paint();
+    });
+  }
+  v.addEventListener("click", function(){ if(btn){ btn.click(); } else if(v.paused){ play(true); } else { userPaused = true; pause(); } });
+  v.addEventListener("play", paint);
+  v.addEventListener("pause", paint);
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(ents){
+      for(var i=0;i<ents.length;i++){
+        var e = ents[i];
+        setInView(e.isIntersecting && e.intersectionRatio >= 0.35);
+      }
+    }, {threshold:[0, 0.35, 0.6, 1]});
+    io.observe(v);
+  } else if(!reduced){
+    v.addEventListener("canplay", function(){ play(); }, {once:true});
+  }
+  document.addEventListener("visibilitychange", function(){
+    if(document.hidden){ pause(); }
+    else if(inView){ play(); }
+    paint();
+  });
+  if(reduced){ pause(); }
+  paint();
 })();
 </script>
 </body>
