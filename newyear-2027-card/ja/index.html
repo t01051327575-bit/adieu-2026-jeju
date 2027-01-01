@@ -384,6 +384,33 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
   .card,.tl-chapter,.sv-card{opacity:1;transform:none}
   .tl-img{transition:none}
 }
+
+/* ===== v8 — 해 속 부부 사진 + 편지 전체 타이핑 ===== */
+/* 해: 조금 더 크고 웅장하게 · 해 속 황금 원형 액자에 두 분 컬러 부부 사진 */
+.fin-video .fv-sun{width:min(86vw,340px);background:radial-gradient(circle at 50% 36%,#fff8de 0%,#ffe8ac 14%,#ffd07a 32%,#fba157 55%,#e4603d 78%,#b9342e 100%);box-shadow:0 0 42px 10px rgba(255,180,100,.48),0 0 96px 30px rgba(255,120,70,.22),inset 0 0 28px rgba(255,246,220,.4)}
+.fin-video .fv-vframe{width:66%;background:#3a1512;box-shadow:0 0 0 3px rgba(255,247,228,.98),0 0 0 10px rgba(255,212,132,.32),0 16px 34px rgba(60,8,0,.5);transition:box-shadow 1s ease}
+.fv-couple{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 42%;background:#3a1512;opacity:0;transform:scale(1.12);will-change:opacity,transform}
+.fin-video.reveal .fv-sun{animation:fvSunRise 3s cubic-bezier(.3,.08,.25,1) both}
+.fin-video.reveal .fv-sun::before{animation:fvSunGlow 3s ease both}
+@keyframes fvSunRise{0%{opacity:0;transform:translateY(114%) scale(.86)}10%{opacity:1}62%{transform:translateY(16%) scale(.975)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.fin-video.reveal .fv-couple{animation:fvCoupleIn 2.1s cubic-bezier(.22,.6,.3,1) .8s both}
+@keyframes fvCoupleIn{0%{opacity:0;transform:scale(1.12);filter:saturate(.85) brightness(.88)}60%{opacity:1}100%{opacity:1;transform:scale(1);filter:saturate(1.02) brightness(1.03)}}
+.fin-video.risen .fv-vframe{box-shadow:0 0 0 3px rgba(255,249,234,1),0 0 0 11px rgba(255,214,140,.36),0 0 34px 10px rgba(255,190,110,.42),0 16px 34px rgba(60,8,0,.5)}
+#card.tw-done .fv-vframe{box-shadow:0 0 0 3px rgba(255,249,234,1),0 0 0 12px rgba(255,216,144,.42),0 0 40px 12px rgba(255,196,120,.55),0 16px 34px rgba(60,8,0,.5)}
+/* '누아의 아침' 20초 영상 블록(해 아래 그대로 보존) */
+.fin-nuavideo{margin-top:22px}
+.fnu-wrap{position:relative;margin:12px auto 0;width:100%;max-width:330px;border-radius:16px;overflow:hidden;background:#2a0a0a;box-shadow:0 0 0 1.5px rgba(255,226,176,.55),0 0 0 6px rgba(255,210,130,.1),0 14px 34px rgba(30,4,2,.5)}
+.fnu-video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#2a0a0a}
+/* 타이핑 전(무장) 상태: 서명·친필 사인 숨김 → 타이핑 완료(tw-done) 후 부드럽게 페이드인 + 빛남 */
+#card .fin-sign,#card .fin-sigs{transition:opacity .95s ease,transform .95s ease}
+#card.tw-arm .fin-sign,#card.tw-arm .fin-sigs{opacity:0;transform:translateY(8px)}
+#card.tw-done .fin-sign,#card.tw-done .fin-sigs{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .fin-video .fv-couple,.fin-video.reveal .fv-couple{animation:none!important;opacity:1;transform:none;filter:none}
+  .fin-video .fv-sun,.fin-video.reveal .fv-sun{animation:none!important;opacity:1;transform:none}
+  .fin-video .fv-sun::before{animation:none!important;opacity:1}
+  #card.tw-arm .fin-sign,#card.tw-arm .fin-sigs{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
@@ -1259,15 +1286,13 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
     <p class="fin-msg">今年は大きな賞もいただき、<br>娘も息子も入試という大事を乗り越えて、<br>本当に意義深く、感謝の一年となりました。</p>
     <p class="fin-heart">よく食べて、よく眠り、<br>「良い朝（グッドモーニング）」を<br>迎えられるよう願う真心で、<br>今年もそばに寄り添ってまいりました。<br>新しい年も、一生変わらぬ真心で、<br>ともに歩んでまいります。</p>
     <p class="fin-thanks">そばで応援してくださった<br>おかげです。<br>心より感謝申し上げます。</p>
-    <div class="fin-letter"><p class="fin-letter-lead">最後に添えたカードは、病院へ実習に来たヨンジュン学生からもらった手書きの便りです。</p><p class="fin-letter-quote">「いつもまっすぐに生きていきます。ありがとうございます。」</p><p class="fin-letter-vow">この短い一言を見るたび、心がまた澄みわたります。2027年も私もまた、まっすぐに、誠実に、一生懸命生きていきます。</p></div>
-    <p class="fin-wish">新しい年、皆さまのご健康とご平安を<br>心よりお祈り申し上げます。</p>
     <div class="fin-video" id="nuaScene">
-      <p class="fv-kicker">GOODMORNING PET · 20秒</p>
-      <h3 class="fv-h">Nua と迎える 2027 年の朝</h3>
+      <p class="fv-kicker">GOODMORNING PET · 2027</p>
+      <h3 class="fv-h">朝日が昇る、私たち二人の 2027 年</h3>
       <div class="fv-stage">
         <div class="fv-sun" id="fvSun">
           <div class="fv-vframe">
-            <video class="fv-video js-nua" src="../nua-morning-v4.mp4" poster="../nua-morning-v4-poster.jpg" width="1280" height="720" muted loop playsinline preload="metadata" aria-label="朝の光の中、Nua からのごあいさつ — 20秒の映像"></video>
+            <img class="fv-couple" src="../assets/couple-sun.jpg?v=1" width="720" height="720" alt="済州の海を前に、寄り添って微笑むチャン・ボンファンとユ・ヒジン" loading="eager" decoding="async">
           </div>
         </div>
         <svg class="fv-ridge" viewBox="0 0 400 76" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
@@ -1278,6 +1303,19 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
 <path d="M0,66 C80,60 150,68 230,63 C300,59 350,66 400,63 L400,76 L0,76 Z" fill="url(#fvrb)"/>
 </svg>
       </div>
+      <p class="fv-cap">2027 年の朝日が、私たち二人の上に昇ります。</p>
+    </div>
+    <div class="fin-letter"><p class="fin-letter-lead tw-type">最後に添えたカードは、病院へ実習に来たヨンジュン学生からもらった手書きの便りです。</p><p class="fin-letter-quote tw-type">「いつもまっすぐに生きていきます。ありがとうございます。」</p><p class="fin-letter-vow tw-type">この短い一言を見るたび、心がまた澄みわたります。2027年も私もまた、まっすぐに、誠実に、一生懸命生きていきます。</p></div>
+    <p class="fin-wish tw-type">新しい年、皆さまのご健康とご平安を<br>心よりお祈り申し上げます。</p>
+    <p class="fin-bless tw-type">2027年 丁未年、<br>新年おめでとうございます。</p>
+    <p class="fin-sign">チャン・ボンファン · ユ・ヒジン より</p>
+    <div class="fin-sigs" role="img" aria-label="お二人の直筆サイン"><span class="fin-sig-img jang"><img src="../assets/sig-jang.png?v=1" width="508" height="220" alt="チャン・ボンファン 直筆サイン" loading="lazy" decoding="async"></span><span class="fin-sig-img yoo"><img src="../assets/sig-yoo-name.png?v=1" width="314" height="146" alt="ユ・ヒジン 直筆サイン" loading="lazy" decoding="async"></span></div>
+    <div class="fin-video fin-nuavideo" id="nuaVideo">
+      <p class="fv-kicker">GOODMORNING PET · 20秒</p>
+      <h3 class="fv-h">Nua と迎える 2027 年の朝</h3>
+      <div class="fnu-wrap">
+        <video class="fnu-video js-nua" src="../nua-morning-v4.mp4" poster="../nua-morning-v4-poster.jpg" width="1280" height="720" muted loop playsinline preload="metadata" aria-label="朝の光の中、Nua からのごあいさつ — 20秒の映像"></video>
+      </div>
       <p class="fv-cap">朝日が昇る朝、Nua がそっと届けるごあいさつ · 20秒</p>
       <div class="fv-ctrl">
         <button type="button" class="fv-sound js-nua-sound" data-on="🔊 音を出す" data-off="🔇 消音" aria-pressed="false">🔊 音を出す</button>
@@ -1285,9 +1323,6 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
         <audio id="heejinVoice" preload="auto"></audio>
       </div>
     </div>
-    <p class="fin-bless">2027年 丁未年、<br>新年おめでとうございます。</p>
-    <p class="fin-sign">チャン・ボンファン · ユ・ヒジン より</p>
-    <div class="fin-sigs" role="img" aria-label="お二人の直筆サイン"><span class="fin-sig-img jang"><img src="../assets/sig-jang.png?v=1" width="508" height="220" alt="チャン・ボンファン 直筆サイン" loading="lazy" decoding="async"></span><span class="fin-sig-img yoo"><img src="../assets/sig-yoo-name.png?v=1" width="314" height="146" alt="ユ・ヒジン 直筆サイン" loading="lazy" decoding="async"></span></div>
     <div class="fin-btns">
       <button class="btn-copy js-copy" type="button">リンクをコピー</button>
       <button class="btn-mini" id="cardReplay" type="button">↺ タイムラプスをもう一度見る</button>
@@ -1808,6 +1843,23 @@ const SHARE_URL = "https://is.gd/fqsFux";
   bgm.addEventListener("error", () => { bgmFailed = true; document.querySelectorAll(".js-bgm").forEach(b => b.style.display = "none"); });
   paintBgm();
 
+  /* ---------- v8 — 해가 뜨고 타이핑하는 동안 배경음악을 잔잔하게 낮췄다가, 타이핑이 끝나면 부드럽게 되돌립니다 ---------- */
+  let bgmSavedVol = null, bgmQuiet = false;
+  function duckBgm(ms){
+    if(bgmQuiet || bgmMuted || bgmFailed || bgm.paused) return;
+    bgmQuiet = true; bgmSavedVol = bgm.volume;
+    fadeBgmTo(0.16, ms || 1400);
+  }
+  function unduckBgm(){
+    if(!bgmQuiet) return;
+    bgmQuiet = false;
+    const back = (bgmSavedVol == null ? 0.78 : bgmSavedVol);
+    if(!bgmMuted && !bgmFailed){ fadeBgmTo(back, 2600); }
+  }
+  document.addEventListener("nua:reveal", () => duckBgm(1500));
+  document.addEventListener("nua:replay", () => duckBgm(1200));
+  document.addEventListener("nua:typing-done", unduckBgm);
+
   /* ---------- reveal on scroll ---------- */
   const cards = Array.from(document.querySelectorAll(".card"));
   const revealEls = cards.concat(Array.from(document.querySelectorAll(".tl-chapter, .sv-card")));
@@ -1894,7 +1946,7 @@ const SHARE_URL = "https://is.gd/fqsFux";
   (function(){
     const cueF = $("finCue"), cueC = $("cardCue");
     const sigF = document.querySelector("#finale .fin-sigs"), sigC = document.querySelector("#card .fin-sigs");
-    const letF = document.querySelector("#finale .fin-letter"), letC = document.querySelector("#card .fin-letter");
+    const letF = document.querySelector("#finale .fin-letter"), letC = document.querySelector("#card #nuaScene");
     const cardSec = document.getElementById("card");
     if(!cueF || !cueC || !sigF || !sigC) return;
     let seenF = false, seenC = false, inCard = false;
@@ -1913,6 +1965,8 @@ const SHARE_URL = "https://is.gd/fqsFux";
       };
       near(sigF, () => { seenF = true; paint(); });
       near(sigC, () => { seenC = true; paint(); });
+      const sunC = document.querySelector("#card #nuaScene");   /* v8 — 해 뜨는 장면이 보이면 ↓ 큐를 거둔다 */
+      if(sunC) near(sunC, () => { seenC = true; paint(); });
       const ioCard = new IntersectionObserver(es => { es.forEach(e => { inCard = e.isIntersecting; }); paint(); }, {threshold:0});
       ioCard.observe(cardSec);
     } else { cueF.classList.add("gone"); cueC.classList.add("gone"); }
@@ -1958,19 +2012,21 @@ const SHARE_URL = "https://is.gd/fqsFux";
 })();
 </script>
 <script>
-/* v6 — 큰 금빛 해가 산 능선 뒤에서 떠오르며 그 안에 누아 20초 영상(원형) · 스크롤 진입(IntersectionObserver)에 상승
+/* v8 — 큰 금빛 해가 산 능선 뒤에서 웅장하게 떠오르며, 그 해 가운데 황금 원형 액자에 두 분 컬러 부부 사진이 빛나며 나타납니다
+   · 아래 '누아의 아침' 20초 영상(#nuaVideo)은 화면에 들어오면 무음 자동재생 · 🔊 소리 켜기 토글
    · prefers-reduced-motion 이면 애니메이션 없이 완성 상태
-   · 순서: ① 해 뜨기(nua:risen) → ② 타이핑 → ③ 타이핑 끝(nua:typing-done) 직후 희진 님 음성(#heejinVoice) 자동 재생 */
+   · 순서: ① 해 뜨기(nua:reveal → nua:risen) → ② 타이핑 → ③ 타이핑 끝(nua:typing-done) 직후 희진 님 음성(#heejinVoice) 자동 재생 */
 (function(){
   "use strict";
   var scene = document.getElementById("nuaScene");
   if(!scene) return;
   var sun = document.getElementById("fvSun");
-  var v = scene.querySelector(".js-nua"), b = scene.querySelector(".js-nua-sound");
+  var vid = document.getElementById("nuaVideo");
+  var v = document.querySelector(".js-nua"), b = document.querySelector(".js-nua-sound");
   var hv = document.getElementById("heejinVoice");
   var ON = (b && b.getAttribute("data-on")) || "🔊", OFF = (b && b.getAttribute("data-off")) || "🔇";
   var reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  var revealed = false, risen = false, io = null, riseT = null, videoT = null, voiceTried = false, voiceBlocked = false;
+  var revealed = false, risen = false, io = null, riseT = null, vio = null, voiceTried = false, voiceBlocked = false, userPaused = false;
 
   function fire(name){
     try{ document.dispatchEvent(new CustomEvent(name)); }
@@ -1986,12 +2042,6 @@ const SHARE_URL = "https://is.gd/fqsFux";
     b.textContent = on ? OFF : ON;
     b.classList.toggle("on", on);
     b.setAttribute("aria-pressed", on ? "true" : "false");
-  }
-  function tryPlayMuted(){
-    if(!v) return;
-    try{ v.muted = true; }catch(e){}
-    paintSound();
-    try{ var p = v.play(); if(p && p.catch) p.catch(function(){}); }catch(e){}
   }
   /* 희진 님 음성 슬롯 — audio#heejinVoice 에 src 가 연결돼 있을 때만 동작 */
   function playVoice(){
@@ -2009,6 +2059,7 @@ const SHARE_URL = "https://is.gd/fqsFux";
     voiceBlocked = false;
     try{ var p = hv.play(); if(p && p.catch) p.catch(function(){ voiceBlocked = true; }); }catch(e){ voiceBlocked = true; }
   }
+  /* ① 해 뜨기 */
   function markRisen(){
     if(risen) return; risen = true;
     if(riseT){ clearTimeout(riseT); riseT = null; }
@@ -2020,23 +2071,50 @@ const SHARE_URL = "https://is.gd/fqsFux";
     if(revealed) return; revealed = true;
     scene.classList.add("reveal");
     if(io){ io.disconnect(); io = null; }
-    if(reduced){                        /* 정적 완성 상태 — 상승 애니메이션·영상 자동재생 없음 */
+    fire("nua:reveal");                 /* 배경음악을 잠시 잔잔하게 낮춤 */
+    if(reduced){                        /* 정적 완성 상태 — 상승 애니메이션 없음 */
       markRisen();
       setTimeout(playVoice, 500);
       return;
     }
-    if(videoT) clearTimeout(videoT);
-    videoT = setTimeout(tryPlayMuted, 650);     /* 해가 능선 위로 오르기 시작하면 누아 영상 재생 */
     if(riseT) clearTimeout(riseT);
-    riseT = setTimeout(markRisen, 3000);        /* animationend 미도착 대비 */
+    riseT = setTimeout(markRisen, 3600);        /* animationend 미도착 대비 */
   }
   if(sun) sun.addEventListener("animationend", function(e){
     if(e.target === sun && /fvSunRise/.test(e.animationName || "")) markRisen();
   });
 
+  /* '누아의 아침' 20초 영상 — 화면에 들어오면 무음 자동재생, 벗어나면 멈춤 */
+  function tryPlayMuted(){
+    if(!v || reduced || userPaused) return;
+    try{ v.muted = true; }catch(e){}
+    paintSound();
+    try{ var p = v.play(); if(p && p.catch) p.catch(function(){}); }catch(e){}
+  }
+  function pauseVideo(){ if(!v) return; try{ v.pause(); }catch(e){} }
+  if(vid && v && "IntersectionObserver" in window){
+    vio = new IntersectionObserver(function(ents){
+      for(var i=0;i<ents.length;i++){
+        var e = ents[i];
+        if(e.isIntersecting && e.intersectionRatio >= 0.3){ tryPlayMuted(); }
+        else if(!e.isIntersecting){ pauseVideo(); }
+      }
+    }, {threshold:[0, 0.3, 0.6]});
+    vio.observe(vid);
+  } else if(v && !reduced){
+    v.addEventListener("canplay", function(){ if(v.paused && !userPaused){ tryPlayMuted(); } }, {once:true});
+  }
+  document.addEventListener("visibilitychange", function(){
+    if(document.hidden){ pauseVideo(); return; }
+    if(!vid || !v) return;
+    var r = vid.getBoundingClientRect(), vh = window.innerHeight || 0;
+    if(r.top < vh * 0.75 && r.bottom > vh * 0.25 && v.paused && !userPaused){ tryPlayMuted(); }
+  });
+
   /* 🔊 소리 켜기 / 끄기 */
   if(b && v){
     b.addEventListener("click", function(){
+      userPaused = false;
       if(v.muted){
         v.muted = false;
         if(v.paused){ try{ var p = v.play(); if(p && p.catch) p.catch(function(){}); }catch(e){} }
@@ -2088,33 +2166,23 @@ const SHARE_URL = "https://is.gd/fqsFux";
 })();
 </script>
 <script>
-/* v5.3 — #card 마지막 인사 타이핑(글자소 grapheme cluster 단위) + 부드러운 타자기 소리(Web Audio 합성) + 다시 보기 */
+/* v8 — #card 마지막 편지 전체(영준 학생 이야기 → 다짐 → 기원 → 새해 인사)를 글자소(grapheme) 단위로 느리게 타이핑
+        + CC0 실제 아날로그 타자기 녹음(assets/typewriter-keys.wav) 키 타격음
+   · 해가 뜬 뒤(nua:risen) 시작 · 타이핑이 끝나면(tw-done) 서명·친필 사인 페이드인 + 희진 님 음성 슬롯(nua:typing-done) */
 (function(){
   "use strict";
   var card = document.getElementById("card");
   if(!card) return;
-  var el = card.querySelector(".fin-bless");
-  if(!el) return;
+  var els = Array.prototype.slice.call(card.querySelectorAll(".tw-type"));
+  if(!els.length) return;
   var replayBtn = document.getElementById("twReplay");
   var reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  var originalHTML = el.innerHTML;
   var canSeg = !!(window.Intl && window.Intl.Segmenter);
+  var originals = els.map(function(e){ return e.innerHTML; });
 
-  /* <br> 로 나눈 줄 조각 — 태그가 섞여도 글자만 취한다 */
-  var parts = originalHTML.split(/<br\s*\/?>/i).map(function(s){
-    var d = document.createElement("div"); d.innerHTML = s; return d.textContent || "";
-  });
-  var nonAscii = /[^\x00-\x7F]/.test(parts.join(""));
-  /* 글자소 단위로 안전하게 못 쪼개는 구형 브라우저와 prefers-reduced-motion 은 즉시 완성 상태 */
   function fire(name){
     try{ document.dispatchEvent(new CustomEvent(name)); }
     catch(e){ try{ var ev = document.createEvent("Event"); ev.initEvent(name, true, true); document.dispatchEvent(ev); }catch(e2){} }
-  }
-  if(reduced || (!canSeg && nonAscii)){
-    card.classList.add("tw-done");
-    if(replayBtn) replayBtn.style.display = "none";
-    if(!reduced) fire("nua:typing-done");
-    return;
   }
   function splitGraphemes(str){
     if(canSeg){
@@ -2123,38 +2191,93 @@ const SHARE_URL = "https://is.gd/fqsFux";
     }
     return Array.from(str);
   }
-  var gparts = parts.map(splitGraphemes);
-  var flat = [], lineStarts = [];
-  gparts.forEach(function(g, i){ if(i) lineStarts.push(flat.length); flat = flat.concat(g); });
-  var total = flat.length;
+  /* <br> 로 나눈 줄 조각 — 태그가 섞여도 글자만 취한다 */
+  function toLines(html){
+    return html.split(/<br\s*\/?>/i).map(function(s){
+      var d = document.createElement("div"); d.innerHTML = s; return d.textContent || "";
+    });
+  }
+  var blocks = [], nonAscii = false;
+  els.forEach(function(el, i){
+    var parts = toLines(originals[i]);
+    if(/[^\x00-\x7F]/.test(parts.join(""))) nonAscii = true;
+    blocks.push({ el: el, parts: parts, lines: parts.map(splitGraphemes), len: 0, start: 0, filled: false, empty: false });
+  });
+  /* 글자소 단위로 안전하게 못 쪼개는 구형 브라우저와 prefers-reduced-motion 은 즉시 완성 상태 */
+  if(reduced || (!canSeg && nonAscii)){
+    card.classList.add("tw-done");
+    if(replayBtn) replayBtn.style.display = "none";
+    if(!reduced) fire("nua:typing-done");
+    return;
+  }
+  var total = 0;
+  blocks.forEach(function(bk){
+    var n = 0;
+    bk.lines.forEach(function(l){ n += l.length; });
+    bk.len = n; bk.start = total; total += n;
+  });
   if(!total){ if(replayBtn) replayBtn.style.display = "none"; return; }
+  var flat = [];
+  blocks.forEach(function(bk, bi){
+    bk.lines.forEach(function(line, li){
+      line.forEach(function(g, gi){
+        flat.push({ b: bi, ch: g, nl: (gi === 0 && li > 0), nb: (gi === 0 && li === 0 && bi > 0) });
+      });
+    });
+  });
 
   function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
   var CARET = '<span class="tw-caret" aria-hidden="true"></span>';
-  var outEl = null, shown = 0, phase = "idle", timer = null, io = null, minH = 0;
+  var outEls = [], minHs = [], shown = 0, phase = "idle", timer = null;
 
-  function buildHtml(n, caret){
-    var out = "", cnt = 0, placed = !caret;
-    for(var i=0;i<gparts.length;i++){
-      var g = gparts[i];
-      var take = Math.max(0, Math.min(g.length, n - cnt));
-      if(take > 0) out += esc(g.slice(0, take).join(""));
+  function buildBlock(bi, n){
+    var bk = blocks[bi], out = "", cnt = 0, placed = false;
+    for(var li=0; li<bk.lines.length; li++){
+      var line = bk.lines[li];
+      var take = Math.max(0, Math.min(line.length, n - cnt));
+      if(take > 0) out += esc(line.slice(0, take).join(""));
       cnt += take;
       if(!placed && cnt >= n){ out += CARET; placed = true; }
-      if(i < gparts.length - 1) out += "<br>";
+      if(li < bk.lines.length - 1) out += "<br>";
     }
     if(!placed) out += CARET;
     return out;
   }
-  function mount(){
-    el.innerHTML = '<span class="tw-sr">' + esc(parts.join(" ")) + '</span><span class="tw-out" aria-hidden="true"></span>';
-    outEl = el.querySelector(".tw-out");
+  function activeBlock(){
+    if(shown >= total) return blocks.length - 1;
+    for(var i=blocks.length-1;i>=0;i--){ if(shown >= blocks[i].start) return i; }
+    return 0;
   }
-  function paint(caret){ if(outEl) outEl.innerHTML = buildHtml(shown, caret); }
-  function setH(){ if(minH > 0) el.style.minHeight = minH + "px"; }
+  function paint(){
+    var act = activeBlock();
+    for(var bi=0; bi<blocks.length; bi++){
+      var out = outEls[bi], bk = blocks[bi];
+      if(!out) continue;
+      if(bi < act){
+        if(!bk.filled){ out.innerHTML = originals[bi]; bk.filled = true; bk.empty = false; }
+      } else if(bi > act){
+        if(!bk.empty){ out.innerHTML = ""; bk.empty = true; bk.filled = false; }
+      } else {
+        bk.filled = false; bk.empty = false;
+        out.innerHTML = buildBlock(bi, shown - bk.start);
+      }
+    }
+  }
+  function mount(){
+    outEls = els.map(function(el, bi){
+      el.innerHTML = '<span class="tw-sr">' + esc(blocks[bi].parts.join(" ")) + '</span><span class="tw-out" aria-hidden="true"></span>';
+      return el.querySelector(".tw-out");
+    });
+  }
+  function applyH(){
+    els.forEach(function(el, i){ if(minHs[i] > 0) el.style.minHeight = minHs[i] + "px"; });
+  }
   function measure(){
-    el.innerHTML = originalHTML; el.style.minHeight = "";
-    var h = el.offsetHeight; if(h > 0) minH = h;
+    els.forEach(function(el, i){
+      el.innerHTML = originals[i]; el.style.minHeight = "";
+      var h = el.offsetHeight; if(h > 0) minHs[i] = h;
+    });
+    applyH();
   }
 
   /* ---- 소리: 실제 아날로그 타자기 녹음(CC0 · BigSoundBank Hermes Precisa 305) 키 타격 샘플 스프라이트 assets/typewriter-keys.wav ----
@@ -2219,106 +2342,76 @@ const SHARE_URL = "https://is.gd/fqsFux";
     }catch(e){}
   }
 
-  /* ---- 타이핑 ---- */
+  /* ---- 타이핑: 문단 전체 길이에 맞춰 한 글자 리듬을 정한다(약 27초) ---- */
   var PUNCT = /[.,!?。、，！？…·]/;
+  var pace = Math.max(82, Math.min(180, 27000 / total));      /* 0.082~0.180초 */
   function tick(){
     if(shown >= total) return;
     shown++;
-    paint(true);
-    var ch = flat[shown - 1];
-    var punct = PUNCT.test(ch);
-    var nextLine = lineStarts.indexOf(shown) !== -1;
+    paint();
+    var cur = flat[shown - 1];
+    var punct = PUNCT.test(cur.ch);
     clack(punct ? "soft" : "key");
-    var d = 165 + Math.random() * 75;              /* 한 글자씩 더 느리고 또박또박 (0.165~0.24초) */
-    if(punct) d += 280;
-    if(nextLine){ d += 460; setTimeout(function(){ clack("ret"); }, 420); }
-    if(shown >= total){ timer = setTimeout(finish, 950); return; }
+    var d = pace * (0.86 + Math.random() * 0.28);
+    if(punct) d += Math.max(190, pace * 1.5);
+    if(shown < total){
+      var nx = flat[shown];
+      if(nx.nl){ d += Math.max(240, pace * 2.0); }
+      if(nx.nb){ d += Math.max(220, pace * 1.8); }
+      if(nx.nl || nx.nb){ setTimeout(function(){ clack("ret"); }, Math.max(120, Math.min(d - 80, 430))); }
+    }
+    if(shown >= total){ timer = setTimeout(finish, 1000); return; }
     timer = setTimeout(tick, d);
   }
   function begin(){
     if(phase === "typing") return;
     if(timer){ clearTimeout(timer); timer = null; }
     card.classList.remove("tw-done");
-    if(!outEl || !el.querySelector(".tw-out")) mount();
-    setH();
+    blocks.forEach(function(bk){ bk.filled = false; bk.empty = false; });
+    if(!outEls.length || !outEls[0]){ mount(); applyH(); }
     phase = "typing";
-    shown = 0; paint(true);
-    timer = setTimeout(tick, 700);
+    shown = 0; paint();
+    timer = setTimeout(tick, 650);
   }
   function finish(){
     timer = null;
-    el.innerHTML = originalHTML;
-    el.style.minHeight = "";
-    shown = 0; outEl = null;
+    els.forEach(function(el, i){ el.innerHTML = originals[i]; el.style.minHeight = ""; });
+    outEls = [];
+    shown = 0;
     phase = "done";
     card.classList.add("tw-done");
-    fire("nua:typing-done");            /* v6 — 타이핑이 끝난 직후 희진 님 음성 슬롯 재생 */
-  }
-  /* v6 — 해가 뜬 다음에 타이핑: nua:risen 이후에만 시작(해 뜨기 → 타이핑 → 음성 순서) */
-  var sunRisen = !!window.__nuaSunRisen, pendingStart = false;
-  function requestBegin(){
-    if(phase !== "idle" || pendingStart) return;
-    if(sunRisen || !document.getElementById("nuaScene")){ begin(); return; }
-    pendingStart = true;
-    document.addEventListener("nua:risen", function onRisen(){
-      document.removeEventListener("nua:risen", onRisen);
-      if(pendingStart && phase === "idle"){ pendingStart = false; begin(); }
-    });
+    fire("nua:typing-done");            /* 타이핑이 끝난 직후 희진 님 음성 슬롯 + 배경음악 재개 */
   }
   function idle(){
     if(timer){ clearTimeout(timer); timer = null; }
     card.classList.remove("tw-done");
     measure();                 /* 원문으로 한 번 재어 최종 높이를 잡아 둔다(타이핑 중 줄 흔들림 방지) */
-    mount(); setH(); shown = 0; paint(true);
-    phase = "idle";
+    mount();
+    shown = 0; phase = "idle";
+    paint();
   }
-  function watch(){
-    if(io){ io.disconnect(); io = null; }
-    if(!("IntersectionObserver" in window)){ requestBegin(); return; }
-    io = new IntersectionObserver(function(ents){
-      for(var i=0;i<ents.length;i++){
-        var e = ents[i];
-        var came = e.isIntersecting && e.intersectionRatio >= 0.2;   /* 화면에 들어옴 */
-        var passed = e.boundingClientRect.bottom <= 0;               /* 빠르게 지나쳐 이미 위로 지나감 */
-        if((came || passed) && phase === "idle"){
-          if(io){ io.disconnect(); io = null; }
-          requestBegin();
-          return;
-        }
-      }
-    }, {threshold:[0, 0.2, 0.5, 0.8]});
-    io.observe(el);
-  }
-  /* IntersectionObserver 는 '안 보임 → 안 보임'으로 빠르게 건너뛴 경우를 놓치므로 스크롤 검사로 보완 */
-  var sTick = false;
-  function scrollCheck(){
-    if(sTick || phase !== "idle") return;
-    sTick = true;
-    requestAnimationFrame(function(){
-      sTick = false;
-      if(phase !== "idle") return;
-      var r = el.getBoundingClientRect();
-      if(r.top < (window.innerHeight || 0) * 0.82){
-        if(io){ io.disconnect(); io = null; }
-        requestBegin();
-      }
-    });
-  }
-  window.addEventListener("scroll", scrollCheck, {passive:true});
-  window.addEventListener("resize", scrollCheck);
 
+  /* 무장: 타이핑 전에는 서명·친필 사인을 숨겨 둔다 */
+  card.classList.add("tw-arm");
   idle();
-  watch();
-  scrollCheck();
   if(document.fonts && document.fonts.ready && document.fonts.ready.then){
     document.fonts.ready.then(function(){ if(phase === "idle"){ idle(); } });
+  }
+  /* 해가 뜬 다음에 타이핑: nua:risen 이후에만 시작 */
+  if(!document.getElementById("nuaScene") || window.__nuaSunRisen){
+    begin();
+  } else {
+    document.addEventListener("nua:risen", function onRisen(){
+      document.removeEventListener("nua:risen", onRisen);
+      if(phase === "idle"){ begin(); }
+    });
   }
   if(replayBtn){
     replayBtn.addEventListener("click", function(){
       unlockAudio();
-      if(io){ io.disconnect(); io = null; }
-      pendingStart = false;
-      sunRisen = true;                  /* 해는 이미 떠 있으므로 타이핑·음성만 다시 */
+      if(timer){ clearTimeout(timer); timer = null; }
+      phase = "idle";
+      card.classList.remove("tw-done");
       fire("nua:replay");
       begin();
     });
