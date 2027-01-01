@@ -189,13 +189,12 @@ a{color:inherit}
 .fin-wish{margin:14px 0 0;font:400 clamp(13.5px,3.75vw,16px)/1.7 var(--serif);color:#f8e3d6;letter-spacing:.02em}
 .fin-bless{margin:8px 0 0;font:700 clamp(18px,4.9vw,24px)/1.42 var(--serif);color:#fff2e4;letter-spacing:.03em}
 .fin-sign{margin:8px 0 0;font:400 12.5px var(--serif);letter-spacing:.22em;text-indent:.22em;color:var(--rose)}
-/* v5.3 — 두 분 친필 사인: 이름 획 높이를 같게(20.5px) 맞추고 시각 중심선을 한 줄로 (장 획 0~215/220 · 유 이름획 85~222/354) */
-.fin-sigs{display:flex;justify-content:center;align-items:flex-start;gap:22px;margin:9px 0 0}
+/* v5.3 — 두 분 친필 사인: 유희진은 이름 3글자만 남긴 크롭(sig-yoo-name.png) · 두 이름 획 높이 20.5px · 아래선 수평 정렬 */
+.fin-sigs{display:flex;justify-content:center;align-items:flex-end;gap:20px;margin:11px 0 0}
 .fin-sig-img{display:block;line-height:0;position:relative}
 .fin-sig-img img{display:block;width:auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.22))}
-.fin-sig-img.jang{top:12.6px}
 .fin-sig-img.jang img{height:20.9px}
-.fin-sig-img.yoo img{height:52.6px}
+.fin-sig-img.yoo img{height:21.2px}
 /* v5.3 — 타자기 인사(#card .fin-bless) + 커서 + 완료 후 사인·누아 영상 강조 */
 .tw-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 .tw-caret{display:inline-block;width:.07em;height:.9em;margin-left:.06em;vertical-align:-.08em;border-radius:1px;background:#fff2e4;box-shadow:0 0 9px rgba(255,226,180,.7);animation:twBlink .82s steps(1,end) infinite}
@@ -470,7 +469,7 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
       <p class="fin-wish">新しい年、皆さまのご健康とご平安を<br>心よりお祈り申し上げます。</p>
       <p class="fin-bless">2027年 丁未年、<br>新年おめでとうございます。</p>
       <p class="fin-sign">チャン・ボンファン · ユ・ヒジン より</p>
-      <div class="fin-sigs" role="img" aria-label="お二人の直筆サイン"><span class="fin-sig-img jang"><img src="../assets/sig-jang.png?v=1" width="508" height="220" alt="チャン・ボンファン 直筆サイン" loading="lazy" decoding="async"></span><span class="fin-sig-img yoo"><img src="../assets/sig-yoo.png?v=1" width="774" height="354" alt="ユ・ヒジン 直筆サイン" loading="lazy" decoding="async"></span></div>
+      <div class="fin-sigs" role="img" aria-label="お二人の直筆サイン"><span class="fin-sig-img jang"><img src="../assets/sig-jang.png?v=1" width="508" height="220" alt="チャン・ボンファン 直筆サイン" loading="lazy" decoding="async"></span><span class="fin-sig-img yoo"><img src="../assets/sig-yoo-name.png?v=1" width="314" height="146" alt="ユ・ヒジン 直筆サイン" loading="lazy" decoding="async"></span></div>
       <div class="fin-btns">
         <button class="btn-copy js-copy" type="button">リンクをコピー</button>
         <button class="btn-mini" id="finReplay" type="button">↺ もう一度見る</button>
@@ -1172,7 +1171,7 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
     <p class="fin-wish">新しい年、皆さまのご健康とご平安を<br>心よりお祈り申し上げます。</p>
     <p class="fin-bless">2027年 丁未年、<br>新年おめでとうございます。</p>
     <p class="fin-sign">チャン・ボンファン · ユ・ヒジン より</p>
-    <div class="fin-sigs" role="img" aria-label="お二人の直筆サイン"><span class="fin-sig-img jang"><img src="../assets/sig-jang.png?v=1" width="508" height="220" alt="チャン・ボンファン 直筆サイン" loading="lazy" decoding="async"></span><span class="fin-sig-img yoo"><img src="../assets/sig-yoo.png?v=1" width="774" height="354" alt="ユ・ヒジン 直筆サイン" loading="lazy" decoding="async"></span></div>
+    <div class="fin-sigs" role="img" aria-label="お二人の直筆サイン"><span class="fin-sig-img jang"><img src="../assets/sig-jang.png?v=1" width="508" height="220" alt="チャン・ボンファン 直筆サイン" loading="lazy" decoding="async"></span><span class="fin-sig-img yoo"><img src="../assets/sig-yoo-name.png?v=1" width="314" height="146" alt="ユ・ヒジン 直筆サイン" loading="lazy" decoding="async"></span></div>
     <div class="fin-btns">
       <button class="btn-copy js-copy" type="button">リンクをコピー</button>
       <button class="btn-mini" id="cardReplay" type="button">↺ タイムラプスをもう一度見る</button>
@@ -1938,57 +1937,65 @@ const SHARE_URL = "https://is.gd/fqsFux";
     var h = el.offsetHeight; if(h > 0) minH = h;
   }
 
-  /* ---- 소리: Web Audio 합성 타자기 — 아주 짧고 부드러운 저중음 틱/탭 (로우패스 1.2~1.8kHz · gain 0.04~0.08 · 고주파·삐 소리 없음) ---- */
+  /* ---- 소리: 실제 아날로그 타자기 녹음(CC0 · BigSoundBank Hermes Precisa 305) 키 타격 샘플 스프라이트 assets/typewriter-keys.wav ----
+     합성 클릭·벨 없음. 키 12종(각 0.16s) + 스페이스바(1.92s부터 0.40s). 반주(약 −15 LUFS) 위로 또렷하게 들리도록 넉넉한 음량. */
   var AC = window.AudioContext || window.webkitAudioContext;
-  var actx = null, noiseBuf = null;
+  var actx = null, keyBuf = null, keyLoading = false, lastKey = -1;
+  var KEY_COUNT = 12, KEY_LEN = 0.16, SPACE_START = 1.92, SPACE_LEN = 0.40;
+  var KEY_VOL = 0.62;
+  function sfxUrl(){
+    var img = card.querySelector(".fin-sig-img img");
+    var src = img ? (img.getAttribute("src") || "") : "";
+    var i = src.lastIndexOf("/");
+    return (i >= 0 ? src.slice(0, i + 1) : "assets/") + "typewriter-keys.wav";
+  }
+  function loadKeys(){
+    if(keyLoading || keyBuf || !actx) return;
+    keyLoading = true;
+    try{
+      fetch(sfxUrl()).then(function(r){ return r.arrayBuffer(); })
+        .then(function(ab){ return actx.decodeAudioData(ab); })
+        .then(function(buf){ keyBuf = buf; })
+        .catch(function(){ keyLoading = false; });
+    }catch(e){ keyLoading = false; }
+  }
   function unlockAudio(){
     if(!AC) return;
     try{
-      if(!actx){
-        actx = new AC();
-        var sr = actx.sampleRate, len = Math.max(1, Math.floor(sr * 0.08));
-        noiseBuf = actx.createBuffer(1, len, sr);
-        var d = noiseBuf.getChannelData(0);
-        for(var i=0;i<len;i++){ d[i] = Math.random() * 2 - 1; }   /* 평평한 노이즈 — 길이(모양)는 아래 gain 엔벨로프가 만든다 */
-      }
+      if(!actx) actx = new AC();
       if(actx.state === "suspended") actx.resume();
-    }catch(e){ actx = null; }
+      loadKeys();
+    }catch(e){}
   }
   ["pointerdown","touchstart","keydown","click"].forEach(function(ev){
     document.addEventListener(ev, unlockAudio, {passive:true});
   });
   function soundAllowed(){
-    if(!actx || actx.state !== "running" || !noiseBuf) return false;
+    if(!actx || actx.state !== "running" || !keyBuf) return false;
     return document.documentElement.getAttribute("data-bgm") !== "off";
   }
   function clack(kind){
     if(!soundAllowed()) return;
     try{
       var t = actx.currentTime + 0.002;
-      var strong = kind === "ret", soft = kind === "soft";
-      var amp = (strong ? 0.075 : soft ? 0.042 : 0.055) * (0.88 + Math.random() * 0.26);   /* 0.04 ~ 0.08 */
-      /* 부드러운 저중음 탭 — 로우패스(1.2~1.8kHz)로 날카로운 고주파를 걷어 낸 짧은 '톡' */
-      var src = actx.createBufferSource(); src.buffer = noiseBuf;
-      src.playbackRate.value = strong ? 0.68 : 0.82 + Math.random() * 0.22;
-      var lp = actx.createBiquadFilter(); lp.type = "lowpass";
-      lp.frequency.value = strong ? 1200 + Math.random() * 140 : 1280 + Math.random() * 480;
-      lp.Q.value = 0.65;
+      var src = actx.createBufferSource(); src.buffer = keyBuf;
       var g = actx.createGain();
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(amp, t + 0.008);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + (strong ? 0.08 : 0.05));
-      src.connect(lp); lp.connect(g); g.connect(actx.destination);
-      src.start(t); src.stop(t + 0.1);
-      /* 아주 낮은 나무 몸통 울림(80~115Hz) — 0.05초 만에 사라져 '삐' 소리로 들리지 않는다 */
-      var o = actx.createOscillator(); o.type = "sine";
-      o.frequency.setValueAtTime(strong ? 100 : 115 + Math.random() * 18, t);
-      o.frequency.exponentialRampToValueAtTime(strong ? 60 : 74, t + 0.04);
-      var og = actx.createGain();
-      og.gain.setValueAtTime(0.0001, t);
-      og.gain.exponentialRampToValueAtTime(amp * 0.5, t + 0.005);
-      og.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
-      o.connect(og); og.connect(actx.destination);
-      o.start(t); o.stop(t + 0.06);
+      var vol;
+      if(kind === "ret"){
+        /* 줄바꿈: 실제 스페이스바 녹음을 더 낮게 — 캐리지가 돌아가는 여린 thunk (벨 없음) */
+        src.playbackRate.value = 0.6 + Math.random() * 0.08;
+        src.start(t, SPACE_START, SPACE_LEN);
+        vol = KEY_VOL * 0.72;
+      } else {
+        var k = Math.floor(Math.random() * KEY_COUNT);
+        if(k === lastKey) k = (k + 1 + Math.floor(Math.random() * (KEY_COUNT - 1))) % KEY_COUNT;
+        lastKey = k;
+        src.playbackRate.value = Math.pow(2, -(Math.random() * 2.5) / 12);   /* −2.5~0 semitone: 살짝 낮고 따뜻하게 */
+        src.start(t, k * KEY_LEN, KEY_LEN);
+        vol = KEY_VOL * (kind === "soft" ? 0.74 : 0.9) * (0.85 + Math.random() * 0.3);
+      }
+      g.gain.value = vol;
+      src.connect(g); g.connect(actx.destination);
     }catch(e){}
   }
 
@@ -2002,10 +2009,10 @@ const SHARE_URL = "https://is.gd/fqsFux";
     var punct = PUNCT.test(ch);
     var nextLine = lineStarts.indexOf(shown) !== -1;
     clack(punct ? "soft" : "key");
-    var d = 78 + Math.random() * 44;
-    if(punct) d += 170;
-    if(nextLine){ d += 300; setTimeout(function(){ clack("ret"); }, 260); }
-    if(shown >= total){ timer = setTimeout(finish, 640); return; }
+    var d = 165 + Math.random() * 75;              /* 한 글자씩 더 느리고 또박또박 (0.165~0.24초) */
+    if(punct) d += 280;
+    if(nextLine){ d += 460; setTimeout(function(){ clack("ret"); }, 420); }
+    if(shown >= total){ timer = setTimeout(finish, 950); return; }
     timer = setTimeout(tick, d);
   }
   function begin(){
@@ -2016,7 +2023,7 @@ const SHARE_URL = "https://is.gd/fqsFux";
     setH();
     phase = "typing";
     shown = 0; paint(true);
-    timer = setTimeout(tick, 520);
+    timer = setTimeout(tick, 700);
   }
   function finish(){
     timer = null;
