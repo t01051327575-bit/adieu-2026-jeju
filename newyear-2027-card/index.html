@@ -411,6 +411,29 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
   .fin-video .fv-sun::before{animation:none!important;opacity:1}
   #card.tw-arm .fin-sign,#card.tw-arm .fin-sigs{opacity:1;transform:none}
 }
+
+/* ===== v9 — 1번 음성(희진 님 인사) 폴백 버튼 + 갤럭시 '애니메이션 줄이기'에서도 인사 시퀀스 끝까지 재생 ===== */
+.fv-voice{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid rgba(255,236,190,.95);border-radius:999px;background:linear-gradient(180deg,#fff3cf 0%,#f7cd74 100%);color:#5d0d10;font:700 15px/1.25 var(--rounded);letter-spacing:.02em;padding:13px 24px;min-height:46px;box-shadow:0 8px 22px rgba(0,0,0,.32),0 0 0 5px rgba(255,214,140,.16);-webkit-tap-highlight-color:transparent;transition:transform .15s ease,box-shadow .25s ease,background .25s ease}
+.fv-voice:active{transform:scale(.97)}
+.fv-voice.playing{background:rgba(255,247,232,.96);color:var(--burgundy);border-color:rgba(255,226,176,.9)}
+.fv-voice.urge{animation:voiceUrge 1.15s ease-in-out infinite}
+@keyframes voiceUrge{0%,100%{box-shadow:0 8px 22px rgba(0,0,0,.32),0 0 0 4px rgba(255,214,140,.2)}50%{box-shadow:0 10px 30px rgba(0,0,0,.36),0 0 0 12px rgba(255,214,140,.46)}}
+/* 갤럭시 '애니메이션 줄이기'(prefers-reduced-motion: reduce) — 인사 시퀀스(해 뜨기·부부 사진·타이핑 커서·서명·사인)는 항상 재생되도록 되살린다 */
+@media (prefers-reduced-motion:reduce){
+  #card .fin-video .fv-sun{opacity:0;transform:translateY(114%) scale(.86)}
+  #card .fin-video.reveal .fv-sun{animation:fvSunRise 3s cubic-bezier(.3,.08,.25,1) both!important}
+  #card .fin-video .fv-sun::before{opacity:0}
+  #card .fin-video.reveal .fv-sun::before{animation:fvSunGlow 3s ease both!important}
+  #card .fin-video .fv-couple{opacity:0;transform:scale(1.12)}
+  #card .fin-video.reveal .fv-couple{animation:fvCoupleIn 2.1s cubic-bezier(.22,.6,.3,1) .8s both!important}
+  #card .fin-video .fv-vframe{transition:box-shadow 1s ease!important}
+  #card .fin-sign,#card .fin-sigs{transition:opacity .95s ease,transform .95s ease!important}
+  #card.tw-arm .fin-sign,#card.tw-arm .fin-sigs{opacity:0;transform:translateY(8px)}
+  #card.tw-done .fin-sign,#card.tw-done .fin-sigs{opacity:1;transform:none}
+  #card .tw-caret{animation:twBlink .82s steps(1,end) infinite!important}
+  #card.tw-done .fin-sig-img img{animation:sigGlow 2.2s ease-out both!important}
+  #card .fv-voice.urge{animation:voiceUrge 1.15s ease-in-out infinite!important}
+}
 </style>
 </head>
 <body>
@@ -1318,9 +1341,10 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
       </div>
       <p class="fv-cap">해 뜨는 아침, 누아가 콕 건네는 인사 · 20초</p>
       <div class="fv-ctrl">
+        <button type="button" class="fv-voice" id="voicePlay" aria-pressed="false">▶ 인사·목소리 듣기</button>
         <button type="button" class="fv-sound js-nua-sound" data-on="🔊 소리 켜기" data-off="🔇 음소거" aria-pressed="false">🔊 소리 켜기</button>
-        <!-- 희진 님 음성 슬롯 — 이 태그에 src="assets/heejin-voice.mp3" 한 줄만 넣으면 타이핑이 끝난 직후 자동 재생됩니다 -->
-        <audio id="heejinVoice" preload="auto"></audio>
+        <!-- 희진 님 1번 음성 — 타이핑이 끝난 직후 자동 재생(BGM 덕킹), 자동 재생이 막히면 ▶ 인사·목소리 듣기 버튼으로 -->
+        <audio id="heejinVoice" preload="auto" src="assets/heejin-voice.mp3?v=9"></audio>
       </div>
     </div>
     <div class="fin-btns">
@@ -1365,7 +1389,7 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
 </div>
 
 <div class="toast" id="toast">링크가 복사됐습니다</div>
-<audio id="bgm" src="bgm.mp3?v=2" preload="auto" loop></audio>
+<audio id="bgm" src="bgm.mp3?v=9" preload="auto" loop></audio>
 
 <script>
 const DATA = {"photos":[{"s":"photos/01.jpg?v=7","w":765,"h":1200,"d":1,"ds":"2026. 01. 01","t":"","c":"「2026 요이땅」, 새해의 문을 열며"},{"s":"photos/02.jpg?v=7","w":675,"h":1200,"d":4,"ds":"2026. 01. 04","t":"","c":"하트 속 하늘, 산타 목도리 두 아이"},{"s":"photos/03.jpg?v=7","w":1200,"h":554,"d":8,"ds":"2026. 01. 08","t":"","c":"창구에서 만난 오늘의 얼굴"},{"s":"photos/04.jpg?v=7","w":1200,"h":1078,"d":11,"ds":"2026. 01. 11","t":"","c":"하트 풍선 아래 생일 파티"},{"s":"photos/05.jpg?v=7","w":554,"h":1200,"d":15,"ds":"2026. 01. 15","t":"","c":"「BETTER ME」 거울 앞에서"},{"s":"photos/06.jpg?v=7","w":900,"h":1200,"d":18,"ds":"2026. 01. 18","t":"","c":"교복 입은 우진이와 브이"},{"s":"photos/07.jpg?v=7","w":554,"h":1200,"d":22,"ds":"2026. 01. 22","t":"","c":"「AMUSING」 분홍 거울 속 우리"},{"s":"photos/08.jpg?v=7","w":675,"h":1200,"d":25,"ds":"2026. 01. 25","t":"","c":"굿모닝펫 데스크, 마스코트와 함께"},{"s":"photos/09.jpg?v=7","w":900,"h":1200,"d":29,"ds":"2026. 01. 29","t":"","c":"한옥 처마 아래, 나란히 한 장"},{"s":"photos/10.jpg?v=7","w":1200,"h":900,"d":32,"ds":"2026. 02. 01","t":"","c":"카페에서, 둘러앉은 우리"},{"s":"photos/11.jpg?v=7","w":1200,"h":800,"d":36,"ds":"2026. 02. 05","t":"","c":"들판에 하얀 천을 날리며"},{"s":"photos/12.jpg?v=7","w":800,"h":1200,"d":39,"ds":"2026. 02. 08","t":"","c":"가족사진 — 우리 가족, 한 장"},{"s":"photos/13.jpg?v=7","w":1200,"h":800,"d":43,"ds":"2026. 02. 12","t":"","c":"꽃다발 들고, 손잡고 걷던 길"},{"s":"photos/14.jpg?v=7","w":900,"h":1200,"d":46,"ds":"2026. 02. 15","t":"","c":"「Noble」, 발 담그고 손하트"},{"s":"photos/15.jpg?v=7","w":716,"h":1000,"d":50,"ds":"2026. 02. 19","t":"","c":"슈퍼히어로 아빠, 생일을 축하해"},{"s":"photos/16.jpg?v=7","w":900,"h":1200,"d":53,"ds":"2026. 02. 22","t":"","c":"「Happy HEEJIN Day」"},{"s":"photos/17.jpg?v=7","w":1200,"h":1108,"d":56,"ds":"2026. 02. 25","t":"","c":"하트 풍선과 꽃다발, 축하의 날"},{"s":"photos/18.jpg?v=7","w":554,"h":1200,"d":60,"ds":"2026. 03. 01","t":"","c":"흰 가운 입은 원장님의 하루"},{"s":"photos/19.jpg?v=7","w":1200,"h":900,"d":63,"ds":"2026. 03. 04","t":"","c":"수술실에서, 집도하는 원장님"},{"s":"photos/20.jpg?v=7","w":1200,"h":800,"d":67,"ds":"2026. 03. 08","t":"","c":"철길 위에서, 교복 입고 한 장"},{"s":"photos/21.jpg?v=7","w":1200,"h":900,"d":70,"ds":"2026. 03. 11","t":"","c":"일식당에서, 한 상 가득"},{"s":"photos/22.jpg?v=7","w":554,"h":1200,"d":74,"ds":"2026. 03. 15","t":"","c":"커다란 고양이 앞에서, 셋이서"},{"s":"photos/23.jpg?v=7","w":994,"h":1200,"d":77,"ds":"2026. 03. 18","t":"","c":"어둠 속, 서로에게 기댄 초상"},{"s":"photos/24.jpg?v=7","w":1200,"h":900,"d":81,"ds":"2026. 03. 22","t":"","c":"International Exchange Program — 세계의 수의사들과"},{"s":"photos/25.jpg?v=7","w":800,"h":1200,"d":84,"ds":"2026. 03. 25","t":"","c":"붉은 장미 한 송이, 스튜디오에서"},{"s":"photos/26.jpg?v=7","w":750,"h":1200,"d":88,"ds":"2026. 03. 29","t":"","c":"가족사진 — 검은 배경 앞, 우리 넷과 두 강아지"},{"s":"photos/27.jpg?v=7","w":800,"h":1200,"d":91,"ds":"2026. 04. 01","t":"","c":"흑백 속, 빛나는 미소"},{"s":"photos/28.jpg?v=7","w":1200,"h":675,"d":95,"ds":"2026. 04. 05","t":"","c":"카메라 앞에서도 우리답게"},{"s":"photos/29.jpg?v=7","w":900,"h":1200,"d":98,"ds":"2026. 04. 08","t":"","c":"네이비 수트와 블랙 드레스"},{"s":"photos/30.jpg?v=7","w":900,"h":1200,"d":102,"ds":"2026. 04. 12","t":"","c":"족욕 데이트, 손하트"},{"s":"photos/31.jpg?v=7","w":642,"h":1200,"d":105,"ds":"2026. 04. 15","t":"","c":"둥근 조명 아래, 싱잉볼 명상"},{"s":"photos/32.jpg?v=7","w":1200,"h":900,"d":108,"ds":"2026. 04. 18","t":"2026. 11 · 오픈 수술실","c":"오픈 수술실 앞, 등신대와 한 장"},{"s":"photos/33.jpg?v=7","w":1200,"h":900,"d":112,"ds":"2026. 04. 22","t":"","c":"왕관 쓰고, 생일 케이크"},{"s":"photos/34.jpg?v=7","w":554,"h":1200,"d":115,"ds":"2026. 04. 25","t":"","c":"같은 자리, 손잡고 한 장"},{"s":"photos/35.jpg?v=7","w":1200,"h":900,"d":119,"ds":"2026. 04. 29","t":"","c":"개원 20주년, 빨간 리본을 풀며"},{"s":"photos/36.jpg?v=7","w":551,"h":1200,"d":122,"ds":"2026. 05. 02","t":"","c":"한복 입은 어머님과 딸"},{"s":"photos/37.jpg?v=7","w":1280,"h":854,"d":126,"ds":"2026. 05. 06","t":"","c":"빛망울 배경, 흑백 속 모녀"},{"s":"photos/38.jpg?v=7","w":1200,"h":895,"d":129,"ds":"2026. 05. 09","t":"","c":"「1인병원 우수사례」 앞에서"},{"s":"photos/39.jpg?v=7","w":554,"h":1200,"d":133,"ds":"2026. 05. 13","t":"","c":"동네 언덕, 두 아이와 산책"},{"s":"photos/40.jpg?v=7","w":900,"h":1200,"d":136,"ds":"2026. 05. 16","t":"","c":"「시간은 흐르는 것이 아니라 내가 만드는 것이다」 — 소나무 앞, 우진이와"},{"s":"photos/41.jpg?v=7","w":1200,"h":900,"d":140,"ds":"2026. 05. 20","t":"2026. 06. 24 · 건국대 경영학 세미나","c":"건국대 경영학 세미나 — 「오늘이 소중합니다」"},{"s":"photos/42.jpg?v=7","w":1200,"h":900,"d":143,"ds":"2026. 05. 23","t":"2026. 06. 24","c":"감사패를 받습니다"},{"s":"photos/43.jpg?v=7","w":900,"h":1200,"d":147,"ds":"2026. 05. 27","t":"2026. 06. 24","c":"강연장에 띄운 원장님의 하루"},{"s":"photos/44.jpg?v=7","w":1200,"h":900,"d":150,"ds":"2026. 05. 30","t":"2026. 06. 24","c":"「장봉환 원장 · 진심경영 유희진 부원장」"},{"s":"photos/45.jpg?v=7","w":801,"h":1200,"d":154,"ds":"2026. 06. 03","t":"","c":"가족사진 — 하얀 스튜디오, 뽀뽀 한 장"},{"s":"photos/46.jpg?v=7","w":984,"h":1200,"d":157,"ds":"2026. 06. 06","t":"","c":"흰 가운, 원장님의 프로필"},{"s":"photos/47.jpg?v=7","w":508,"h":1200,"d":160,"ds":"2026. 06. 09","t":"후쿠오카","c":"후쿠오카 타워 전망대에서"},{"s":"photos/48.jpg?v=7","w":716,"h":1200,"d":164,"ds":"2026. 06. 13","t":"후쿠오카","c":"유카타 입고, 바다 앞에서"},{"s":"photos/49.jpg?v=7","w":1200,"h":675,"d":167,"ds":"2026. 06. 16","t":"후쿠오카","c":"붉은 토리이 앞, 가족 넷"},{"s":"photos/50.jpg?v=7","w":900,"h":1200,"d":171,"ds":"2026. 06. 20","t":"","c":"푸른 숲길 가족 나들이"},{"s":"photos/51.jpg?v=7","w":1280,"h":961,"d":174,"ds":"2026. 06. 23","t":"사세보","c":"사세보 「LOVE」 앞, 우리 넷"},{"s":"photos/52.jpg?v=7","w":1200,"h":900,"d":178,"ds":"2026. 06. 27","t":"2026. 05","c":"딸과, 봄날의 셀카"},{"s":"photos/53.jpg?v=7","w":554,"h":1200,"d":181,"ds":"2026. 06. 30","t":"2026. 07 · 공항","c":"「Welcome to Korea, Tum!」 — 공항 입국장에서"},{"s":"photos/54.jpg?v=7","w":1200,"h":900,"d":185,"ds":"2026. 07. 04","t":"","c":"「굿모닝펫을 소개합니다」 강연 무대"},{"s":"photos/55.jpg?v=7","w":516,"h":1200,"d":188,"ds":"2026. 07. 07","t":"후쿠오카","c":"후쿠오카 타워에서"},{"s":"photos/56.jpg?v=7","w":554,"h":1200,"d":192,"ds":"2026. 07. 11","t":"","c":"난간 위 비둘기와, 한 줌 마음"},{"s":"photos/57.jpg?v=7","w":1200,"h":900,"d":195,"ds":"2026. 07. 14","t":"","c":"두산베어스 유니폼 입고, 한 상"},{"s":"photos/58.jpg?v=7","w":554,"h":1200,"d":199,"ds":"2026. 07. 18","t":"","c":"샹들리에 아래, 우리 두 사람"},{"s":"photos/59.jpg?v=7","w":1280,"h":853,"d":202,"ds":"2026. 07. 21","t":"","c":"대형 크루즈 앞, 마주 보는 두 사람"},{"s":"photos/60.jpg?v=7","w":900,"h":1200,"d":206,"ds":"2026. 07. 25","t":"상하이","c":"와이탄 거리, 걷는 걸음"},{"s":"photos/61.jpg?v=7","w":960,"h":1280,"d":209,"ds":"2026. 07. 28","t":"홍콩","c":"홍콩 택시 승강장 앞, 지훈 선생님과 함께"},{"s":"photos/62.jpg?v=7","w":800,"h":1200,"d":212,"ds":"2026. 07. 31","t":"","c":"ARA 총회식에서"},{"s":"photos/63.jpg?v=7","w":554,"h":1200,"d":216,"ds":"2026. 08. 04","t":"","c":"손 위의 비둘기, 곁의 하얀 강아지"},{"s":"photos/64.jpg?v=7","w":701,"h":1200,"d":219,"ds":"2026. 08. 07","t":"","c":"바다와 누아"},{"s":"photos/65.jpg?v=7","w":1200,"h":1200,"d":223,"ds":"2026. 08. 11","t":"2026. 08. 08 · 세계 고양이의 날","c":"세계 고양이의 날 — Catch Me 사료기부 챌린지"},{"s":"photos/66.jpg?v=7","w":1200,"h":674,"d":226,"ds":"2026. 08. 14","t":"","c":"3대가 모여, 셀카 한 장"},{"s":"photos/67.jpg?v=7","w":1200,"h":900,"d":230,"ds":"2026. 08. 18","t":"","c":"우진이와 엄지척"},{"s":"photos/68.jpg?v=7","w":900,"h":1200,"d":233,"ds":"2026. 08. 21","t":"","c":"밤 강변, 넷이서"},{"s":"photos/69.jpg?v=7","w":900,"h":1200,"d":237,"ds":"2026. 08. 25","t":"","c":"우진이와 길에서, 셀카 한 장"},{"s":"photos/70.jpg?v=7","w":1280,"h":960,"d":240,"ds":"2026. 08. 28","t":"","c":"차 안에서, 셋이서 손하트·브이"},{"s":"photos/71.jpg?v=7","w":900,"h":1200,"d":244,"ds":"2026. 09. 01","t":"2026. 08. 29 — 30 · BVC 부산","c":"BVC 2026 부산 — 감사패 전달"},{"s":"photos/72.jpg?v=7","w":1200,"h":900,"d":247,"ds":"2026. 09. 04","t":"","c":"「굿모닝펫을 소개합니다」 — 강연장의 한 장면"},{"s":"photos/73.jpg?v=7","w":554,"h":1200,"d":251,"ds":"2026. 09. 08","t":"","c":"병원 로비에서, 원장님과 귀빈"},{"s":"photos/74.jpg?v=7","w":1200,"h":554,"d":254,"ds":"2026. 09. 11","t":"","c":"개나리유치원 Presentation Day"},{"s":"photos/75.jpg?v=7","w":1010,"h":1200,"d":258,"ds":"2026. 09. 15","t":"2026. 11. 26 · 대한민국 반려동물 문화대상","c":"2026 대한민국 반려동물 문화대상 — 포토월"},{"s":"photos/76.jpg?v=7","w":900,"h":1200,"d":261,"ds":"2026. 09. 18","t":"2026. 12 · 제주","c":"동백꽃 앞에서"},{"s":"photos/77.jpg?v=7","w":900,"h":1200,"d":264,"ds":"2026. 09. 21","t":"2026. 11. 26","c":"수의사회 귀빈들과 함께"},{"s":"photos/78.jpg?v=7","w":900,"h":1200,"d":268,"ds":"2026. 09. 25","t":"2026. 12 · 제주","c":"협재리 표지석 앞, 손잡고"},{"s":"photos/79.jpg?v=7","w":554,"h":1200,"d":271,"ds":"2026. 09. 28","t":"2026. 11 · 수능","c":"수능 시험장 앞, 아빠와 아들"},{"s":"photos/80.jpg?v=7","w":920,"h":1200,"d":275,"ds":"2026. 10. 02","t":"2026. 11. 26","c":"포토월에서, 꽃다발 가득"},{"s":"photos/81.jpg?v=7","w":900,"h":1200,"d":278,"ds":"2026. 10. 05","t":"2026. 12 · 제주","c":"꽃으로 빚은 곰 앞에서"},{"s":"photos/82.jpg?v=7","w":860,"h":1200,"d":282,"ds":"2026. 10. 09","t":"2026. 11. 26","c":"무대 위 두 사람"},{"s":"photos/83.jpg?v=7","w":554,"h":1200,"d":285,"ds":"2026. 10. 12","t":"2026. 12 · 제주","c":"풍력발전기 앞, 두 팔 벌린 우리"},{"s":"photos/84.jpg?v=7","w":900,"h":1200,"d":289,"ds":"2026. 10. 16","t":"2026. 12 · 크리스마스","c":"같은 트리 앞, 서로 보며 웃음"},{"s":"photos/85.jpg?v=7","w":1200,"h":554,"d":292,"ds":"2026. 10. 19","t":"2026. 12 · 제주","c":"하얀 등대 앞에서"},{"s":"photos/86.jpg?v=7","w":1200,"h":1086,"d":296,"ds":"2026. 10. 23","t":"2026. 11. 26","c":"상장과 트로피, 영광의 순간"},{"s":"photos/87.jpg?v=7","w":554,"h":1200,"d":299,"ds":"2026. 10. 26","t":"2026. 12 · 제주","c":"하얀 등대 앞, 정면으로"},{"s":"photos/88.jpg?v=7","w":554,"h":1200,"d":303,"ds":"2026. 10. 30","t":"2026. 11. 26","c":"광화문 전광판 앞, 셋이서"},{"s":"photos/89.jpg?v=7","w":554,"h":1200,"d":306,"ds":"2026. 11. 02","t":"2026. 12 · 제주","c":"해안 길 표지판 앞, 부원장님"},{"s":"photos/90.jpg?v=7","w":554,"h":1200,"d":310,"ds":"2026. 11. 06","t":"2026. 11. 26","c":"온 가족이 함께한 시상식"},{"s":"photos/91.jpg?v=7","w":554,"h":1200,"d":313,"ds":"2026. 11. 09","t":"2026. 12 · 제주","c":"같은 자리, 원장님"},{"s":"photos/92.jpg?v=7","w":554,"h":1200,"d":316,"ds":"2026. 11. 12","t":"2026. 11. 26","c":"「더 빛날 것이기에」 앞에서"},{"s":"photos/93.jpg?v=7","w":900,"h":1200,"d":320,"ds":"2026. 11. 16","t":"2026. 12 · 제주","c":"등대와 풍차가 보이는 산책길, 손잡고"},{"s":"photos/94.jpg?v=7","w":900,"h":1200,"d":323,"ds":"2026. 11. 19","t":"2026. 12 · 공항","c":"공항에서, 출발 셀카"},{"s":"photos/95.jpg?v=7","w":554,"h":1200,"d":327,"ds":"2026. 11. 23","t":"2026. 12 · 공항","c":"공항을 걷는 원장님"},{"s":"photos/96.jpg?v=7","w":900,"h":1200,"d":330,"ds":"2026. 11. 26","t":"2026. 12 · 제주","c":"길고양이에게 간식을"},{"s":"photos/97.jpg?v=7","w":945,"h":976,"d":334,"ds":"2026. 11. 30","t":"2026. 12 · 크리스마스","c":"「서로. 마주 보기. 웃기」"},{"s":"photos/98.jpg?v=7","w":554,"h":1200,"d":337,"ds":"2026. 12. 03","t":"2026. 12 · 크리스마스","c":"「항상 바르게 살겠습니다」 — 크리스마스 손편지"},{"s":"photos/99.jpg?v=7","w":1200,"h":676,"d":341,"ds":"2026. 12. 07","t":"2026. 12 · 제주","c":"제주 AI 캠프 — 소파에 둘러앉아 만세"},{"s":"photos/100.jpg?v=7","w":1200,"h":676,"d":344,"ds":"2026. 12. 10","t":"2026. 12 · 제주","c":"제주 AI 캠프 — 스크린 속 강연"},{"s":"photos/101.jpg?v=7","w":554,"h":1200,"d":348,"ds":"2026. 12. 14","t":"2026. 12 · 제주","c":"제주 AI 캠프 — 노트북 너머, 다 함께"},{"s":"photos/102.jpg?v=7","w":900,"h":1200,"d":351,"ds":"2026. 12. 17","t":"2026. 12 · 제주","c":"창가에 마주 앉아"},{"s":"photos/103.jpg?v=7","w":480,"h":853,"d":355,"ds":"2026. 12. 21","t":"2026. 12. 22 — 25 · 제주","c":"ADIEU 2026 · JEJU"},{"s":"photos/104.jpg?v=7","w":812,"h":1200,"d":358,"ds":"2026. 12. 24","t":"2026. 12 · 제주","c":"바다를 담은 창 앞, 정면으로"},{"s":"photos/105.jpg?v=7","w":900,"h":1200,"d":362,"ds":"2026. 12. 28","t":"2026. 12. 22 — 25 · 제주","c":"바다가 담긴 창, 두 팔 벌린 우리"},{"s":"photos/107.jpg?v=7","w":1265,"h":881,"d":365,"ds":"2026","t":"길천사","c":"냥이집을 찾아온 아이"},{"s":"photos/108.jpg?v=7","w":1257,"h":1379,"d":365,"ds":"2026","t":"길천사","c":"조용히 챙겨 온 한 끼"},{"s":"photos/109.jpg?v=7","w":1109,"h":1416,"d":365,"ds":"2026","t":"길천사","c":"눈높이를 맞추고"},{"s":"photos/110.jpg?v=7","w":739,"h":1600,"d":365,"ds":"2026","t":"길천사","c":"바위 위, 또 한 그릇"},{"s":"photos/111.jpg?v=7","w":739,"h":1600,"d":365,"ds":"2026","t":"길천사","c":"봉지에서 꺼낸 마음"},{"s":"photos/112.jpg?v=7","w":739,"h":1600,"d":365,"ds":"2026","t":"길천사","c":"길가에서 인사한 아이"},{"s":"photos/113.jpg?v=7","w":739,"h":1600,"d":365,"ds":"2026","t":"길천사","c":"짜먹는 간식 한 줄기"},{"s":"photos/114.jpg?v=7","w":739,"h":1600,"d":365,"ds":"2026","t":"길천사","c":"길 따라 졸졸 따라오는 작은 발걸음"},{"s":"photos/106.jpg?v=7","w":1260,"h":1100,"d":365,"ds":"2026. 12. 31","t":"2027. 1. 1","c":"새해 첫날, 함께 웃는 우리 식구들"}]};
@@ -1838,17 +1862,27 @@ const SHARE_URL = "https://is.gd/hWfUaw";
     if(bgmMuted){ bgm.pause(); clearInterval(volT); }
     else { playBgm(); }
     paintBgm();
+    /* v9 — 음소거 토글은 인사 음성(#heejinVoice)에도 함께 걸린다: 끄면 멈추고, 다시 켜면 이어서 재생 */
+    const hv = document.getElementById("heejinVoice");
+    if(hv){
+      if(bgmMuted){
+        if(!hv.paused){ try{ hv.pause(); hv.dataset.resume = "1"; }catch(e){} }
+      } else if(hv.dataset.resume === "1"){
+        delete hv.dataset.resume;
+        try{ const pr = hv.play(); if(pr && pr.catch) pr.catch(()=>{}); }catch(e){}
+      }
+    }
   }
   document.querySelectorAll(".js-bgm").forEach(b => b.addEventListener("click", (e) => { e.stopPropagation(); toggleBgm(); }));
   bgm.addEventListener("error", () => { bgmFailed = true; document.querySelectorAll(".js-bgm").forEach(b => b.style.display = "none"); });
   paintBgm();
 
-  /* ---------- v8 — 해가 뜨고 타이핑하는 동안 배경음악을 잔잔하게 낮췄다가, 타이핑이 끝나면 부드럽게 되돌립니다 ---------- */
-  let bgmSavedVol = null, bgmQuiet = false;
-  function duckBgm(ms){
-    if(bgmQuiet || bgmMuted || bgmFailed || bgm.paused) return;
-    bgmQuiet = true; bgmSavedVol = bgm.volume;
-    fadeBgmTo(0.16, ms || 1400);
+  /* ---------- v9 — 해 뜨기·타이핑 동안 배경음악을 잔잔하게 낮추고, 희진 님 1번 음성 재생 중엔 더 낮췄다가, 음성이 끝나면 음악을 부드럽게 되돌립니다(스웰) ---------- */
+  let bgmSavedVol = null, bgmQuiet = false, voiceActive = false, voiceGuardT = null;
+  function duckBgm(ms, level){
+    if(bgmMuted || bgmFailed || bgm.paused) return;
+    if(!bgmQuiet){ bgmQuiet = true; bgmSavedVol = bgm.volume; }
+    fadeBgmTo(typeof level === "number" ? level : 0.16, ms || 1400);
   }
   function unduckBgm(){
     if(!bgmQuiet) return;
@@ -1857,8 +1891,14 @@ const SHARE_URL = "https://is.gd/hWfUaw";
     if(!bgmMuted && !bgmFailed){ fadeBgmTo(back, 2600); }
   }
   document.addEventListener("nua:reveal", () => duckBgm(1500));
-  document.addEventListener("nua:replay", () => duckBgm(1200));
-  document.addEventListener("nua:typing-done", unduckBgm);
+  document.addEventListener("nua:replay", () => { voiceActive = false; clearTimeout(voiceGuardT); duckBgm(1200); });
+  document.addEventListener("nua:typing-done", () => {
+    clearTimeout(voiceGuardT);
+    voiceGuardT = setTimeout(() => { if(!voiceActive) unduckBgm(); }, 1100);   /* 음성이 막혔거나 없으면 여기서 음악 재개 */
+  });
+  document.addEventListener("nua:voice-start", () => { voiceActive = true; clearTimeout(voiceGuardT); duckBgm(600, 0.09); });
+  document.addEventListener("nua:voice-end", () => { voiceActive = false; unduckBgm(); });
+  document.addEventListener("nua:voice-blocked", () => { voiceActive = false; unduckBgm(); });
 
   /* ---------- reveal on scroll ---------- */
   const cards = Array.from(document.querySelectorAll(".card"));
@@ -2012,10 +2052,11 @@ const SHARE_URL = "https://is.gd/hWfUaw";
 })();
 </script>
 <script>
-/* v8 — 큰 금빛 해가 산 능선 뒤에서 웅장하게 떠오르며, 그 해 가운데 황금 원형 액자에 두 분 컬러 부부 사진이 빛나며 나타납니다
+/* v9 — 큰 금빛 해가 산 능선 뒤에서 웅장하게 떠오르며, 그 해 가운데 황금 원형 액자에 두 분 컬러 부부 사진이 빛나며 나타납니다
    · 아래 '누아의 아침' 20초 영상(#nuaVideo)은 화면에 들어오면 무음 자동재생 · 🔊 소리 켜기 토글
-   · prefers-reduced-motion 이면 애니메이션 없이 완성 상태
-   · 순서: ① 해 뜨기(nua:reveal → nua:risen) → ② 타이핑 → ③ 타이핑 끝(nua:typing-done) 직후 희진 님 음성(#heejinVoice) 자동 재생 */
+   · 갤럭시 '애니메이션 줄이기'(prefers-reduced-motion)에서도 이 인사 시퀀스는 해 뜨기 → 타이핑 → 타자 소리 → 1번 음성 → 음악 스웰까지 항상 끝까지 재생
+   · 순서: ① 해 뜨기(nua:reveal → nua:risen) → ② 타이핑 → ③ 타이핑 끝(nua:typing-done) 직후 희진 님 1번 음성(#heejinVoice) 자동 재생(BGM 덕킹) → ④ 음성 끝(nua:voice-end) → 음악 스웰 재개
+   · 자동 재생이 막히면 눈에 띄는 '▶ 인사·목소리 듣기' 버튼(#voicePlay)으로 바로 듣기 · 음소거 토글(.js-bgm)과 연동 */
 (function(){
   "use strict";
   var scene = document.getElementById("nuaScene");
@@ -2024,9 +2065,11 @@ const SHARE_URL = "https://is.gd/hWfUaw";
   var vid = document.getElementById("nuaVideo");
   var v = document.querySelector(".js-nua"), b = document.querySelector(".js-nua-sound");
   var hv = document.getElementById("heejinVoice");
+  var vbtn = document.getElementById("voicePlay");
   var ON = (b && b.getAttribute("data-on")) || "🔊", OFF = (b && b.getAttribute("data-off")) || "🔇";
   var reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  var revealed = false, risen = false, io = null, riseT = null, vio = null, voiceTried = false, voiceBlocked = false, userPaused = false;
+  var revealed = false, risen = false, io = null, riseT = null, vio = null;
+  var voiceTried = false, voiceBlocked = false, voicePlaying = false, voicePending = false, userPaused = false;
 
   function fire(name){
     try{ document.dispatchEvent(new CustomEvent(name)); }
@@ -2036,6 +2079,7 @@ const SHARE_URL = "https://is.gd/hWfUaw";
     if(!hv) return false;
     return !!(hv.getAttribute("src") || hv.querySelector("source"));
   }
+  function voiceOn(){ return document.documentElement.getAttribute("data-bgm") !== "off"; }
   function paintSound(){
     if(!b || !v) return;
     var on = !v.muted;
@@ -2043,21 +2087,49 @@ const SHARE_URL = "https://is.gd/hWfUaw";
     b.classList.toggle("on", on);
     b.setAttribute("aria-pressed", on ? "true" : "false");
   }
-  /* 희진 님 음성 슬롯 — audio#heejinVoice 에 src 가 연결돼 있을 때만 동작 */
-  function playVoice(){
-    if(!hasVoice() || voiceTried) return;
-    voiceTried = true;
+  /* ▶ 인사·목소리 듣기 버튼 — 자동 재생이 막혔을 때 눈에 띄게(urge) + 재생 중 표시 */
+  function paintVoice(){
+    if(!vbtn) return;
+    if(!hasVoice()){ vbtn.hidden = true; return; }
+    vbtn.hidden = false;
+    vbtn.classList.toggle("playing", !!voicePlaying);
+    vbtn.classList.toggle("urge", !voicePlaying && !!voiceBlocked);
+    vbtn.setAttribute("aria-pressed", voicePlaying ? "true" : "false");
+  }
+  function markVoiceStart(){
+    voicePlaying = true; voiceBlocked = false;
+    paintVoice();
+    fire("nua:voice-start");
+  }
+  function markVoiceBlocked(){
+    voicePlaying = false; voiceBlocked = true;
+    paintVoice();
+    fire("nua:voice-blocked");
+  }
+  /* 희진 님 1번 음성 — audio#heejinVoice / 타이핑이 끝난 직후 자동 재생, 막히면 폴백 버튼 */
+  function playVoice(force){
+    if(!hasVoice() || voicePlaying) return;
+    if(!force && voiceTried) return;
+    if(!force && !voiceOn()){ voicePending = true; return; }     /* 음소거 중이면 켤 때까지 대기 */
+    voiceTried = true; voicePending = false;
     try{
       hv.muted = false; hv.volume = 1;
       try{ hv.currentTime = 0; }catch(e){}
       var p = hv.play();
-      if(p && p.catch) p.catch(function(){ voiceBlocked = true; });
-    }catch(e){ voiceBlocked = true; }
+      if(p && p.then){
+        p.then(function(){ markVoiceStart(); }).catch(function(){ markVoiceBlocked(); });
+      } else { markVoiceStart(); }
+    }catch(e){ markVoiceBlocked(); }
   }
   function retryVoice(){
-    if(!hasVoice() || !voiceBlocked) return;
-    voiceBlocked = false;
-    try{ var p = hv.play(); if(p && p.catch) p.catch(function(){ voiceBlocked = true; }); }catch(e){ voiceBlocked = true; }
+    if(!hasVoice() || !voiceBlocked || voicePlaying || !voiceOn()) return;
+    try{
+      hv.muted = false; hv.volume = 1;
+      var p = hv.play();
+      if(p && p.then){
+        p.then(function(){ markVoiceStart(); }).catch(function(){ voiceBlocked = true; paintVoice(); });
+      } else { markVoiceStart(); }
+    }catch(e){ voiceBlocked = true; paintVoice(); }
   }
   /* ① 해 뜨기 */
   function markRisen(){
@@ -2072,11 +2144,6 @@ const SHARE_URL = "https://is.gd/hWfUaw";
     scene.classList.add("reveal");
     if(io){ io.disconnect(); io = null; }
     fire("nua:reveal");                 /* 배경음악을 잠시 잔잔하게 낮춤 */
-    if(reduced){                        /* 정적 완성 상태 — 상승 애니메이션 없음 */
-      markRisen();
-      setTimeout(playVoice, 500);
-      return;
-    }
     if(riseT) clearTimeout(riseT);
     riseT = setTimeout(markRisen, 3600);        /* animationend 미도착 대비 */
   }
@@ -2126,18 +2193,55 @@ const SHARE_URL = "https://is.gd/hWfUaw";
     });
     v.addEventListener("volumechange", paintSound);
   }
+  /* ▶ 인사·목소리 듣기 — 자동 재생이 막혀도 이 버튼으로 언제든 처음부터 재생 */
+  if(vbtn){
+    vbtn.addEventListener("click", function(e){
+      e.stopPropagation();
+      if(!hasVoice()) return;
+      voiceTried = false; voiceBlocked = false; voicePending = false; voicePlaying = false;
+      paintVoice();
+      try{ hv.pause(); hv.currentTime = 0; }catch(e2){}
+      playVoice(true);
+    });
+  }
+  if(hv){
+    hv.addEventListener("ended", function(){
+      voicePlaying = false; paintVoice();
+      fire("nua:voice-end");            /* 음성이 끝나면 배경음악 스웰 재개 */
+    });
+  }
+  /* 🔇 음악 음소거를 켜면 음성도 멈추고, 끄면 이어서 / 대기 중이던 음성을 재생 */
+  if(window.MutationObserver){
+    new MutationObserver(function(){
+      if(voiceOn()){
+        if(voicePending){ voicePending = false; voiceTried = false; playVoice(true); }
+      } else if(hv && !hv.paused){
+        try{ hv.pause(); hv.currentTime = 0; }catch(e){}
+        voicePlaying = false; paintVoice();
+      }
+    }).observe(document.documentElement, {attributes:true, attributeFilter:["data-bgm"]});
+  }
   /* ② 타이핑이 끝난 직후 → ③ 희진 님 음성 */
   document.addEventListener("nua:typing-done", function(){ playVoice(); });
-  /* ↺ 인사 다시 보기 — 음성도 처음부터 다시 */
+  /* ↺ 인사 다시 보기 — 해 뜨기·음성을 처음부터 다시 (타이핑은 nua:risen 뒤에 다시 시작) */
   document.addEventListener("nua:replay", function(){
-    voiceTried = false; voiceBlocked = false;
+    voiceTried = false; voiceBlocked = false; voicePending = false; voicePlaying = false;
+    paintVoice();
     if(hv){ try{ hv.pause(); hv.currentTime = 0; }catch(e){} }
+    if(riseT){ clearTimeout(riseT); riseT = null; }
+    if(io){ io.disconnect(); io = null; }
+    scene.classList.remove("reveal", "risen");
+    window.__nuaSunRisen = false;
+    revealed = false; risen = false;
+    void scene.offsetWidth;             /* 리플로우 강제 → 해 뜨기 애니메이션 처음부터 재시작 */
+    requestAnimationFrame(function(){ reveal(); });
   });
   /* 자동 재생이 막히면 첫 터치·클릭에 다시 시도 */
   ["pointerdown","touchstart","keydown","click"].forEach(function(ev){
     document.addEventListener(ev, retryVoice, {passive:true});
   });
   paintSound();
+  paintVoice();
 
   /* 스크롤 진입 감지 — 해 뜨기 시작 */
   if("IntersectionObserver" in window){
@@ -2166,9 +2270,10 @@ const SHARE_URL = "https://is.gd/hWfUaw";
 })();
 </script>
 <script>
-/* v8 — #card 마지막 편지 전체(영준 학생 이야기 → 다짐 → 기원 → 새해 인사)를 글자소(grapheme) 단위로 느리게 타이핑
-        + CC0 실제 아날로그 타자기 녹음(assets/typewriter-keys.wav) 키 타격음
-   · 해가 뜬 뒤(nua:risen) 시작 · 타이핑이 끝나면(tw-done) 서명·친필 사인 페이드인 + 희진 님 음성 슬롯(nua:typing-done) */
+/* v9 — #card 마지막 편지 전체(영준 학생 이야기 → 다짐 → 기원 → 새해 인사)를 글자소(grapheme) 단위로 느리게 타이핑
+        + CC0 실제 아날로그 타자기 녹음(assets/typewriter-keys.wav?v=9) 키 타격음
+   · 해가 뜬 뒤(nua:risen) 시작 · 타이핑이 끝나면(tw-done) 서명·친필 사인 페이드인 → 희진 님 1번 음성(nua:typing-done → #heejinVoice, BGM 덕킹) → 음성 끝나면 음악 스웰 재개
+   · 갤럭시 '애니메이션 줄이기'(prefers-reduced-motion)에서도 타이핑·타자 소리·음성을 건너뛰지 않고 끝까지 재생 */
 (function(){
   "use strict";
   var card = document.getElementById("card");
@@ -2203,11 +2308,11 @@ const SHARE_URL = "https://is.gd/hWfUaw";
     if(/[^\x00-\x7F]/.test(parts.join(""))) nonAscii = true;
     blocks.push({ el: el, parts: parts, lines: parts.map(splitGraphemes), len: 0, start: 0, filled: false, empty: false });
   });
-  /* 글자소 단위로 안전하게 못 쪼개는 구형 브라우저와 prefers-reduced-motion 은 즉시 완성 상태 */
-  if(reduced || (!canSeg && nonAscii)){
+  /* 글자소 단위로 안전하게 못 쪼개는 구형 브라우저만 즉시 완성 상태 — prefers-reduced-motion 에서도 타이핑은 그대로 재생 */
+  if(!canSeg && nonAscii){
     card.classList.add("tw-done");
     if(replayBtn) replayBtn.style.display = "none";
-    if(!reduced) fire("nua:typing-done");
+    fire("nua:typing-done");
     return;
   }
   var total = 0;
@@ -2228,7 +2333,7 @@ const SHARE_URL = "https://is.gd/hWfUaw";
 
   function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
   var CARET = '<span class="tw-caret" aria-hidden="true"></span>';
-  var outEls = [], minHs = [], shown = 0, phase = "idle", timer = null;
+  var outEls = [], minHs = [], shown = 0, phase = "idle", timer = null, replayT = null;
 
   function buildBlock(bi, n){
     var bk = blocks[bi], out = "", cnt = 0, placed = false;
@@ -2290,7 +2395,7 @@ const SHARE_URL = "https://is.gd/hWfUaw";
     var img = card.querySelector(".fin-sig-img img");
     var src = img ? (img.getAttribute("src") || "") : "";
     var i = src.lastIndexOf("/");
-    return (i >= 0 ? src.slice(0, i + 1) : "assets/") + "typewriter-keys.wav";
+    return (i >= 0 ? src.slice(0, i + 1) : "assets/") + "typewriter-keys.wav?v=9";
   }
   function loadKeys(){
     if(keyLoading || keyBuf || !actx) return;
@@ -2380,7 +2485,7 @@ const SHARE_URL = "https://is.gd/hWfUaw";
     shown = 0;
     phase = "done";
     card.classList.add("tw-done");
-    fire("nua:typing-done");            /* 타이핑이 끝난 직후 희진 님 음성 슬롯 + 배경음악 재개 */
+    fire("nua:typing-done");            /* 타이핑이 끝난 직후 희진 님 1번 음성 재생(BGM 덕킹) → 음성 끝나면 음악 스웰 재개 */
   }
   function idle(){
     if(timer){ clearTimeout(timer); timer = null; }
@@ -2397,23 +2502,30 @@ const SHARE_URL = "https://is.gd/hWfUaw";
   if(document.fonts && document.fonts.ready && document.fonts.ready.then){
     document.fonts.ready.then(function(){ if(phase === "idle"){ idle(); } });
   }
-  /* 해가 뜬 다음에 타이핑: nua:risen 이후에만 시작 */
+  /* 해가 뜬 다음에 타이핑: 처음에도, ↺ 인사 다시 보기 뒤에도 nua:risen 이 오면 시작 */
+  document.addEventListener("nua:risen", function(){
+    if(phase === "idle"){ begin(); }
+  });
   if(!document.getElementById("nuaScene") || window.__nuaSunRisen){
     begin();
-  } else {
-    document.addEventListener("nua:risen", function onRisen(){
-      document.removeEventListener("nua:risen", onRisen);
-      if(phase === "idle"){ begin(); }
-    });
   }
   if(replayBtn){
     replayBtn.addEventListener("click", function(){
       unlockAudio();
       if(timer){ clearTimeout(timer); timer = null; }
+      if(replayT){ clearTimeout(replayT); replayT = null; }
       phase = "idle";
       card.classList.remove("tw-done");
-      fire("nua:replay");
-      begin();
+      idle();                                   /* 원문 높이 재측정 + 빈 상태로 되감기 */
+      var scene = document.getElementById("nuaScene");
+      fire("nua:replay");                       /* 해 뜨기 애니메이션을 처음부터 다시 시작 */
+      if(scene){
+        try{ scene.scrollIntoView({behavior: reduced ? "auto" : "smooth", block: "center"}); }
+        catch(e){ try{ scene.scrollIntoView(); }catch(e2){} }
+        replayT = setTimeout(function(){ if(phase === "idle"){ begin(); } }, 5200);   /* 애니메이션 미도착 대비 */
+      } else {
+        begin();
+      }
     });
   }
 })();
