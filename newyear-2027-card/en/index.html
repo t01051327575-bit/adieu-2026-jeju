@@ -1872,6 +1872,8 @@ const SHARE_URL = "https://is.gd/rITfae";
         try{ const pr = hv.play(); if(pr && pr.catch) pr.catch(()=>{}); }catch(e){}
       }
     }
+    /* 음소거를 풀 때 아직 인사 음성이 재생 중이면 음악은 음성이 끝날 때까지 잔잔하게(덕킹) 유지 */
+    if(!bgmMuted && bgmQuiet && typeof voiceActive !== "undefined" && voiceActive){ fadeBgmTo(0.09, 400); }
   }
   document.querySelectorAll(".js-bgm").forEach(b => b.addEventListener("click", (e) => { e.stopPropagation(); toggleBgm(); }));
   bgm.addEventListener("error", () => { bgmFailed = true; document.querySelectorAll(".js-bgm").forEach(b => b.style.display = "none"); });
@@ -2208,6 +2210,12 @@ const SHARE_URL = "https://is.gd/rITfae";
     hv.addEventListener("ended", function(){
       voicePlaying = false; paintVoice();
       fire("nua:voice-end");            /* 음성이 끝나면 배경음악 스웰 재개 */
+    });
+    hv.addEventListener("playing", function(){
+      if(!voicePlaying){ voicePlaying = true; voiceBlocked = false; paintVoice(); }
+    });
+    hv.addEventListener("pause", function(){
+      if(!hv.ended && voicePlaying){ voicePlaying = false; paintVoice(); }
     });
   }
   /* 🔇 음악 음소거를 켜면 음성도 멈추고, 끄면 이어서 / 대기 중이던 음성을 재생 */
