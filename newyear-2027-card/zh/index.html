@@ -1935,7 +1935,7 @@ const SHARE_URL = "https://is.gd/YBXbH4";
   function setH(){ if(minH > 0) el.style.minHeight = minH + "px"; }
   function measure(){
     el.innerHTML = originalHTML; el.style.minHeight = "";
-    var h = el.offsetHeight; if(h > minH) minH = h;
+    var h = el.offsetHeight; if(h > 0) minH = h;
   }
 
   /* ---- 소리: Web Audio 합성 타자기 — 아주 짧고 부드러운 저중음 틱/탭 (로우패스 1.2~1.8kHz · gain 0.04~0.08 · 고주파·삐 소리 없음) ---- */
@@ -2039,18 +2039,38 @@ const SHARE_URL = "https://is.gd/YBXbH4";
     io = new IntersectionObserver(function(ents){
       for(var i=0;i<ents.length;i++){
         var e = ents[i];
-        if(e.isIntersecting && e.intersectionRatio >= 0.45 && phase === "idle"){
+        var came = e.isIntersecting && e.intersectionRatio >= 0.2;   /* 화면에 들어옴 */
+        var passed = e.boundingClientRect.bottom <= 0;               /* 빠르게 지나쳐 이미 위로 지나감 */
+        if((came || passed) && phase === "idle"){
           if(io){ io.disconnect(); io = null; }
           begin();
           return;
         }
       }
-    }, {threshold:[0, 0.45, 0.8]});
+    }, {threshold:[0, 0.2, 0.5, 0.8]});
     io.observe(el);
   }
+  /* IntersectionObserver 는 '안 보임 → 안 보임'으로 빠르게 건너뛴 경우를 놓치므로 스크롤 검사로 보완 */
+  var sTick = false;
+  function scrollCheck(){
+    if(sTick || phase !== "idle") return;
+    sTick = true;
+    requestAnimationFrame(function(){
+      sTick = false;
+      if(phase !== "idle") return;
+      var r = el.getBoundingClientRect();
+      if(r.top < (window.innerHeight || 0) * 0.82){
+        if(io){ io.disconnect(); io = null; }
+        begin();
+      }
+    });
+  }
+  window.addEventListener("scroll", scrollCheck, {passive:true});
+  window.addEventListener("resize", scrollCheck);
 
   idle();
   watch();
+  scrollCheck();
   if(document.fonts && document.fonts.ready && document.fonts.ready.then){
     document.fonts.ready.then(function(){ if(phase === "idle"){ idle(); } });
   }
