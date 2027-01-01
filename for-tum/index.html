@@ -86,6 +86,7 @@ html[lang=en] h1.title{font-family:var(--serif-en);font-weight:800;font-size:cla
 .sub{font:600 clamp(18px,4.8vw,21px)/1.4 var(--serif-th);color:var(--ink);margin:10px 0 0}
 html[lang=en] .sub{font-family:var(--serif-en);font-weight:600;font-size:clamp(19px,4.8vw,22px)}
 .family{font:600 12.5px/1.5 var(--serif-en);letter-spacing:.2em;color:var(--gold);margin:12px 0 0;padding-left:.2em}
+html[lang=th] .family{font-family:var(--serif-th);letter-spacing:.14em;font-weight:600}
 
 /* ── video card ──────────────────────────────────── */
 .stage{margin:24px auto 0;width:min(100%,352px)}
@@ -135,6 +136,7 @@ html[lang="en"] .th-only{display:none}
 /* ── footer ──────────────────────────────────────── */
 footer{position:relative;text-align:center;padding:30px 0 6px}
 .forever{font:600 12px/1.75 var(--serif-en);letter-spacing:.22em;color:var(--gold);margin:0;padding-left:.22em}
+html[lang=th] .forever{font-family:var(--serif-th);letter-spacing:.14em;font-weight:600}
 .copybtn{margin-top:16px;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;
   border:1.5px solid var(--maroon);background:var(--maroon);color:#fff6e6;font:600 16px/1 var(--sans);cursor:pointer;
   box-shadow:0 10px 22px rgba(140,30,30,.24)}
@@ -163,7 +165,7 @@ footer{position:relative;text-align:center;padding:30px 0 6px}
     <p class="kicker">HAPPY NEW YEAR 2027</p>
     <h1 class="title" id="ttl" data-th="สวัสดีปีใหม่ 2027" data-en="Happy New Year 2027">สวัสดีปีใหม่ 2027</h1>
     <p class="sub" data-th="ถึงตั้ม · 2012 → 2026" data-en="For Tum · 2012 → 2026">ถึงตั้ม · 2012 → 2026</p>
-    <p class="family">Forever Family · Korea &amp; Thailand</p>
+    <p class="family" data-th="Forever Family · เกาหลี &amp; ไทย" data-en="Forever Family · Korea &amp; Thailand">Forever Family · เกาหลี &amp; ไทย</p>
 
     <div class="stage">
       <div class="player" id="player">
@@ -202,7 +204,7 @@ footer{position:relative;text-align:center;padding:30px 0 6px}
   </section>
 
   <footer>
-    <p class="forever">FOREVER FAMILY<br>KOREA &amp; THAILAND · 2027</p>
+    <p class="forever" data-th="FOREVER FAMILY<br>เกาหลี &amp; ไทย · 2027" data-en="FOREVER FAMILY<br>KOREA &amp; THAILAND · 2027">FOREVER FAMILY<br>เกาหลี &amp; ไทย · 2027</p>
     <button type="button" class="copybtn" id="copybtn">🔗 <span data-th="คัดลอกลิงก์" data-en="Copy link">คัดลอกลิงก์</span></button>
     <p id="copied" aria-live="polite"></p>
   </footer>
