@@ -200,9 +200,7 @@ a{color:inherit}
 .tw-caret{display:inline-block;width:.07em;height:.9em;margin-left:.06em;vertical-align:-.08em;border-radius:1px;background:#fff2e4;box-shadow:0 0 9px rgba(255,226,180,.7);animation:twBlink .82s steps(1,end) infinite}
 @keyframes twBlink{0%,52%{opacity:1}53%,100%{opacity:0}}
 #card.tw-done .fin-sig-img img{animation:sigGlow 2.2s ease-out both}
-#card.tw-done .fv-frame{animation:fvGlow 2.2s ease-out both}
 @keyframes sigGlow{0%{filter:drop-shadow(0 1px 2px rgba(0,0,0,.22)) brightness(1)}28%{filter:drop-shadow(0 0 15px rgba(255,224,170,.92)) brightness(1.28)}100%{filter:drop-shadow(0 0 7px rgba(249,216,166,.6)) brightness(1.08)}}
-@keyframes fvGlow{0%{box-shadow:0 10px 26px rgba(20,0,0,.32)}28%{box-shadow:0 0 0 2px rgba(249,216,166,.72),0 0 30px rgba(255,196,110,.6),0 10px 26px rgba(20,0,0,.32)}100%{box-shadow:0 0 0 1px rgba(249,216,166,.6),0 0 17px rgba(255,196,110,.32),0 10px 26px rgba(20,0,0,.32)}}
 .fin-btns{margin:14px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .btn-copy{border:0;border-radius:999px;background:linear-gradient(180deg,#a83232,#8f2525);color:#fff7ee;font:400 14px var(--rounded);letter-spacing:.04em;padding:11px 19px;box-shadow:0 8px 20px rgba(155,44,44,.28)}
 .btn-copy:active{transform:scale(.97)}
@@ -270,15 +268,31 @@ main{display:block}
 @keyframes greetDawn{0%{opacity:.45;transform:translateX(-50%) scale(.92)}100%{opacity:1;transform:translateX(-50%) scale(1.06)}}
 @keyframes greetSunRise{0%{opacity:.7;transform:translateY(26px)}100%{opacity:1;transform:translateY(0)}}
 @keyframes greetGlow{0%{opacity:.55}100%{opacity:1}}
-.fin-video{position:relative;z-index:1;margin:18px 0 0;padding:14px 0 0;border-top:1px solid rgba(241,196,189,.22)}
+/* v6 — 큰 금빛 해가 산 능선 뒤에서 스르르 떠오르고, 그 해 가운데 원형 프레임에 누아 20초 영상 */
+.fin-video{position:relative;z-index:1;margin:18px 0 0;padding:14px 0 2px;border-top:1px solid rgba(241,196,189,.22)}
 .fv-kicker{margin:0;font:400 10px var(--serif);letter-spacing:.28em;text-indent:.28em;color:rgba(249,216,166,.85)}
 .fv-h{margin:6px 0 0;font:400 clamp(15px,4vw,17px)/1.5 var(--serif);color:#fff2e4;letter-spacing:.03em}
-.fv-frame{margin:11px 0 0;padding:5px;border-radius:12px;background:linear-gradient(160deg,rgba(253,241,233,.16),rgba(249,216,166,.1));border:1px solid rgba(249,216,166,.4);box-shadow:0 10px 26px rgba(20,0,0,.32)}
-.fv-screen{position:relative;border-radius:8px;overflow:hidden;background:#1a0808;aspect-ratio:16/9}
-.fv-video{display:block;width:100%;height:100%;object-fit:cover;background:#f4ecdd}
-.fv-sound{position:absolute;right:8px;bottom:8px;z-index:2;display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:rgba(24,10,10,.68);color:#fff8ee;font:400 12px/1 var(--rounded);letter-spacing:.02em;padding:8px 12px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(0,0,0,.3);-webkit-tap-highlight-color:transparent}
-.fv-sound:active{transform:scale(.96)}
+.fv-stage{position:relative;margin:12px auto 0;width:100%;display:flex;justify-content:center;padding:0 0 36px;clip-path:inset(-170px -170px 0 -170px)}
+.fv-sun{position:relative;width:min(82vw,320px);aspect-ratio:1;border-radius:50%;z-index:1;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 38%,#fff6d8 0%,#ffe2a0 16%,#ffc46a 38%,#f8904c 62%,#dc4d36 86%,#b52f2c 100%);box-shadow:0 0 38px 8px rgba(255,176,96,.42),0 0 88px 26px rgba(255,120,70,.18),inset 0 0 26px rgba(255,244,214,.35);opacity:0;transform:translateY(100%) scale(.92)}
+.fv-sun::before{content:"";position:absolute;inset:-17%;border-radius:50%;z-index:-1;pointer-events:none;background:radial-gradient(circle,rgba(255,196,120,.46) 0%,rgba(255,150,80,.24) 42%,rgba(255,130,70,.08) 64%,rgba(255,130,70,0) 78%);opacity:0}
+.fv-vframe{position:relative;width:64%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#2a0a0a;z-index:1;box-shadow:0 0 0 3px rgba(255,244,222,.96),0 0 0 9px rgba(255,210,130,.22),0 12px 30px rgba(60,8,0,.45);transition:box-shadow .9s ease}
+.fv-video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 46%;background:#2a0a0a}
+.fv-ridge{position:absolute;left:-22px;right:-22px;bottom:0;width:calc(100% + 44px);height:82px;display:block;z-index:2;pointer-events:none}
+.fv-cap{position:relative;z-index:2;margin:12px 0 0;font:400 12.5px/1.6 var(--serif);letter-spacing:.05em;color:#fbe7c8;text-align:center;text-shadow:0 1px 8px rgba(58,8,6,.7)}
+.fv-ctrl{margin:12px 0 0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.fv-sound{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,226,176,.72);border-radius:999px;background:rgba(255,236,206,.14);color:#fff1d4;font:400 14px var(--rounded);letter-spacing:.02em;padding:11px 20px;box-shadow:0 6px 18px rgba(0,0,0,.25);-webkit-tap-highlight-color:transparent}
+.fv-sound:active{transform:scale(.97)}
 .fv-sound.on{background:rgba(255,247,232,.94);color:var(--burgundy);border-color:rgba(249,216,166,.8)}
+.fin-video.reveal .fv-sun{animation:fvSunRise 2.6s cubic-bezier(.33,.12,.28,1) both}
+.fin-video.reveal .fv-sun::before{animation:fvSunGlow 2.6s ease both}
+@keyframes fvSunRise{0%{opacity:0;transform:translateY(100%) scale(.92)}9%{opacity:1}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes fvSunGlow{0%{opacity:0}30%{opacity:.5}100%{opacity:1}}
+#card.tw-done .fv-vframe{box-shadow:0 0 0 3px rgba(255,247,230,1),0 0 0 10px rgba(255,214,140,.34),0 0 32px 9px rgba(255,190,110,.5),0 12px 30px rgba(60,8,0,.45)}
+.fin-video + .fin-bless{margin-top:16px}
+@media (prefers-reduced-motion:reduce){
+  .fin-video .fv-sun{opacity:1;transform:none;animation:none!important}
+  .fin-video .fv-sun::before{opacity:1;animation:none!important}
+}
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#1a365d;color:#fff8ee;font:400 13px var(--rounded);padding:11px 18px;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:120;white-space:nowrap}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
@@ -1176,6 +1190,30 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
     <p class="fin-thanks">เพราะมีทุกท่านคอยเป็นกำลังใจอยู่ข้าง ๆ<br>จึงขอขอบคุณจากใจจริง</p>
     <div class="fin-letter"><p class="fin-letter-lead">การ์ดใบสุดท้ายนี้เป็นจดหมายเขียนมือจากน้องยองจุน นักศึกษาที่มาฝึกงานที่คลินิกของเรา</p><p class="fin-letter-quote">“ผมจะใช้ชีวิตอย่างซื่อตรงเสมอครับ ขอบคุณครับ”</p><p class="fin-letter-vow">ทุกครั้งที่อ่านประโยคสั้น ๆ นี้ ใจก็กลับมาสดใสอีกครั้ง ในปี 2027 ดิฉันเองก็จะใช้ชีวิตอย่างซื่อตรง จริงใจ และเต็มที่เช่นกันค่ะ</p></div>
     <p class="fin-wish">ขอให้ปีใหม่นี้มีสุขภาพที่แข็งแรงและความสงบสุข</p>
+    <div class="fin-video" id="nuaScene">
+      <p class="fv-kicker">GOODMORNING PET · 20 วินาที</p>
+      <h3 class="fv-h">ต้อนรับเช้าวันปีใหม่ 2027 กับ Nua</h3>
+      <div class="fv-stage">
+        <div class="fv-sun" id="fvSun">
+          <div class="fv-vframe">
+            <video class="fv-video js-nua" src="../nua-morning-v4.mp4" poster="../nua-morning-v4-poster.jpg" width="1280" height="720" muted loop playsinline preload="metadata" aria-label="คำทักทายยามเช้าจาก Nua ในแสงอาทิตย์ — วิดีโอ 20 วินาที"></video>
+          </div>
+        </div>
+        <svg class="fv-ridge" viewBox="0 0 400 76" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+<defs><linearGradient id="fvrb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d3836"/><stop offset="1" stop-color="#5d0d10"/></linearGradient></defs>
+<path d="M0,34 L34,18 L64,26 L98,8 L130,22 L164,12 L198,24 L236,6 L268,20 L302,10 L336,24 L368,16 L400,28 L400,76 L0,76 Z" fill="#d9a79b"/>
+<path d="M0,46 L40,32 L76,40 L112,24 L146,38 L184,28 L220,42 L258,26 L294,40 L330,30 L366,42 L400,34 L400,76 L0,76 Z" fill="#b47c76"/>
+<path d="M0,58 C70,48 130,60 200,52 C270,44 330,58 400,50 L400,76 L0,76 Z" fill="#8d5551"/>
+<path d="M0,66 C80,60 150,68 230,63 C300,59 350,66 400,63 L400,76 L0,76 Z" fill="url(#fvrb)"/>
+</svg>
+      </div>
+      <p class="fv-cap">เช้าที่พระอาทิตย์ขึ้น Nua ฝากคำทักทาย · 20 วินาที</p>
+      <div class="fv-ctrl">
+        <button type="button" class="fv-sound js-nua-sound" data-on="🔊 เปิดเสียง" data-off="🔇 ปิดเสียง" aria-pressed="false">🔊 เปิดเสียง</button>
+        <!-- 희진 님 음성 슬롯 — 이 태그에 src="../assets/heejin-voice.mp3" 한 줄만 넣으면 타이핑이 끝난 직후 자동 재생됩니다 -->
+        <audio id="heejinVoice" preload="auto"></audio>
+      </div>
+    </div>
     <p class="fin-bless">ปีใหม่ 2027 ปีมะแม<br>สวัสดีปีใหม่</p>
     <p class="fin-sign">จาง บงฮวาน · ยู ฮีจิน</p>
     <div class="fin-sigs" role="img" aria-label="ลายเซ็นจริงของทั้งสองท่าน"><span class="fin-sig-img jang"><img src="../assets/sig-jang.png?v=1" width="508" height="220" alt="ลายเซ็นจริง จาง บงฮวาน" loading="lazy" decoding="async"></span><span class="fin-sig-img yoo"><img src="../assets/sig-yoo-name.png?v=1" width="314" height="146" alt="ลายเซ็นจริง ยู ฮีจิน" loading="lazy" decoding="async"></span></div>
@@ -1185,16 +1223,6 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
       <button class="btn-mini tw-replay" id="twReplay" type="button">↺ เล่นคำอวยพรอีกครั้ง</button>
     </div>
     <p class="fin-date">DAY 1 — DAY 365 · 2026. 01. 01 — 12. 31</p>
-    <div class="fin-video">
-      <p class="fv-kicker">GOODMORNING PET · 20 วินาที</p>
-      <h3 class="fv-h">ต้อนรับเช้าวันปีใหม่ 2027 กับ Nua</h3>
-      <div class="fv-frame">
-        <div class="fv-screen">
-          <video class="fv-video js-nua" src="../nua-morning-v4.mp4" poster="../nua-morning-v4-poster.jpg" width="1280" height="720" autoplay muted loop playsinline preload="metadata" aria-label="คำทักทายยามเช้าจาก Nua ในแสงอาทิตย์ — วิดีโอ 20 วินาที"></video>
-          <button type="button" class="fv-sound js-nua-sound" data-on="🔊 เปิดเสียง" data-off="🔇 ปิดเสียง" aria-pressed="false">🔊 เปิดเสียง</button>
-        </div>
-      </div>
-    </div>
   </div>
   <div class="fin-land"><svg viewBox="0 -24 400 244" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
 <defs>
@@ -1858,25 +1886,133 @@ const SHARE_URL = "https://is.gd/iIw1zL";
 })();
 </script>
 <script>
+/* v6 — 큰 금빛 해가 산 능선 뒤에서 떠오르며 그 안에 누아 20초 영상(원형) · 스크롤 진입(IntersectionObserver)에 상승
+   · prefers-reduced-motion 이면 애니메이션 없이 완성 상태
+   · 순서: ① 해 뜨기(nua:risen) → ② 타이핑 → ③ 타이핑 끝(nua:typing-done) 직후 희진 님 음성(#heejinVoice) 자동 재생 */
 (function(){
-  var v = document.querySelector(".js-nua"), b = document.querySelector(".js-nua-sound");
-  if(!v || !b) return;
-  var ON = b.getAttribute("data-on") || "🔊", OFF = b.getAttribute("data-off") || "🔇";
-  function paint(){
+  "use strict";
+  var scene = document.getElementById("nuaScene");
+  if(!scene) return;
+  var sun = document.getElementById("fvSun");
+  var v = scene.querySelector(".js-nua"), b = scene.querySelector(".js-nua-sound");
+  var hv = document.getElementById("heejinVoice");
+  var ON = (b && b.getAttribute("data-on")) || "🔊", OFF = (b && b.getAttribute("data-off")) || "🔇";
+  var reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var revealed = false, risen = false, io = null, riseT = null, videoT = null, voiceTried = false, voiceBlocked = false;
+
+  function fire(name){
+    try{ document.dispatchEvent(new CustomEvent(name)); }
+    catch(e){ try{ var ev = document.createEvent("Event"); ev.initEvent(name, true, true); document.dispatchEvent(ev); }catch(e2){} }
+  }
+  function hasVoice(){
+    if(!hv) return false;
+    return !!(hv.getAttribute("src") || hv.querySelector("source"));
+  }
+  function paintSound(){
+    if(!b || !v) return;
     var on = !v.muted;
     b.textContent = on ? OFF : ON;
     b.classList.toggle("on", on);
     b.setAttribute("aria-pressed", on ? "true" : "false");
   }
-  function tryPlay(){ try { var p = v.play(); if(p && p.catch) p.catch(function(){}); } catch(e){} }
-  b.addEventListener("click", function(){
-    v.muted = !v.muted;
-    if(!v.muted && v.paused) tryPlay();
-    paint();
+  function tryPlayMuted(){
+    if(!v) return;
+    try{ v.muted = true; }catch(e){}
+    paintSound();
+    try{ var p = v.play(); if(p && p.catch) p.catch(function(){}); }catch(e){}
+  }
+  /* 희진 님 음성 슬롯 — audio#heejinVoice 에 src 가 연결돼 있을 때만 동작 */
+  function playVoice(){
+    if(!hasVoice() || voiceTried) return;
+    voiceTried = true;
+    try{
+      hv.muted = false; hv.volume = 1;
+      try{ hv.currentTime = 0; }catch(e){}
+      var p = hv.play();
+      if(p && p.catch) p.catch(function(){ voiceBlocked = true; });
+    }catch(e){ voiceBlocked = true; }
+  }
+  function retryVoice(){
+    if(!hasVoice() || !voiceBlocked) return;
+    voiceBlocked = false;
+    try{ var p = hv.play(); if(p && p.catch) p.catch(function(){ voiceBlocked = true; }); }catch(e){ voiceBlocked = true; }
+  }
+  function markRisen(){
+    if(risen) return; risen = true;
+    if(riseT){ clearTimeout(riseT); riseT = null; }
+    window.__nuaSunRisen = true;
+    scene.classList.add("risen");
+    fire("nua:risen");
+  }
+  function reveal(){
+    if(revealed) return; revealed = true;
+    scene.classList.add("reveal");
+    if(io){ io.disconnect(); io = null; }
+    if(reduced){                        /* 정적 완성 상태 — 상승 애니메이션·영상 자동재생 없음 */
+      markRisen();
+      setTimeout(playVoice, 500);
+      return;
+    }
+    if(videoT) clearTimeout(videoT);
+    videoT = setTimeout(tryPlayMuted, 650);     /* 해가 능선 위로 오르기 시작하면 누아 영상 재생 */
+    if(riseT) clearTimeout(riseT);
+    riseT = setTimeout(markRisen, 3000);        /* animationend 미도착 대비 */
+  }
+  if(sun) sun.addEventListener("animationend", function(e){
+    if(e.target === sun && /fvSunRise/.test(e.animationName || "")) markRisen();
   });
-  v.addEventListener("volumechange", paint);
-  v.addEventListener("canplay", function(){ if(v.paused && v.muted) tryPlay(); });
-  paint();
+
+  /* 🔊 소리 켜기 / 끄기 */
+  if(b && v){
+    b.addEventListener("click", function(){
+      if(v.muted){
+        v.muted = false;
+        if(v.paused){ try{ var p = v.play(); if(p && p.catch) p.catch(function(){}); }catch(e){} }
+        retryVoice();
+      } else {
+        v.muted = true;
+      }
+      paintSound();
+    });
+    v.addEventListener("volumechange", paintSound);
+  }
+  /* ② 타이핑이 끝난 직후 → ③ 희진 님 음성 */
+  document.addEventListener("nua:typing-done", function(){ playVoice(); });
+  /* ↺ 인사 다시 보기 — 음성도 처음부터 다시 */
+  document.addEventListener("nua:replay", function(){
+    voiceTried = false; voiceBlocked = false;
+    if(hv){ try{ hv.pause(); hv.currentTime = 0; }catch(e){} }
+  });
+  /* 자동 재생이 막히면 첫 터치·클릭에 다시 시도 */
+  ["pointerdown","touchstart","keydown","click"].forEach(function(ev){
+    document.addEventListener(ev, retryVoice, {passive:true});
+  });
+  paintSound();
+
+  /* 스크롤 진입 감지 — 해 뜨기 시작 */
+  if("IntersectionObserver" in window){
+    io = new IntersectionObserver(function(ents){
+      for(var i=0;i<ents.length;i++){
+        var e = ents[i];
+        if(e.isIntersecting && e.intersectionRatio >= 0.25){ reveal(); return; }
+      }
+    }, {threshold:[0, 0.25, 0.5, 0.75]});
+    io.observe(scene);
+  }
+  var sTick = false;
+  function scrollCheck(){
+    if(revealed || sTick) return;
+    sTick = true;
+    requestAnimationFrame(function(){
+      sTick = false;
+      if(revealed) return;
+      var r = scene.getBoundingClientRect(), vh = window.innerHeight || 0;
+      if(!io || r.top < vh * 0.86 || r.bottom < vh * 0.35){ reveal(); }   /* 빠르게 지나친 경우까지 보완 */
+    });
+  }
+  window.addEventListener("scroll", scrollCheck, {passive:true});
+  window.addEventListener("resize", scrollCheck);
+  scrollCheck();
 })();
 </script>
 <script>
@@ -1898,9 +2034,14 @@ const SHARE_URL = "https://is.gd/iIw1zL";
   });
   var nonAscii = /[^\x00-\x7F]/.test(parts.join(""));
   /* 글자소 단위로 안전하게 못 쪼개는 구형 브라우저와 prefers-reduced-motion 은 즉시 완성 상태 */
+  function fire(name){
+    try{ document.dispatchEvent(new CustomEvent(name)); }
+    catch(e){ try{ var ev = document.createEvent("Event"); ev.initEvent(name, true, true); document.dispatchEvent(ev); }catch(e2){} }
+  }
   if(reduced || (!canSeg && nonAscii)){
     card.classList.add("tw-done");
     if(replayBtn) replayBtn.style.display = "none";
+    if(!reduced) fire("nua:typing-done");
     return;
   }
   function splitGraphemes(str){
@@ -2039,6 +2180,18 @@ const SHARE_URL = "https://is.gd/iIw1zL";
     shown = 0; outEl = null;
     phase = "done";
     card.classList.add("tw-done");
+    fire("nua:typing-done");            /* v6 — 타이핑이 끝난 직후 희진 님 음성 슬롯 재생 */
+  }
+  /* v6 — 해가 뜬 다음에 타이핑: nua:risen 이후에만 시작(해 뜨기 → 타이핑 → 음성 순서) */
+  var sunRisen = !!window.__nuaSunRisen, pendingStart = false;
+  function requestBegin(){
+    if(phase !== "idle" || pendingStart) return;
+    if(sunRisen || !document.getElementById("nuaScene")){ begin(); return; }
+    pendingStart = true;
+    document.addEventListener("nua:risen", function onRisen(){
+      document.removeEventListener("nua:risen", onRisen);
+      if(pendingStart && phase === "idle"){ pendingStart = false; begin(); }
+    });
   }
   function idle(){
     if(timer){ clearTimeout(timer); timer = null; }
@@ -2049,7 +2202,7 @@ const SHARE_URL = "https://is.gd/iIw1zL";
   }
   function watch(){
     if(io){ io.disconnect(); io = null; }
-    if(!("IntersectionObserver" in window)){ begin(); return; }
+    if(!("IntersectionObserver" in window)){ requestBegin(); return; }
     io = new IntersectionObserver(function(ents){
       for(var i=0;i<ents.length;i++){
         var e = ents[i];
@@ -2057,7 +2210,7 @@ const SHARE_URL = "https://is.gd/iIw1zL";
         var passed = e.boundingClientRect.bottom <= 0;               /* 빠르게 지나쳐 이미 위로 지나감 */
         if((came || passed) && phase === "idle"){
           if(io){ io.disconnect(); io = null; }
-          begin();
+          requestBegin();
           return;
         }
       }
@@ -2075,7 +2228,7 @@ const SHARE_URL = "https://is.gd/iIw1zL";
       var r = el.getBoundingClientRect();
       if(r.top < (window.innerHeight || 0) * 0.82){
         if(io){ io.disconnect(); io = null; }
-        begin();
+        requestBegin();
       }
     });
   }
@@ -2092,6 +2245,9 @@ const SHARE_URL = "https://is.gd/iIw1zL";
     replayBtn.addEventListener("click", function(){
       unlockAudio();
       if(io){ io.disconnect(); io = null; }
+      pendingStart = false;
+      sunRisen = true;                  /* 해는 이미 떠 있으므로 타이핑·음성만 다시 */
+      fire("nua:replay");
       begin();
     });
   }
