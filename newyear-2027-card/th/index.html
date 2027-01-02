@@ -441,6 +441,72 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
   #card.tw-done .fin-sig-img img{animation:sigGlow 2.2s ease-out both!important}
   #card .fv-voice.urge{animation:voiceUrge 1.15s ease-in-out infinite!important}
 }
+
+/* ===== v10 — #finale 2단 구성: ① 영준 학생 카드 화면 → ↓/위로 스와이프 → ② 피날레 풀스크린(3·2·1 카운트다운 → 해 → 부부 사진 → 타이핑 → 음성 → 서명) ===== */
+#finale{display:block;overflow:hidden;padding:0}
+#finale .fin-deck{position:absolute;left:0;right:0;top:0;height:100%;will-change:transform;transition:transform .95s cubic-bezier(.22,.85,.25,1)}
+#finale.step2 .fin-deck{transform:translateY(-100%)}
+#finale .fin-screen{position:absolute;left:0;right:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden}
+#finale .fin-s1{top:0}
+#finale .fin-s2{top:100%}
+#finale .fin-s2{justify-content:center}
+#finale .fin-screen>.fin-inner{flex:0 0 auto;width:100%}
+#finale>.edge-bar{position:absolute;left:0;right:0;bottom:0;height:5px;width:auto;z-index:30}
+#finale .fin1-inner{padding-bottom:78px}
+#finale.step2 .fin-cue,#finale.step2 .fin-scrim{opacity:0;pointer-events:none}
+#finale .fin-cd{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;transition:opacity .4s ease}
+#finale .fin-cd.off{opacity:0}
+#finale .fin-cd-num{display:block;font:400 clamp(72px,22vw,108px)/1 var(--serif);letter-spacing:.04em;color:#ffe9ad;text-shadow:0 0 24px rgba(255,196,120,.8),0 0 64px rgba(255,140,80,.5),0 2px 5px rgba(60,8,0,.55);opacity:0}
+#finale .fin-cd-sub{display:block;margin-top:4px;font:400 12.5px/1.5 var(--serif);letter-spacing:.26em;text-indent:.26em;color:#ffd9a3;text-shadow:0 1px 10px rgba(60,8,0,.5);opacity:0;transition:opacity .5s ease}
+#finale .fin-cd.on .fin-cd-sub{opacity:.95}
+#finale .fin2-inner{padding:calc(env(safe-area-inset-top,0px) + clamp(10px,2vh,24px)) 18px 6px;display:flex;flex-direction:column;align-items:center}
+#finale .fin2-head{flex:0 0 auto}
+#finale .fin-hero{position:relative;width:100%;margin:4px 0 0;padding:0;border-top:0;flex:0 0 auto}
+#finale .fin-hero .fv-stage{margin:0 auto;width:100%;padding:0 0 16px;clip-path:inset(-170px -170px 0 -170px)}
+#finale .fin-hero .fv-sun{width:min(58vw,232px,28svh)}
+#finale .fin-hero .fv-vframe{width:68%}
+#finale .fin-hero .fv-ridge{height:64px}
+#finale .fin2-text{width:100%;max-width:366px;margin:2px auto 0;flex:0 0 auto}
+#finale .fin2-text .fin-letter-lead{margin:0}
+#finale .fin2-text .fin-letter-quote{margin:5px 0 0}
+#finale .fin2-text .fin-letter-vow{margin:5px 0 0}
+#finale .fin2-text .fin-wish{margin:9px 0 0}
+#finale .fin2-text .fin-bless{margin:5px 0 0}
+#finale .fin2-sign{margin:10px 0 0;flex:0 0 auto}
+#finale .fin2-sigs{margin:9px 0 0;flex:0 0 auto}
+#finale .fin2-btns{margin:12px 0 0;flex:0 0 auto;opacity:0;pointer-events:none;transition:opacity .6s ease}
+#finale .fin2-btns .btn-mini{font-size:12px;padding:9px 12px}
+#finale .fin2-btns .btn-copy{font-size:12.5px;padding:9px 14px}
+#finale .fin2 .langsw{margin:8px auto 0;flex:0 0 auto}
+#finale .fin2-vbtn{display:none!important}
+#finale .fin2-vbtn.urge{display:inline-flex!important}
+#finStage .fin2-sign,#finStage .fin2-sigs{opacity:0;transform:translateY(8px);transition:opacity .95s ease,transform .95s ease}
+#finStage.tw-done .fin2-sign,#finStage.tw-done .fin2-sigs{opacity:1;transform:none}
+#finStage.tw-done .fin-sig-img img{animation:sigGlow 2.2s ease-out both}
+#finStage.tw-done .fv-vframe{box-shadow:0 0 0 3px rgba(255,249,234,1),0 0 0 12px rgba(255,216,144,.42),0 0 40px 12px rgba(255,196,120,.55),0 16px 34px rgba(60,8,0,.5)}
+#finStage.fin-end .fin2-btns{opacity:1;pointer-events:auto}
+/* 갤럭시 '애니메이션 줄이기'(prefers-reduced-motion: reduce)에서도 카운트다운 → 해 → 부부 사진 → 타이핑 → 서명까지 그대로 재생 */
+@media (prefers-reduced-motion:reduce){
+  #finale .fin-hero .fv-sun{opacity:0;transform:translateY(114%) scale(.86)}
+  #finale .fin-hero .fv-sun::before{opacity:0}
+  #finale .fin-hero.reveal .fv-sun{animation:fvSunRise 3s cubic-bezier(.3,.08,.25,1) both!important}
+  #finale .fin-hero.reveal .fv-sun::before{animation:fvSunGlow 3s ease both!important}
+  #finale .fin-hero .fv-couple{opacity:0;transform:scale(1.12)}
+  #finale .fin-hero.reveal .fv-couple{animation:fvCoupleIn 2.1s cubic-bezier(.22,.6,.3,1) .8s both!important}
+  #finStage .fin2-sign,#finStage .fin2-sigs{transition:opacity .95s ease,transform .95s ease!important}
+  #finale .tw-caret{animation:twBlink .82s steps(1,end) infinite!important}
+  #finStage.tw-done .fin-sig-img img{animation:sigGlow 2.2s ease-out both!important}
+  #finale .fin2-vbtn.urge{animation:voiceUrge 1.15s ease-in-out infinite!important}
+  #finale .fin2-btns{transition:opacity .6s ease!important}
+  #finale .fin-cd{transition:opacity .4s ease!important}
+  #finale .fin-cd-sub{transition:opacity .5s ease!important}
+  #finale .fin-deck{transition:transform .95s cubic-bezier(.22,.85,.25,1)!important}
+}
+/* v10 — 타임랩스 진행 바 탭·드래그 스크럽(원하는 장으로 바로 이동) */
+.hud.show .tl-edge{pointer-events:auto}
+.tl-edge{position:relative;cursor:pointer;touch-action:none}
+.tl-edge::after{content:"";position:absolute;left:0;right:0;top:-10px;bottom:-14px}
+.tl-edge.scrub #tpFill{box-shadow:0 0 12px rgba(255,220,160,1)}
 </style>
 </head>
 <body>
@@ -533,7 +599,7 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
         </div>
         <div class="ctrl-row">
           <div class="speeds" role="group" aria-label="ความเร็วการเล่น">
-            <button type="button" data-speed="550">0.55s</button><button type="button" data-speed="750" class="on">0.75s</button><button type="button" data-speed="1100">1.1s</button>
+            <button type="button" data-speed="400">0.4s</button><button type="button" data-speed="550">0.55s</button><button type="button" data-speed="750" class="on">0.75s</button><button type="button" data-speed="1100">1.1s</button>
           </div>
           <button class="bgm-btn js-bgm" id="btnBgm" type="button" aria-label="เปิด/ปิดเพลงประกอบ" aria-pressed="true">🔊 เพลง</button>
         </div>
@@ -543,51 +609,64 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
 
   <section class="finale" id="finale" hidden aria-label="คำอวยพรปีใหม่ 2027">
     <button class="bgm-float js-bgm" id="finBgm" type="button" aria-label="เปิด/ปิดเพลงประกอบ" aria-pressed="true">🔊 เพลง</button>
-    <div class="fin-inner">
-      <p class="fin-head">ADIEU 2026 · สองเรา</p>
-      <span class="fin-rule" aria-hidden="true"></span>
-      <figure class="fin-photo"><img src="../assets/letter_youngjun.jpg?v=1" width="800" height="1197" alt="จดหมายเขียนมือจากน้องยองจุน นักศึกษาที่มาฝึกงาน: “ผมจะใช้ชีวิตอย่างซื่อตรงเสมอครับ ขอบคุณครับ”"></figure>
-      <p class="fin-cue-cap">เลื่อนลงเพื่ออ่านข้อความและลายเซ็น ↓</p>
-      <span class="fin-scrim" id="finScrim" aria-hidden="true"></span>
-      <button class="fin-cue" id="finCue" type="button" aria-label="เลื่อนลงเพื่ออ่านข้อความและลายเซ็น"><span class="cue-ar" aria-hidden="true">↓</span></button>
-      <p class="fin-quote" aria-hidden="true">“</p>
-      <p class="fin-msg">ปีนี้เราได้รับรางวัลใหญ่มา<br>ทั้งลูกสาวและลูกชายก็ผ่านการสอบเข้าศึกษาต่อครั้งสำคัญ<br>เป็นปีที่มีความหมายและเปี่ยมด้วยความขอบคุณยิ่ง</p>
-      <p class="fin-heart">ด้วยความจริงใจที่อยากให้ทุกท่าน<br>ได้กินอิ่ม นอนหลับสบาย<br>ได้ตื่นมาพบกับ “อรุณสวัสดิ์ (กู๊ดมอร์นิง)” ทุกเช้า<br>ตลอดปีนี้เราอยู่เคียงข้างกันมาแล้ว<br>ปีใหม่นี้และตลอดไป เราจะอยู่เคียงข้างกันต่อไป<br>ด้วยความจริงใจที่ไม่เคยเปลี่ยนแปลง</p>
-      <p class="fin-thanks">เพราะมีทุกท่านคอยเป็นกำลังใจอยู่ข้าง ๆ<br>จึงขอขอบคุณจากใจจริง</p>
-      <div class="fin-letter"><p class="fin-letter-lead">การ์ดใบสุดท้ายนี้เป็นจดหมายเขียนมือจากน้องยองจุน นักศึกษาที่มาฝึกงานที่คลินิกของเรา</p><p class="fin-letter-quote">“ผมจะใช้ชีวิตอย่างซื่อตรงเสมอครับ ขอบคุณครับ”</p><p class="fin-letter-vow">ทุกครั้งที่อ่านประโยคสั้น ๆ นี้ ใจก็กลับมาสดใสอีกครั้ง ในปี 2027 ดิฉันเองก็จะใช้ชีวิตอย่างซื่อตรง จริงใจ และเต็มที่เช่นกันค่ะ</p></div>
-      <p class="fin-wish">ขอให้ปีใหม่นี้มีสุขภาพที่แข็งแรงและความสงบสุข</p>
-      <p class="fin-bless">ปีใหม่ 2027 ปีมะแม<br>สวัสดีปีใหม่</p>
-      <p class="fin-sign">จาง บงฮวาน · ยู ฮีจิน</p>
-      <div class="fin-sigs" role="img" aria-label="ลายเซ็นจริงของทั้งสองท่าน"><span class="fin-sig-img jang"><img src="../assets/sig-jang.png?v=1" width="508" height="220" alt="ลายเซ็นจริง จาง บงฮวาน" loading="lazy" decoding="async"></span><span class="fin-sig-img yoo"><img src="../assets/sig-yoo-name.png?v=1" width="314" height="146" alt="ลายเซ็นจริง ยู ฮีจิน" loading="lazy" decoding="async"></span></div>
-      <div class="fin-btns">
-        <button class="btn-copy js-copy" type="button">คัดลอกลิงก์</button>
-        <button class="btn-mini" id="finReplay" type="button">↺ ดูอีกครั้ง</button>
-        <button class="btn-mini" id="finAlbum" type="button">↓ ดูรูปทั้งหมด</button>
+    <div class="fin-deck" id="finDeck">
+      <!-- ① 영준 학생 카드 화면 -->
+      <div class="fin-screen fin-s1" id="finLetter">
+        <div class="fin-inner fin1-inner">
+          <p class="fin-head">ADIEU 2026 · สองเรา</p>
+          <span class="fin-rule" aria-hidden="true"></span>
+          <figure class="fin-photo"><img src="../assets/letter_youngjun.jpg?v=10" width="800" height="1197" alt="จดหมายเขียนมือจากน้องยองจุน นักศึกษาที่มาฝึกงาน: “ผมจะใช้ชีวิตอย่างซื่อตรงเสมอครับ ขอบคุณครับ”"></figure>
+          <p class="fin-cue-cap">เลื่อนลงเพื่ออ่านข้อความและลายเซ็น ↓</p>
+          <p class="fin-quote" aria-hidden="true">“</p>
+          <p class="fin-msg">ปีนี้เราได้รับรางวัลใหญ่มา<br>ทั้งลูกสาวและลูกชายก็ผ่านการสอบเข้าศึกษาต่อครั้งสำคัญ<br>เป็นปีที่มีความหมายและเปี่ยมด้วยความขอบคุณยิ่ง</p>
+          <p class="fin-heart">ด้วยความจริงใจที่อยากให้ทุกท่าน<br>ได้กินอิ่ม นอนหลับสบาย<br>ได้ตื่นมาพบกับ “อรุณสวัสดิ์ (กู๊ดมอร์นิง)” ทุกเช้า<br>ตลอดปีนี้เราอยู่เคียงข้างกันมาแล้ว<br>ปีใหม่นี้และตลอดไป เราจะอยู่เคียงข้างกันต่อไป<br>ด้วยความจริงใจที่ไม่เคยเปลี่ยนแปลง</p>
+          <p class="fin-thanks">เพราะมีทุกท่านคอยเป็นกำลังใจอยู่ข้าง ๆ<br>จึงขอขอบคุณจากใจจริง</p>
+        </div>
       </div>
-      <p class="fin-date">DAY 1 — DAY 365 · 2026. 01. 01 — 12. 31</p>
-      <nav class="langsw" aria-label="เลือกภาษา"><a href="../" hreflang="ko" lang="ko">KR</a><i>·</i><a href="../en/" hreflang="en" lang="en">EN</a><i>·</i><a href="../zh/" hreflang="zh" lang="zh">中文</a><i>·</i><a href="../ja/" hreflang="ja" lang="ja">日本語</a><i>·</i><a href="./" class="on" hreflang="th" lang="th">ไทย</a></nav>
+      <!-- ② 피날레 풀스크린: 3·2·1 카운트다운 → 해 뜨기 → 해 속 부부 사진 → 느린 타이핑 → 인사 음성 → 서명 -->
+      <div class="fin-screen fin-s2" id="finStage">
+        <div class="fin-inner fin2-inner">
+          <p class="fin-head fin2-head">ADIEU 2026 · สองเรา</p>
+          <div class="fin-video fin-hero" id="finHero">
+            <div class="fin-cd off" id="finCd" aria-hidden="true"><span class="fin-cd-num" id="finCdNum">3</span><span class="fin-cd-sub" id="finCdSub">ปีใหม่กำลังจะมาถึง</span></div>
+<div class="fv-stage">
+        <div class="fv-sun" id="finSun">
+          <div class="fv-vframe">
+            <img class="fv-couple" src="../assets/couple-sun.jpg?v=10" width="720" height="720" alt="จาง บงฮวาน และ ยู ฮีจิน ยิ้มเคียงข้างกันตรงหน้าทะเลเชจู" loading="eager" decoding="async">
+          </div>
+        </div>
+        <svg class="fv-ridge" viewBox="0 0 400 76" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+<defs><linearGradient id="fvrb2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d3836"/><stop offset="1" stop-color="#5d0d10"/></linearGradient></defs>
+<path d="M0,34 L34,18 L64,26 L98,8 L130,22 L164,12 L198,24 L236,6 L268,20 L302,10 L336,24 L368,16 L400,28 L400,76 L0,76 Z" fill="#d9a79b"/>
+<path d="M0,46 L40,32 L76,40 L112,24 L146,38 L184,28 L220,42 L258,26 L294,40 L330,30 L366,42 L400,34 L400,76 L0,76 Z" fill="#b47c76"/>
+<path d="M0,58 C70,48 130,60 200,52 C270,44 330,58 400,50 L400,76 L0,76 Z" fill="#8d5551"/>
+<path d="M0,66 C80,60 150,68 230,63 C300,59 350,66 400,63 L400,76 L0,76 Z" fill="url(#fvrb2)"/>
+</svg>
+      </div>
+          </div>
+          <div class="fin2-text" id="finText">
+            <p class="fin-letter-lead tw-type2">การ์ดใบสุดท้ายนี้เป็นจดหมายเขียนมือจากน้องยองจุน นักศึกษาที่มาฝึกงานที่คลินิกของเรา</p>
+            <p class="fin-letter-quote tw-type2">“ผมจะใช้ชีวิตอย่างซื่อตรงเสมอครับ ขอบคุณครับ”</p>
+            <p class="fin-letter-vow tw-type2">ทุกครั้งที่อ่านประโยคสั้น ๆ นี้ ใจก็กลับมาสดใสอีกครั้ง ในปี 2027 ดิฉันเองก็จะใช้ชีวิตอย่างซื่อตรง จริงใจ และเต็มที่เช่นกันค่ะ</p>
+            <p class="fin-wish tw-type2">ขอให้ปีใหม่นี้มีสุขภาพที่แข็งแรงและความสงบสุข</p>
+            <p class="fin-bless tw-type2">ปีใหม่ 2027 ปีมะแม<br>สวัสดีปีใหม่</p>
+          </div>
+          <p class="fin-sign fin2-sign">จาง บงฮวาน · ยู ฮีจิน</p>
+          <div class="fin-sigs fin2-sigs" role="img" aria-label="ลายเซ็นจริงของทั้งสองท่าน"><span class="fin-sig-img jang"><img src="../assets/sig-jang.png?v=10" width="508" height="220" alt="ลายเซ็นจริง จาง บงฮวาน" loading="lazy" decoding="async"></span><span class="fin-sig-img yoo"><img src="../assets/sig-yoo-name.png?v=10" width="314" height="146" alt="ลายเซ็นจริง ยู ฮีจิน" loading="lazy" decoding="async"></span></div>
+          <div class="fin-btns fin2-btns">
+            <button type="button" class="fv-voice fin2-vbtn" id="finVoiceBtn" aria-pressed="false">▶ ฟังคำอวยพร</button>
+            <button class="btn-mini" id="finReplay" type="button">↺ ดูอีกครั้ง</button>
+            <button class="btn-copy js-copy" type="button">คัดลอกลิงก์</button>
+            <button class="btn-mini" id="finAlbum" type="button">↓ ดูรูปทั้งหมด</button>
+          </div>
+          <nav class="langsw" aria-label="เลือกภาษา"><a href="../" hreflang="ko" lang="ko">KR</a><i>·</i><a href="../en/" hreflang="en" lang="en">EN</a><i>·</i><a href="../zh/" hreflang="zh" lang="zh">中文</a><i>·</i><a href="../ja/" hreflang="ja" lang="ja">日本語</a><i>·</i><a href="./" class="on" hreflang="th" lang="th">ไทย</a></nav>
+          <!-- v10 — 희진 님 인사 음성 슬롯(확정 대기): 진짜 3~4초 인사 녹음을 ../assets/heejin-voice.mp3 로 넣고 이 audio 에 src="../assets/heejin-voice.mp3?v=10" 을 넣으면 자동 재생(BGM 덕킹) → 끝나면 음악 스웰 -->
+          <audio id="finVoice" class="js-voice" preload="auto"></audio>
+        </div>
+      </div>
     </div>
-    <div class="fin-land"><svg viewBox="0 -24 400 244" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-<defs>
-<linearGradient id="fgsun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e79255"/><stop offset="1" stop-color="#b23a2a"/></linearGradient>
-<radialGradient id="fgglow"><stop offset="0" stop-color="#e0703f" stop-opacity=".42"/><stop offset=".55" stop-color="#e0703f" stop-opacity=".16"/><stop offset="1" stop-color="#e0703f" stop-opacity="0"/></radialGradient>
-<radialGradient id="fghorizon" cx="50%" cy="100%" r="70%"><stop offset="0" stop-color="#f3c9a0" stop-opacity=".30"/><stop offset="1" stop-color="#f3c9a0" stop-opacity="0"/></radialGradient>
-</defs>
-<rect x="0" y="-24" width="400" height="244" fill="url(#fghorizon)"/>
-<circle class="sun-glow" cx="290" cy="108" r="116" fill="url(#fgglow)"/>
-<circle class="sun" cx="290" cy="106" r="35" fill="url(#fgsun)"/>
-<path d="M0,150 L38,118 L74,136 L112,104 L150,130 L196,112 L238,138 L282,104 L326,132 L364,116 L400,130 L400,220 L0,220 Z" fill="#d9a79b"/>
-<path d="M0,170 L44,146 L86,162 L130,132 L172,158 L216,144 L262,164 L306,138 L348,160 L400,148 L400,220 L0,220 Z" fill="#b47c76"/>
-<path d="M0,198 C70,178 130,196 200,186 C270,176 330,190 400,180 L400,220 L0,220 Z" fill="#8d5551"/>
-<path d="M0,208 C80,196 150,208 230,200 C300,194 350,204 400,198 L400,220 L0,220 Z" fill="#6d3836"/>
-<g stroke="#ffffff" stroke-opacity=".38" stroke-width="1.1" fill="none" stroke-linecap="round">
-<path d="M304,209 q7,-3 14,0 q7,3 14,0 q7,-3 14,0"/>
-<path d="M290,215 q7,-3 14,0 q7,3 14,0"/>
-</g>
-<g transform="translate(118,186) scale(1.0)"><ellipse cx="-10" cy="0" rx="9" ry="7" fill="#fdf1e6"/><ellipse cx="0" cy="-4" rx="10" ry="8" fill="#fdf1e6"/><ellipse cx="10" cy="0" rx="9" ry="7" fill="#fdf1e6"/><ellipse cx="0" cy="4" rx="9" ry="7" fill="#fdf1e6"/><ellipse cx="-5" cy="-8" rx="7" ry="6" fill="#fdf1e6"/><ellipse cx="6" cy="-7" rx="7" ry="6" fill="#fdf1e6"/><circle cx="15" cy="-6" r="5" fill="#3a2220"/><rect x="-9" y="6" width="2.6" height="8" fill="#3a2220"/><rect x="5" y="6" width="2.6" height="8" fill="#3a2220"/></g>
-<g transform="translate(152,198) scale(0.76)"><ellipse cx="-10" cy="0" rx="9" ry="7" fill="#fdf1e6"/><ellipse cx="0" cy="-4" rx="10" ry="8" fill="#fdf1e6"/><ellipse cx="10" cy="0" rx="9" ry="7" fill="#fdf1e6"/><ellipse cx="0" cy="4" rx="9" ry="7" fill="#fdf1e6"/><ellipse cx="-5" cy="-8" rx="7" ry="6" fill="#fdf1e6"/><ellipse cx="6" cy="-7" rx="7" ry="6" fill="#fdf1e6"/><circle cx="15" cy="-6" r="5" fill="#3a2220"/><rect x="-9" y="6" width="2.6" height="8" fill="#3a2220"/><rect x="5" y="6" width="2.6" height="8" fill="#3a2220"/></g>
-<circle cx="66" cy="200" r="2" fill="#e0a05a" opacity=".55"/><circle cx="78" cy="206" r="1.5" fill="#e0a05a" opacity=".45"/><circle cx="56" cy="208" r="1.4" fill="#e0a05a" opacity=".4"/>
-</svg></div>
+    <span class="fin-scrim" id="finScrim" aria-hidden="true"></span>
+    <button class="fin-cue" id="finCue" type="button" aria-label="เลื่อนลงเพื่ออ่านข้อความและลายเซ็น"><span class="cue-ar" aria-hidden="true">↓</span></button>
     <div class="edge-bar"></div>
   </section>
 </header>
@@ -1308,7 +1387,7 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
   <div class="fin-inner">
     <p class="fin-head">ADIEU 2026 · สองเรา</p>
     <span class="fin-rule" aria-hidden="true"></span>
-    <figure class="fin-photo"><img src="../assets/letter_youngjun.jpg?v=1" width="800" height="1197" alt="จดหมายเขียนมือจากน้องยองจุน นักศึกษาที่มาฝึกงาน: “ผมจะใช้ชีวิตอย่างซื่อตรงเสมอครับ ขอบคุณครับ”" loading="lazy"></figure>
+    <figure class="fin-photo"><img src="../assets/letter_youngjun.jpg?v=10" width="800" height="1197" alt="จดหมายเขียนมือจากน้องยองจุน นักศึกษาที่มาฝึกงาน: “ผมจะใช้ชีวิตอย่างซื่อตรงเสมอครับ ขอบคุณครับ”" loading="lazy"></figure>
       <p class="fin-cue-cap">เลื่อนลงเพื่ออ่านข้อความและลายเซ็น ↓</p>
       <span class="fin-scrim" id="cardScrim" aria-hidden="true"></span>
       <button class="fin-cue" id="cardCue" type="button" aria-label="เลื่อนลงเพื่ออ่านข้อความและลายเซ็น"><span class="cue-ar" aria-hidden="true">↓</span></button>
@@ -1322,7 +1401,7 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
       <div class="fv-stage">
         <div class="fv-sun" id="fvSun">
           <div class="fv-vframe">
-            <img class="fv-couple" src="../assets/couple-sun.jpg?v=1" width="720" height="720" alt="จาง บงฮวาน และ ยู ฮีจิน ยิ้มเคียงข้างกันตรงหน้าทะเลเชจู" loading="eager" decoding="async">
+            <img class="fv-couple" src="../assets/couple-sun.jpg?v=10" width="720" height="720" alt="จาง บงฮวาน และ ยู ฮีจิน ยิ้มเคียงข้างกันตรงหน้าทะเลเชจู" loading="eager" decoding="async">
           </div>
         </div>
         <svg class="fv-ridge" viewBox="0 0 400 76" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
@@ -1339,7 +1418,7 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
     <p class="fin-wish tw-type">ขอให้ปีใหม่นี้มีสุขภาพที่แข็งแรงและความสงบสุข</p>
     <p class="fin-bless tw-type">ปีใหม่ 2027 ปีมะแม<br>สวัสดีปีใหม่</p>
     <p class="fin-sign">จาง บงฮวาน · ยู ฮีจิน</p>
-    <div class="fin-sigs" role="img" aria-label="ลายเซ็นจริงของทั้งสองท่าน"><span class="fin-sig-img jang"><img src="../assets/sig-jang.png?v=1" width="508" height="220" alt="ลายเซ็นจริง จาง บงฮวาน" loading="lazy" decoding="async"></span><span class="fin-sig-img yoo"><img src="../assets/sig-yoo-name.png?v=1" width="314" height="146" alt="ลายเซ็นจริง ยู ฮีจิน" loading="lazy" decoding="async"></span></div>
+    <div class="fin-sigs" role="img" aria-label="ลายเซ็นจริงของทั้งสองท่าน"><span class="fin-sig-img jang"><img src="../assets/sig-jang.png?v=10" width="508" height="220" alt="ลายเซ็นจริง จาง บงฮวาน" loading="lazy" decoding="async"></span><span class="fin-sig-img yoo"><img src="../assets/sig-yoo-name.png?v=10" width="314" height="146" alt="ลายเซ็นจริง ยู ฮีจิน" loading="lazy" decoding="async"></span></div>
     <div class="fin-video fin-nuavideo" id="nuaVideo">
       <p class="fv-kicker">GOODMORNING PET · 20 วินาที</p>
       <h3 class="fv-h">ต้อนรับเช้าวันปีใหม่ 2027 กับ Nua</h3>
@@ -1351,7 +1430,8 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
         <button type="button" class="fv-voice" id="voicePlay" aria-pressed="false">▶ ฟังคำอวยพร</button>
         <button type="button" class="fv-sound js-nua-sound" data-on="🔊 เปิดเสียง" data-off="🔇 ปิดเสียง" aria-pressed="false">🔊 เปิดเสียง</button>
         <!-- 희진 님 1번 음성 — 타이핑이 끝난 직후 자동 재생(BGM 덕킹), 자동 재생이 막히면 ▶ 인사·목소리 듣기 버튼으로 -->
-        <audio id="heejinVoice" preload="auto" src="../assets/heejin-voice.mp3?v=9"></audio>
+        <!-- v10 — 희진 님 인사 음성 슬롯(확정 대기): assets/heejin-voice.mp3 에 진짜 녹음을 넣고 src="../assets/heejin-voice.mp3?v=10" 을 넣으면 자동 재생 -->
+        <audio id="heejinVoice" class="js-voice" preload="auto"></audio>
       </div>
     </div>
     <div class="fin-btns">
@@ -1396,7 +1476,7 @@ body.lock .topbar{transform:translateY(-110%);opacity:0}
 </div>
 
 <div class="toast" id="toast">คัดลอกลิงก์แล้ว</div>
-<audio id="bgm" src="../bgm.mp3?v=9" preload="auto" loop></audio>
+<audio id="bgm" src="../bgm.mp3?v=10" preload="auto" loop></audio>
 
 <script>
 const DATA = {"photos":[{"s":"../photos/01.jpg?v=7","w":765,"h":1200,"d":1,"ds":"2026. 01. 01","t":"","c":"「2026 โยอีตัง」 เปิดประตูต้อนรับปีใหม่"},{"s":"../photos/02.jpg?v=7","w":675,"h":1200,"d":4,"ds":"2026. 01. 04","t":"","c":"ท้องฟ้าในรูปหัวใจ เด็กสองคนกับผ้าพันคอซานต้า"},{"s":"../photos/03.jpg?v=7","w":1200,"h":554,"d":8,"ds":"2026. 01. 08","t":"","c":"ใบหน้าของวันนี้ที่ได้เจอกันตรงช่องบริการ"},{"s":"../photos/04.jpg?v=7","w":1200,"h":1078,"d":11,"ds":"2026. 01. 11","t":"","c":"ปาร์ตี้วันเกิดใต้ลูกโป่งรูปหัวใจ"},{"s":"../photos/05.jpg?v=7","w":554,"h":1200,"d":15,"ds":"2026. 01. 15","t":"","c":"「BETTER ME」 หน้ากระจก"},{"s":"../photos/06.jpg?v=7","w":900,"h":1200,"d":18,"ds":"2026. 01. 18","t":"","c":"อูจินในชุดนักเรียนกับท่าชูสองนิ้ว"},{"s":"../photos/07.jpg?v=7","w":554,"h":1200,"d":22,"ds":"2026. 01. 22","t":"","c":"「AMUSING」 เราสองคนในกระจกสีชมพู"},{"s":"../photos/08.jpg?v=7","w":675,"h":1200,"d":25,"ds":"2026. 01. 25","t":"","c":"เคาน์เตอร์ Good Morning Pet กับมาสคอต"},{"s":"../photos/09.jpg?v=7","w":900,"h":1200,"d":29,"ds":"2026. 01. 29","t":"","c":"ใต้ชายคาบ้านฮันอก ยืนข้างกันหนึ่งรูป"},{"s":"../photos/10.jpg?v=7","w":1200,"h":900,"d":32,"ds":"2026. 02. 01","t":"","c":"คาเฟ่ พวกเรานั่งล้อมวงกัน"},{"s":"../photos/11.jpg?v=7","w":1200,"h":800,"d":36,"ds":"2026. 02. 05","t":"","c":"กางผ้าสีขาวกลางทุ่งกว้าง"},{"s":"../photos/12.jpg?v=7","w":800,"h":1200,"d":39,"ds":"2026. 02. 08","t":"","c":"ภาพครอบครัว — ครอบครัวเราหนึ่งภาพ"},{"s":"../photos/13.jpg?v=7","w":1200,"h":800,"d":43,"ds":"2026. 02. 12","t":"","c":"ถือช่อดอกไม้ จูงมือเดินไปตามทาง"},{"s":"../photos/14.jpg?v=7","w":900,"h":1200,"d":46,"ds":"2026. 02. 15","t":"","c":"「Noble」 จุ่มเท้าในน้ำพร้อมท่าหัวใจด้วยนิ้ว"},{"s":"../photos/15.jpg?v=7","w":716,"h":1000,"d":50,"ds":"2026. 02. 19","t":"","c":"คุณพ่อซูเปอร์ฮีโร่ สุขสันต์วันเกิด"},{"s":"../photos/16.jpg?v=7","w":900,"h":1200,"d":53,"ds":"2026. 02. 22","t":"","c":"「Happy HEEJIN Day」"},{"s":"../photos/17.jpg?v=7","w":1200,"h":1108,"d":56,"ds":"2026. 02. 25","t":"","c":"ลูกโป่งรูปหัวใจกับช่อดอกไม้ วันแห่งการเฉลิมฉลอง"},{"s":"../photos/18.jpg?v=7","w":554,"h":1200,"d":60,"ds":"2026. 03. 01","t":"","c":"วันหนึ่งของผู้อำนวยการในเสื้อกาวน์สีขาว"},{"s":"../photos/19.jpg?v=7","w":1200,"h":900,"d":63,"ds":"2026. 03. 04","t":"","c":"ในห้องผ่าตัด ผู้อำนวยการลงมือผ่าตัด"},{"s":"../photos/20.jpg?v=7","w":1200,"h":800,"d":67,"ds":"2026. 03. 08","t":"","c":"บนทางรถไฟ ในชุดนักเรียนหนึ่งภาพ"},{"s":"../photos/21.jpg?v=7","w":1200,"h":900,"d":70,"ds":"2026. 03. 11","t":"","c":"ร้านอาหารญี่ปุ่น โต๊ะที่เต็มไปด้วยอาหาร"},{"s":"../photos/22.jpg?v=7","w":554,"h":1200,"d":74,"ds":"2026. 03. 15","t":"","c":"หน้าแมวยักษ์ตัวโต สามคนด้วยกัน"},{"s":"../photos/23.jpg?v=7","w":994,"h":1200,"d":77,"ds":"2026. 03. 18","t":"","c":"ในความมืด ภาพของสองคนที่พิงพากัน"},{"s":"../photos/24.jpg?v=7","w":1200,"h":900,"d":81,"ds":"2026. 03. 22","t":"","c":"International Exchange Program — กับสัตวแพทย์จากทั่วโลก"},{"s":"../photos/25.jpg?v=7","w":800,"h":1200,"d":84,"ds":"2026. 03. 25","t":"","c":"กุหลาบแดงหนึ่งดอก ในสตูดิโอ"},{"s":"../photos/26.jpg?v=7","w":750,"h":1200,"d":88,"ds":"2026. 03. 29","t":"","c":"ภาพครอบครัว — ฉากหลังสีดำ พวกเราสี่คนกับสุนัขสองตัว"},{"s":"../photos/27.jpg?v=7","w":800,"h":1200,"d":91,"ds":"2026. 04. 01","t":"","c":"ในภาพขาวดำ รอยยิ้มที่เปล่งประกาย"},{"s":"../photos/28.jpg?v=7","w":1200,"h":675,"d":95,"ds":"2026. 04. 05","t":"","c":"อยู่หน้ากล้องก็ยังเป็นเราแบบนี้"},{"s":"../photos/29.jpg?v=7","w":900,"h":1200,"d":98,"ds":"2026. 04. 08","t":"","c":"สูทสีกรมท่ากับชุดเดรสสีดำ"},{"s":"../photos/30.jpg?v=7","w":900,"h":1200,"d":102,"ds":"2026. 04. 12","t":"","c":"เดทแช่เท้า พร้อมท่าหัวใจด้วยนิ้ว"},{"s":"../photos/31.jpg?v=7","w":642,"h":1200,"d":105,"ds":"2026. 04. 15","t":"","c":"ใต้โคมไฟทรงกลม สมาธิกับเสียง singing bowl"},{"s":"../photos/32.jpg?v=7","w":1200,"h":900,"d":108,"ds":"2026. 04. 18","t":"2026. 11 · ห้องผ่าตัดแบบเปิด","c":"หน้าห้องผ่าตัดแบบเปิด กับป้ายยืน"},{"s":"../photos/33.jpg?v=7","w":1200,"h":900,"d":112,"ds":"2026. 04. 22","t":"","c":"สวมมงกุฎ เค้กวันเกิด"},{"s":"../photos/34.jpg?v=7","w":554,"h":1200,"d":115,"ds":"2026. 04. 25","t":"","c":"ที่เดิม จับมือกันหนึ่งภาพ"},{"s":"../photos/35.jpg?v=7","w":1200,"h":900,"d":119,"ds":"2026. 04. 29","t":"","c":"ครบรอบ 20 ปีการเปิดโรงพยาบาล ตัดเปิดริบบิ้นสีแดง"},{"s":"../photos/36.jpg?v=7","w":551,"h":1200,"d":122,"ds":"2026. 05. 02","t":"","c":"คุณแม่ในชุดฮันบกกับลูกสาว"},{"s":"../photos/37.jpg?v=7","w":1280,"h":854,"d":126,"ds":"2026. 05. 06","t":"","c":"แม่กับลูกสาวในภาพขาวดำ ฉากหลังเป็นแสงโบเก้"},{"s":"../photos/38.jpg?v=7","w":1200,"h":895,"d":129,"ds":"2026. 05. 09","t":"","c":"หน้า「กรณีตัวอย่างที่ดีของคลินิกสัตวแพทย์คนเดียว」"},{"s":"../photos/39.jpg?v=7","w":554,"h":1200,"d":133,"ds":"2026. 05. 13","t":"","c":"เดินเล่นกับเด็กสองคนบนเนินใกล้บ้าน"},{"s":"../photos/40.jpg?v=7","w":900,"h":1200,"d":136,"ds":"2026. 05. 16","t":"","c":"「เวลาไม่ใช่สิ่งที่ไหลผ่าน แต่เป็นสิ่งที่ฉันสร้างขึ้น」 — หน้าต้นสน กับอูจิน"},{"s":"../photos/41.jpg?v=7","w":1200,"h":900,"d":140,"ds":"2026. 05. 20","t":"2026. 06. 24 · สัมมนาบริหารธุรกิจ มหาวิทยาลัยคอนกุก","c":"สัมมนาบริหารธุรกิจ มหาวิทยาลัยคอนกุก — 「วันนี้มีค่าที่สุด」"},{"s":"../photos/42.jpg?v=7","w":1200,"h":900,"d":143,"ds":"2026. 05. 23","t":"2026. 06. 24","c":"รับโล่แสดงความขอบคุณ"},{"s":"../photos/43.jpg?v=7","w":900,"h":1200,"d":147,"ds":"2026. 05. 27","t":"2026. 06. 24","c":"วันหนึ่งของผู้อำนวยการที่ฉายอยู่บนจอในห้องบรรยาย"},{"s":"../photos/44.jpg?v=7","w":1200,"h":900,"d":150,"ds":"2026. 05. 30","t":"2026. 06. 24","c":"「ผู้อำนวยการจาง บงฮวาน · บริหารด้วยความจริงใจ รองผู้อำนวยการยู ฮีจิน」"},{"s":"../photos/45.jpg?v=7","w":801,"h":1200,"d":154,"ds":"2026. 06. 03","t":"","c":"ภาพครอบครัว — สตูดิโอสีขาว หอมแก้มกันหนึ่งภาพ"},{"s":"../photos/46.jpg?v=7","w":984,"h":1200,"d":157,"ds":"2026. 06. 06","t":"","c":"เสื้อกาวน์สีขาว ภาพโปรไฟล์ของผู้อำนวยการ"},{"s":"../photos/47.jpg?v=7","w":508,"h":1200,"d":160,"ds":"2026. 06. 09","t":"ฟุกุโอกะ","c":"บนจุดชมวิวฟุกุโอกะทาวเวอร์"},{"s":"../photos/48.jpg?v=7","w":716,"h":1200,"d":164,"ds":"2026. 06. 13","t":"ฟุกุโอกะ","c":"ใส่ชุดยูกาตะ ริมทะเล"},{"s":"../photos/49.jpg?v=7","w":1200,"h":675,"d":167,"ds":"2026. 06. 16","t":"ฟุกุโอกะ","c":"หน้าโทริอิสีแดง สี่คนในครอบครัว"},{"s":"../photos/50.jpg?v=7","w":900,"h":1200,"d":171,"ds":"2026. 06. 20","t":"","c":"เดินเล่นในป่าครามเขียวทั้งครอบครัว"},{"s":"../photos/51.jpg?v=7","w":1280,"h":961,"d":174,"ds":"2026. 06. 23","t":"ซาเซโบะ","c":"หน้า «LOVE» เมืองซาเซโบะ ทั้งครอบครัวสี่คน"},{"s":"../photos/52.jpg?v=7","w":1200,"h":900,"d":178,"ds":"2026. 06. 27","t":"2026. 05","c":"เซลฟี่กับลูกสาวในวันฤดูใบไม้ผลิ"},{"s":"../photos/53.jpg?v=7","w":554,"h":1200,"d":181,"ds":"2026. 06. 30","t":"2026. 07 · สนามบิน","c":"「Welcome to Korea, Tum!」 — ในอาคารผู้โดยสารขาเข้าของสนามบิน"},{"s":"../photos/54.jpg?v=7","w":1200,"h":900,"d":185,"ds":"2026. 07. 04","t":"","c":"เวทีบรรยาย 「ขอแนะนำ Good Morning Pet」"},{"s":"../photos/55.jpg?v=7","w":516,"h":1200,"d":188,"ds":"2026. 07. 07","t":"ฟุกุโอกะ","c":"ที่ฟุกุโอกะทาวเวอร์"},{"s":"../photos/56.jpg?v=7","w":554,"h":1200,"d":192,"ds":"2026. 07. 11","t":"","c":"นกพิราบบนราว กับความห่วงใยหนึ่งกำมือ"},{"s":"../photos/57.jpg?v=7","w":1200,"h":900,"d":195,"ds":"2026. 07. 14","t":"","c":"ใส่ชุดทีมดูซาน แบร์ส โต๊ะเต็มไปด้วยอาหาร"},{"s":"../photos/58.jpg?v=7","w":554,"h":1200,"d":199,"ds":"2026. 07. 18","t":"","c":"ใต้โคมระย้า สองเราของเรา"},{"s":"../photos/59.jpg?v=7","w":1280,"h":853,"d":202,"ds":"2026. 07. 21","t":"","c":"หันมองหน้ากันหน้าเรือสำราญลำใหญ่"},{"s":"../photos/60.jpg?v=7","w":900,"h":1200,"d":206,"ds":"2026. 07. 25","t":"เซี่ยงไฮ้","c":"ก้าวเดินบนถนนไว่ทาน"},{"s":"../photos/61.jpg?v=7","w":960,"h":1280,"d":209,"ds":"2026. 07. 28","t":"ฮ่องกง","c":"หน้าป้ายรถแท็กซี่ฮ่องกง กับคุณครูจีฮุน"},{"s":"../photos/62.jpg?v=7","w":800,"h":1200,"d":212,"ds":"2026. 07. 31","t":"","c":"ในงานประชุมใหญ่ ARA"},{"s":"../photos/63.jpg?v=7","w":554,"h":1200,"d":216,"ds":"2026. 08. 04","t":"","c":"นกพิราบบนฝ่ามือ กับสุนัขสีขาวข้างกาย"},{"s":"../photos/64.jpg?v=7","w":701,"h":1200,"d":219,"ds":"2026. 08. 07","t":"","c":"ทะเลกับนัว"},{"s":"../photos/65.jpg?v=7","w":1200,"h":1200,"d":223,"ds":"2026. 08. 11","t":"2026. 08. 08 · วันแมวโลก","c":"วันแมวโลก — แคมเปญบริจาคอาหาร Catch Me"},{"s":"../photos/66.jpg?v=7","w":1200,"h":674,"d":226,"ds":"2026. 08. 14","t":"","c":"สามรุ่นรวมกัน เซลฟี่หนึ่งภาพ"},{"s":"../photos/67.jpg?v=7","w":1200,"h":900,"d":230,"ds":"2026. 08. 18","t":"","c":"กับอูจินในท่าชูนิ้วโป้ง"},{"s":"../photos/68.jpg?v=7","w":900,"h":1200,"d":233,"ds":"2026. 08. 21","t":"","c":"ริมแม่น้ำยามค่ำ สี่คนด้วยกัน"},{"s":"../photos/69.jpg?v=7","w":900,"h":1200,"d":237,"ds":"2026. 08. 25","t":"","c":"กับอูจินบนถนน เซลฟี่หนึ่งภาพ"},{"s":"../photos/70.jpg?v=7","w":1280,"h":960,"d":240,"ds":"2026. 08. 28","t":"","c":"ในรถ สามคนกับท่าหัวใจและชูสองนิ้ว"},{"s":"../photos/71.jpg?v=7","w":900,"h":1200,"d":244,"ds":"2026. 09. 01","t":"2026. 08. 29 — 30 · BVC ปูซาน","c":"BVC 2026 ปูซาน — มอบโล่แสดงความขอบคุณ"},{"s":"../photos/72.jpg?v=7","w":1200,"h":900,"d":247,"ds":"2026. 09. 04","t":"","c":"「ขอแนะนำ Good Morning Pet」 — อีกมุมหนึ่งในห้องบรรยาย"},{"s":"../photos/73.jpg?v=7","w":554,"h":1200,"d":251,"ds":"2026. 09. 08","t":"","c":"ในล็อบบี้โรงพยาบาล ผู้อำนวยการกับแขกผู้มีเกียรติ"},{"s":"../photos/74.jpg?v=7","w":1200,"h":554,"d":254,"ds":"2026. 09. 11","t":"","c":"วันนำเสนอผลงานของโรงเรียนอนุบาลแคแนรี"},{"s":"../photos/75.jpg?v=7","w":1010,"h":1200,"d":258,"ds":"2026. 09. 15","t":"2026. 11. 26 · รางวัลวัฒนธรรมสัตว์เลี้ยงแห่งเกาหลี","c":"รางวัลวัฒนธรรมสัตว์เลี้ยงแห่งเกาหลี 2026 — โฟโต้วอลล์"},{"s":"../photos/76.jpg?v=7","w":900,"h":1200,"d":261,"ds":"2026. 09. 18","t":"2026. 12 · เชจู","c":"หน้าดอกคามิเลีย"},{"s":"../photos/77.jpg?v=7","w":900,"h":1200,"d":264,"ds":"2026. 09. 21","t":"2026. 11. 26","c":"กับแขกผู้มีเกียรติของสมาคมสัตวแพทย์"},{"s":"../photos/78.jpg?v=7","w":900,"h":1200,"d":268,"ds":"2026. 09. 25","t":"2026. 12 · เชจู","c":"หน้าป้ายศิลาฮย็อปแจ-รี จับมือกัน"},{"s":"../photos/79.jpg?v=7","w":554,"h":1200,"d":271,"ds":"2026. 09. 28","t":"2026. 11 · การสอบเข้ามหาวิทยาลัย","c":"หน้าสนามสอบเข้ามหาวิทยาลัย พ่อกับลูกชาย"},{"s":"../photos/80.jpg?v=7","w":920,"h":1200,"d":275,"ds":"2026. 10. 02","t":"2026. 11. 26","c":"ที่โฟโต้วอลล์ ช่อดอกไม้เต็มอ้อมแขน"},{"s":"../photos/81.jpg?v=7","w":900,"h":1200,"d":278,"ds":"2026. 10. 05","t":"2026. 12 · เชจู","c":"หน้าเจ้าหมีที่ปั้นจากดอกไม้"},{"s":"../photos/82.jpg?v=7","w":860,"h":1200,"d":282,"ds":"2026. 10. 09","t":"2026. 11. 26","c":"สองคนบนเวที"},{"s":"../photos/83.jpg?v=7","w":554,"h":1200,"d":285,"ds":"2026. 10. 12","t":"2026. 12 · เชจู","c":"หน้ากังหันลม เราสองคนกางแขนกว้าง"},{"s":"../photos/84.jpg?v=7","w":900,"h":1200,"d":289,"ds":"2026. 10. 16","t":"2026. 12 · คริสต์มาส","c":"หน้าต้นคริสต์มาสต้นเดียวกัน มองหน้ากันแล้วยิ้มให้กัน"},{"s":"../photos/85.jpg?v=7","w":1200,"h":554,"d":292,"ds":"2026. 10. 19","t":"2026. 12 · เชจู","c":"หน้าประภาคารสีขาว"},{"s":"../photos/86.jpg?v=7","w":1200,"h":1086,"d":296,"ds":"2026. 10. 23","t":"2026. 11. 26","c":"ใบประกาศนียบัตรกับถ้วยรางวัล ช่วงเวลาแห่งเกียรติยศ"},{"s":"../photos/87.jpg?v=7","w":554,"h":1200,"d":299,"ds":"2026. 10. 26","t":"2026. 12 · เชจู","c":"หน้าประภาคารสีขาว หันหน้าเข้ากล้อง"},{"s":"../photos/88.jpg?v=7","w":554,"h":1200,"d":303,"ds":"2026. 10. 30","t":"2026. 11. 26","c":"หน้าป้ายไฟกวางฮวามุน สามคนด้วยกัน"},{"s":"../photos/89.jpg?v=7","w":554,"h":1200,"d":306,"ds":"2026. 11. 02","t":"2026. 12 · เชจู","c":"หน้าป้ายทางเดินชายฝั่ง รองผู้อำนวยการ"},{"s":"../photos/90.jpg?v=7","w":554,"h":1200,"d":310,"ds":"2026. 11. 06","t":"2026. 11. 26","c":"พิธีมอบรางวัลที่ทั้งครอบครัวมาร่วมกัน"},{"s":"../photos/91.jpg?v=7","w":554,"h":1200,"d":313,"ds":"2026. 11. 09","t":"2026. 12 · เชจู","c":"ที่เดิม ผู้อำนวยการ"},{"s":"../photos/92.jpg?v=7","w":554,"h":1200,"d":316,"ds":"2026. 11. 12","t":"2026. 11. 26","c":"หน้า「เพราะจะเปล่งประกายยิ่งขึ้นอีก」"},{"s":"../photos/93.jpg?v=7","w":900,"h":1200,"d":320,"ds":"2026. 11. 16","t":"2026. 12 · เชจู","c":"ทางเดินเล่นที่มองเห็นประภาคารกับกังหันลม จับมือกัน"},{"s":"../photos/94.jpg?v=7","w":900,"h":1200,"d":323,"ds":"2026. 11. 19","t":"2026. 12 · สนามบิน","c":"ที่สนามบิน เซลฟี่ก่อนออกเดินทาง"},{"s":"../photos/95.jpg?v=7","w":554,"h":1200,"d":327,"ds":"2026. 11. 23","t":"2026. 12 · สนามบิน","c":"ผู้อำนวยการเดินอยู่ที่สนามบิน"},{"s":"../photos/96.jpg?v=7","w":900,"h":1200,"d":330,"ds":"2026. 11. 26","t":"2026. 12 · เชจู","c":"ขนมให้เหล่าแมวจรจัด"},{"s":"../photos/97.jpg?v=7","w":945,"h":976,"d":334,"ds":"2026. 11. 30","t":"2026. 12 · คริสต์มาส","c":"「ซึ่งกันและกัน มองหน้ากัน ยิ้มให้กัน」"},{"s":"../photos/98.jpg?v=7","w":554,"h":1200,"d":337,"ds":"2026. 12. 03","t":"2026. 12 · คริสต์มาส","c":"「จะใช้ชีวิตอย่างถูกต้องเสมอไป」 — จดหมายเขียนมือในวันคริสต์มาส"},{"s":"../photos/99.jpg?v=7","w":1200,"h":676,"d":341,"ds":"2026. 12. 07","t":"2026. 12 · เชจู","c":"ค่าย AI เชจู — นั่งล้อมวงบนโซฟา ชูมือไชโย"},{"s":"../photos/100.jpg?v=7","w":1200,"h":676,"d":344,"ds":"2026. 12. 10","t":"2026. 12 · เชจู","c":"ค่าย AI เชจู — การบรรยายบนหน้าจอ"},{"s":"../photos/101.jpg?v=7","w":554,"h":1200,"d":348,"ds":"2026. 12. 14","t":"2026. 12 · เชจู","c":"ค่าย AI เชจู — หลังแล็ปท็อป ทุกคนด้วยกัน"},{"s":"../photos/102.jpg?v=7","w":900,"h":1200,"d":351,"ds":"2026. 12. 17","t":"2026. 12 · เชจู","c":"นั่งหันหน้าเข้าหากันริมหน้าต่าง"},{"s":"../photos/103.jpg?v=7","w":480,"h":853,"d":355,"ds":"2026. 12. 21","t":"2026. 12. 22 — 25 · เชจู","c":"ADIEU 2026 · JEJU"},{"s":"../photos/104.jpg?v=7","w":812,"h":1200,"d":358,"ds":"2026. 12. 24","t":"2026. 12 · เชจู","c":"หน้าต่างที่บรรจุทะเลไว้ หันหน้าเข้ากล้อง"},{"s":"../photos/105.jpg?v=7","w":900,"h":1200,"d":362,"ds":"2026. 12. 28","t":"2026. 12. 22 — 25 · เชจู","c":"หน้าต่างที่บรรจุทะเล เราสองคนกางแขนกว้าง"},{"s":"../photos/107.jpg?v=7","w":1265,"h":881,"d":365,"ds":"2026","t":"เทวดาน้อยข้างถนน","c":"เจ้าตัวน้อยที่มาหาบ้านแมว"},{"s":"../photos/108.jpg?v=7","w":1257,"h":1379,"d":365,"ds":"2026","t":"เทวดาน้อยข้างถนน","c":"มื้อหนึ่งที่หอบมาเงียบ ๆ"},{"s":"../photos/109.jpg?v=7","w":1109,"h":1416,"d":365,"ds":"2026","t":"เทวดาน้อยข้างถนน","c":"ก้มลงสบตาให้เสมอกัน"},{"s":"../photos/110.jpg?v=7","w":739,"h":1600,"d":365,"ds":"2026","t":"เทวดาน้อยข้างถนน","c":"บนก้อนหิน อีกหนึ่งจาน"},{"s":"../photos/111.jpg?v=7","w":739,"h":1600,"d":365,"ds":"2026","t":"เทวดาน้อยข้างถนน","c":"ความเอ็นดูที่หยิบออกมาจากถุง"},{"s":"../photos/112.jpg?v=7","w":739,"h":1600,"d":365,"ds":"2026","t":"เทวดาน้อยข้างถนน","c":"เจ้าตัวน้อยที่ทักทายริมทาง"},{"s":"../photos/113.jpg?v=7","w":739,"h":1600,"d":365,"ds":"2026","t":"เทวดาน้อยข้างถนน","c":"ขนมบีบหนึ่งเส้น"},{"s":"../photos/114.jpg?v=7","w":739,"h":1600,"d":365,"ds":"2026","t":"เทวดาน้อยข้างถนน","c":"ก้าวเล็ก ๆ ที่เดินตามมาตลอดทาง"},{"s":"../photos/106.jpg?v=7","w":1260,"h":1100,"d":365,"ds":"2026. 12. 31","t":"2027. 1. 1","c":"วันแรกของปีใหม่ ครอบครัวของเราที่ยิ้มด้วยกัน"}]};
@@ -1760,14 +1840,17 @@ const SHARE_URL = "https://is.gd/iIw1zL";
     mode = "finale";
     hud.classList.remove("show");
     stage.classList.remove("running");
+    finale.classList.remove("step2");
     finale.hidden = false;
+    try{ window.scrollTo({top:0, behavior:"instant"}); }catch(e){ window.scrollTo(0, 0); }
+    try{ document.dispatchEvent(new CustomEvent("fin:reset")); }catch(e){}
     requestAnimationFrame(() => requestAnimationFrame(() => finale.classList.add("show")));
     if(!bgmMuted && !bgm.paused) fadeBgmTo(0.55, 1400);
   }
   function startPlay(from){
     clearTimeout(loadWait); clearTimeout(timer); cancelAnimationFrame(rafId);
     mode = "run"; playing = true;
-    finale.classList.remove("show"); finale.hidden = true;
+    finale.classList.remove("show", "step2"); finale.hidden = true;
     poster.classList.add("hide");
     stage.classList.add("running");
     hud.classList.add("show");
@@ -1812,6 +1895,83 @@ const SHARE_URL = "https://is.gd/iIw1zL";
     } else endSequence();
   });
   $("btnRestart").addEventListener("click", (e) => { e.stopPropagation(); startPlay(0); });
+  /* ---------- v10 — 타임랩스 손가락 좌·우 스와이프(왼쪽=다음 장 · 오른쪽=이전 장) ---------- */
+  (function(){
+    let sx = 0, sy = 0, tracking = false;
+    stage.addEventListener("touchstart", (e) => {
+      if(mode !== "run" || !e.touches || e.touches.length !== 1){ tracking = false; return; }
+      if(e.target && e.target.closest && e.target.closest("button, a, .hud-ctrl, .hud-bottom, .speeds, .bgm-btn, .topline")){ tracking = false; return; }
+      const t = e.touches[0]; sx = t.clientX; sy = t.clientY; tracking = true;
+    }, {passive:true});
+    stage.addEventListener("touchend", (e) => {
+      if(!tracking) return; tracking = false;
+      if(mode !== "run") return;
+      const t = e.changedTouches && e.changedTouches[0]; if(!t) return;
+      const dx = t.clientX - sx, dy = t.clientY - sy;
+      if(Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4){
+        if(dx < 0) $("btnNext").click(); else $("btnPrev").click();
+      }
+    }, {passive:true});
+    stage.addEventListener("touchcancel", () => { tracking = false; }, {passive:true});
+  })();
+
+  /* ---------- v10 — 진행 바 탭·드래그(스크럽)로 원하는 장으로 바로 이동 ---------- */
+  (function(){
+    const edge = document.querySelector(".tl-edge");
+    if(!edge) return;
+    let scrubbing = false, wasPlaying = false, lastIdx = -1;
+    const idxForX = (clientX) => {
+      const r = edge.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (clientX - r.left) / (r.width || 1)));
+      const target = ratio * 365;
+      let best = 0, bd = 1e9;
+      for(let i = 0; i < N; i++){ const dd = Math.abs(P[i].d - target); if(dd < bd){ bd = dd; best = i; } }
+      return best;
+    };
+    function scrubTo(i){
+      if(mode !== "run" || i === lastIdx) return;
+      lastIdx = i;
+      displayPhoto(i);
+      paintDay(P[i].d);
+    }
+    function down(clientX){
+      if(mode !== "run") return;
+      scrubbing = true; wasPlaying = playing; lastIdx = -1;
+      clearTimeout(timer); cancelAnimationFrame(rafId);
+      edge.classList.add("scrub");
+      scrubTo(idxForX(clientX));
+    }
+    function move(clientX){ if(scrubbing) scrubTo(idxForX(clientX)); }
+    function up(){
+      if(!scrubbing) return;
+      scrubbing = false;
+      edge.classList.remove("scrub");
+      if(mode !== "run") return;
+      if(wasPlaying){ playing = true; startFrame(idx); }
+      else { elapsed = 0; paintDay(P[idx].d); }
+    }
+    if(window.PointerEvent){
+      edge.addEventListener("pointerdown", (e) => {
+        if(e.button != null && e.button !== 0) return;
+        e.preventDefault();
+        try{ edge.setPointerCapture(e.pointerId); }catch(_e){}
+        down(e.clientX);
+      });
+      edge.addEventListener("pointermove", (e) => { if(scrubbing) move(e.clientX); });
+      edge.addEventListener("pointerup", () => { up(); });
+      edge.addEventListener("pointercancel", () => { up(); });
+    } else {
+      edge.addEventListener("touchstart", (e) => { const t = e.touches[0]; if(t) down(t.clientX); }, {passive:true});
+      edge.addEventListener("touchmove", (e) => { const t = e.touches[0]; if(t) move(t.clientX); }, {passive:true});
+      edge.addEventListener("touchend", up, {passive:true});
+      edge.addEventListener("mousedown", (e) => {
+        down(e.clientX);
+        const mm = (ev) => move(ev.clientX);
+        const mu = () => { up(); document.removeEventListener("mousemove", mm); document.removeEventListener("mouseup", mu); };
+        document.addEventListener("mousemove", mm); document.addEventListener("mouseup", mu);
+      });
+    }
+  })();
   document.querySelectorAll(".speeds button").forEach(b => {
     b.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -1824,7 +1984,6 @@ const SHARE_URL = "https://is.gd/iIw1zL";
       }
     });
   });
-  $("finReplay").addEventListener("click", () => startPlay(0));
   function toAlbum(){ const el = document.getElementById("album"); if(el) el.scrollIntoView({behavior: reduced ? "auto" : "smooth"}); }
   $("btnAlbumTop").addEventListener("click", (e) => { e.stopPropagation(); toAlbum(); });
   $("finAlbum").addEventListener("click", toAlbum);
@@ -1870,15 +2029,14 @@ const SHARE_URL = "https://is.gd/iIw1zL";
     else { playBgm(); }
     paintBgm();
     /* v9 — 음소거 토글은 인사 음성(#heejinVoice)에도 함께 걸린다: 끄면 멈추고, 다시 켜면 이어서 재생 */
-    const hv = document.getElementById("heejinVoice");
-    if(hv){
+    document.querySelectorAll("audio.js-voice").forEach(hv => {
       if(bgmMuted){
         if(!hv.paused){ try{ hv.pause(); hv.dataset.resume = "1"; }catch(e){} }
       } else if(hv.dataset.resume === "1"){
         delete hv.dataset.resume;
         try{ const pr = hv.play(); if(pr && pr.catch) pr.catch(()=>{}); }catch(e){}
       }
-    }
+    });
     /* 음소거를 풀 때 아직 인사 음성이 재생 중이면 음악은 음성이 끝날 때까지 잔잔하게(덕킹) 유지 */
     if(!bgmMuted && bgmQuiet && typeof voiceActive !== "undefined" && voiceActive){ fadeBgmTo(0.09, 400); }
   }
@@ -1908,6 +2066,16 @@ const SHARE_URL = "https://is.gd/iIw1zL";
   document.addEventListener("nua:voice-start", () => { voiceActive = true; clearTimeout(voiceGuardT); duckBgm(600, 0.09); });
   document.addEventListener("nua:voice-end", () => { voiceActive = false; unduckBgm(); });
   document.addEventListener("nua:voice-blocked", () => { voiceActive = false; unduckBgm(); });
+  /* v10 — #finale 피날레 풀스크린의 해 뜨기·타이핑·음성도 같은 음악 덕킹→스웰 흐름 */
+  document.addEventListener("fin:reveal", () => duckBgm(1500));
+  document.addEventListener("fin:replay", () => { voiceActive = false; clearTimeout(voiceGuardT); duckBgm(1200); });
+  document.addEventListener("fin:typing-done", () => {
+    clearTimeout(voiceGuardT);
+    voiceGuardT = setTimeout(() => { if(!voiceActive) unduckBgm(); }, 1100);
+  });
+  document.addEventListener("fin:voice-start", () => { voiceActive = true; clearTimeout(voiceGuardT); duckBgm(600, 0.09); });
+  document.addEventListener("fin:voice-end", () => { voiceActive = false; unduckBgm(); if(!bgmMuted && !bgmFailed && !bgm.paused){ setTimeout(() => { if(!bgmQuiet) fadeBgmTo(0.8, 3200); }, 140); } });
+  document.addEventListener("fin:voice-blocked", () => { voiceActive = false; unduckBgm(); });
 
   /* ---------- reveal on scroll ---------- */
   const cards = Array.from(document.querySelectorAll(".card"));
@@ -1991,20 +2159,17 @@ const SHARE_URL = "https://is.gd/iIw1zL";
     if(Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.4){ stepLb(dx < 0 ? 1 : -1); }
   }, {passive:true});
 
-  /* ---------- v5.1 scroll cue: hint that the letter & signatures continue below ---------- */
+  /* ---------- v5.1 scroll cue: hint that the letter & signatures continue below (v10 — #finale 컷은 피날레 엔진이 담당) ---------- */
   (function(){
-    const cueF = $("finCue"), cueC = $("cardCue");
-    const sigF = document.querySelector("#finale .fin-sigs"), sigC = document.querySelector("#card .fin-sigs");
-    const letF = document.querySelector("#finale .fin-letter"), letC = document.querySelector("#card #nuaScene");
+    const cueC = $("cardCue");
+    const sigC = document.querySelector("#card .fin-sigs"), letC = document.querySelector("#card #nuaScene");
     const cardSec = document.getElementById("card");
-    if(!cueF || !cueC || !sigF || !sigC) return;
-    let seenF = false, seenC = false, inCard = false;
-    const scrF = $("finScrim"), scrC = $("cardScrim");
+    if(!cueC) return;
+    let seenC = false, inCard = false;
+    const scrC = $("cardScrim");
     function paint(){
-      const hideF = seenF || finale.hidden, hideC = seenC || !inCard || !finale.hidden;
-      cueF.classList.toggle("gone", hideF);
+      const hideC = seenC || !inCard || !finale.hidden;
       cueC.classList.toggle("gone", hideC);
-      if(scrF) scrF.classList.toggle("gone", hideF);
       if(scrC) scrC.classList.toggle("gone", hideC);
     }
     if("IntersectionObserver" in window){
@@ -2012,29 +2177,21 @@ const SHARE_URL = "https://is.gd/iIw1zL";
         const io = new IntersectionObserver(es => { es.forEach(e => { if(e.isIntersecting && e.intersectionRatio >= 0.22) fn(); }); }, {threshold:[0, 0.22, 0.5]});
         io.observe(el);
       };
-      near(sigF, () => { seenF = true; paint(); });
-      near(sigC, () => { seenC = true; paint(); });
-      const sunC = document.querySelector("#card #nuaScene");   /* v8 — 해 뜨는 장면이 보이면 ↓ 큐를 거둔다 */
-      if(sunC) near(sunC, () => { seenC = true; paint(); });
+      if(sigC) near(sigC, () => { seenC = true; paint(); });
+      if(letC) near(letC, () => { seenC = true; paint(); });
       const ioCard = new IntersectionObserver(es => { es.forEach(e => { inCard = e.isIntersecting; }); paint(); }, {threshold:0});
       ioCard.observe(cardSec);
-    } else { cueF.classList.add("gone"); cueC.classList.add("gone"); }
+    } else { cueC.classList.add("gone"); }
     if(window.MutationObserver){
       new MutationObserver(paint).observe(finale, {attributes:true, attributeFilter:["hidden", "class"]});
     }
     paint();
-    function goTo(letter, scroller, pad){
-      if(!letter) return;
-      const r = letter.getBoundingClientRect();
-      if(scroller){
-        const base = scroller.getBoundingClientRect().top;
-        scroller.scrollTo({top: Math.max(0, scroller.scrollTop + (r.top - base) - pad), behavior: reduced ? "auto" : "smooth"});
-      } else {
-        window.scrollTo({top: Math.max(0, (window.scrollY || window.pageYOffset) + r.top - pad), behavior: reduced ? "auto" : "smooth"});
-      }
-    }
-    cueF.addEventListener("click", (e) => { e.stopPropagation(); goTo(letF, finale, 14); });
-    cueC.addEventListener("click", (e) => { e.stopPropagation(); goTo(letC, null, 62); });
+    cueC.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if(!letC) return;
+      const r = letC.getBoundingClientRect();
+      window.scrollTo({top: Math.max(0, (window.scrollY || window.pageYOffset) + r.top - 62), behavior: reduced ? "auto" : "smooth"});
+    });
   })();
 
   /* ---------- copy link / share ---------- */
@@ -2286,7 +2443,7 @@ const SHARE_URL = "https://is.gd/iIw1zL";
 </script>
 <script>
 /* v9 — #card 마지막 편지 전체(영준 학생 이야기 → 다짐 → 기원 → 새해 인사)를 글자소(grapheme) 단위로 느리게 타이핑
-        + CC0 실제 아날로그 타자기 녹음(assets/typewriter-keys.wav?v=9) 키 타격음
+        + CC0 실제 아날로그 타자기 녹음(assets/typewriter-keys.wav?v=10) 키 타격음
    · 해가 뜬 뒤(nua:risen) 시작 · 타이핑이 끝나면(tw-done) 서명·친필 사인 페이드인 → 희진 님 1번 음성(nua:typing-done → #heejinVoice, BGM 덕킹) → 음성 끝나면 음악 스웰 재개
    · 갤럭시 '애니메이션 줄이기'(prefers-reduced-motion)에서도 타이핑·타자 소리·음성을 건너뛰지 않고 끝까지 재생 */
 (function(){
@@ -2410,7 +2567,7 @@ const SHARE_URL = "https://is.gd/iIw1zL";
     var img = card.querySelector(".fin-sig-img img");
     var src = img ? (img.getAttribute("src") || "") : "";
     var i = src.lastIndexOf("/");
-    return (i >= 0 ? src.slice(0, i + 1) : "assets/") + "typewriter-keys.wav?v=9";
+    return (i >= 0 ? src.slice(0, i + 1) : "assets/") + "typewriter-keys.wav?v=10";
   }
   function loadKeys(){
     if(keyLoading || keyBuf || !actx) return;
@@ -2602,5 +2759,451 @@ const SHARE_URL = "https://is.gd/iIw1zL";
   paint();
 })();
 </script>
+<script>
+/* v10 — #finale 피날레 풀스크린: ① 3·2·1 카운트다운(0.7초×3) → ② 큰 금빛 해 뜨기 → ③ 해 속 부부 사진 → ④ 느린 타이핑(+실제 타자기 소리)
+        → ⑤ 희진 님 인사 음성 → ⑥ 서명·친필 사인 페이드인 + 배경음악 스웰 + ↺ 다시 보기
+   · #finale 첫 화면(영준 학생 카드)에서 ↓ 버튼을 누르거나 위로 스와이프(휠 아래)하면 다음 화면(피날레)으로 전환
+   · 갤럭시 '애니메이션 줄이기'(prefers-reduced-motion)에서도 카운트다운 숫자 → 해 → 부부 사진 → 타이핑 → 서명까지 그대로 재생
+   · 음성 슬롯(audio#finVoice)에 src가 없으면 조용히 건너뛰고 음악 스웰·서명·버튼까지 정상 마무리 */
+(function(){
+  "use strict";
+  var finale = document.getElementById("finale");
+  var stage = document.getElementById("finStage");
+  if(!finale || !stage) return;
+  var inner1 = document.querySelector("#finLetter .fin1-inner");
+  var inner2 = stage.querySelector(".fin2-inner");
+  var cue = document.getElementById("finCue");
+  var hero = document.getElementById("finHero");
+  var sun = document.getElementById("finSun");
+  var cd = document.getElementById("finCd"), cdNum = document.getElementById("finCdNum");
+  var voice = document.getElementById("finVoice");
+  var voiceBtn = document.getElementById("finVoiceBtn");
+  var replayBtn = document.getElementById("finReplay");
+  var reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  var entered = false, revealed = false, risen = false, ended = false;
+  var cdTimers = [], riseT = null, endT = null, numAnim = null;
+  var voiceTried = false, voiceBlocked = false, voicePlaying = false, voicePending = false;
+
+  function fire(name){
+    try{ document.dispatchEvent(new CustomEvent(name)); }
+    catch(e){ try{ var ev = document.createEvent("Event"); ev.initEvent(name, true, true); document.dispatchEvent(ev); }catch(e2){} }
+  }
+  function clearT(t){ if(t){ clearTimeout(t); } return null; }
+  function clearCd(){ for(var i=0;i<cdTimers.length;i++) clearTimeout(cdTimers[i]); cdTimers = []; if(numAnim){ try{ numAnim.cancel(); }catch(e){} numAnim = null; } }
+
+  /* ---------- 화면 맞춤 — 작은 폰에서도 한 화면에 쏙(필요할 때만 축소) ---------- */
+  function fit(){
+    if(finale.hidden) return;
+    try{
+      var list = [[document.getElementById("finLetter"), inner1], [stage, inner2]];
+      for(var k=0;k<list.length;k++){
+        var scr = list[k][0], inner = list[k][1];
+        if(!scr || !inner) continue;
+        inner.style.zoom = "";
+        var avail = scr.clientHeight;
+        var need = inner.getBoundingClientRect().height;
+        if(avail > 0 && need > avail + 1){
+          var z = Math.max(0.6, avail / need);
+          inner.style.zoom = z.toFixed(3);
+        }
+      }
+    }catch(e){}
+  }
+  window.addEventListener("resize", function(){ fit(); });
+  window.addEventListener("orientationchange", function(){ setTimeout(fit, 260); });
+
+  /* ---------- ⑤ 음성(희진 님 인사) — 음성 슬롯이 비어 있으면(src 없음) 건너뜀 ---------- */
+  function hasVoice(){ return !!(voice && (voice.getAttribute("src") || voice.querySelector("source"))); }
+  function voiceOn(){ return document.documentElement.getAttribute("data-bgm") !== "off"; }
+  function paintVoice(){
+    if(!voiceBtn) return;
+    if(!hasVoice()){ voiceBtn.hidden = true; return; }
+    voiceBtn.hidden = false;
+    voiceBtn.classList.toggle("playing", !!voicePlaying);
+    voiceBtn.classList.toggle("urge", !voicePlaying && !!voiceBlocked);
+    voiceBtn.setAttribute("aria-pressed", voicePlaying ? "true" : "false");
+  }
+  function endReveal(){
+    if(ended) return; ended = true;
+    stage.classList.add("fin-end");
+  }
+  function markVoiceStart(){ voicePlaying = true; voiceBlocked = false; paintVoice(); fire("fin:voice-start"); }
+  function markVoiceBlocked(){ voicePlaying = false; voiceBlocked = true; paintVoice(); fire("fin:voice-blocked"); endReveal(); }
+  function playVoice(force){
+    if(!hasVoice() || voicePlaying) return;
+    if(!force && voiceTried) return;
+    if(!force && !voiceOn()){ voicePending = true; return; }
+    voiceTried = true; voicePending = false;
+    try{
+      voice.muted = false; voice.volume = 1;
+      try{ voice.currentTime = 0; }catch(e){}
+      var p = voice.play();
+      if(p && p.then){ p.then(function(){ markVoiceStart(); }).catch(function(){ markVoiceBlocked(); }); }
+      else { markVoiceStart(); }
+    }catch(e){ markVoiceBlocked(); }
+  }
+  function retryVoice(){
+    if(!hasVoice() || !voiceBlocked || voicePlaying || !voiceOn()) return;
+    try{
+      voice.muted = false; voice.volume = 1;
+      var p = voice.play();
+      if(p && p.then){ p.then(function(){ markVoiceStart(); }).catch(function(){ voiceBlocked = true; paintVoice(); }); }
+      else { markVoiceStart(); }
+    }catch(e){ voiceBlocked = true; paintVoice(); }
+  }
+  if(voice){
+    voice.addEventListener("ended", function(){ voicePlaying = false; paintVoice(); fire("fin:voice-end"); endReveal(); });
+    voice.addEventListener("playing", function(){ if(!voicePlaying){ voicePlaying = true; voiceBlocked = false; paintVoice(); } });
+    voice.addEventListener("pause", function(){ if(!voice.ended && voicePlaying){ voicePlaying = false; paintVoice(); } });
+  }
+  if(voiceBtn){
+    voiceBtn.addEventListener("click", function(e){
+      e.stopPropagation();
+      if(!hasVoice()) return;
+      voiceTried = false; voiceBlocked = false; voicePending = false; voicePlaying = false;
+      paintVoice();
+      try{ voice.pause(); voice.currentTime = 0; }catch(e2){}
+      playVoice(true);
+    });
+  }
+  if(window.MutationObserver){
+    new MutationObserver(function(){
+      if(voiceOn()){ if(voicePending){ voicePending = false; voiceTried = false; playVoice(true); } }
+      else if(voice && !voice.paused){ try{ voice.pause(); voice.currentTime = 0; }catch(e){} voicePlaying = false; paintVoice(); }
+    }).observe(document.documentElement, {attributes:true, attributeFilter:["data-bgm"]});
+  }
+  ["pointerdown","touchstart","keydown","click"].forEach(function(ev){
+    document.addEventListener(ev, retryVoice, {passive:true});
+  });
+
+  /* ---------- ② 해 뜨기 → ③ 해 속 부부 사진 ---------- */
+  function markRisen(){
+    if(risen) return; risen = true;
+    riseT = clearT(riseT);
+    stage.classList.add("risen");
+    fire("fin:risen");
+    if(phase === "idle") begin();
+  }
+  if(sun){
+    sun.addEventListener("animationend", function(e){
+      if(e.target === sun && /fvSunRise/.test(e.animationName || "")) markRisen();
+    });
+  }
+  function revealSun(){
+    if(revealed) return; revealed = true;
+    hero.classList.add("reveal");
+    fire("fin:reveal");
+    riseT = clearT(riseT);
+    riseT = setTimeout(markRisen, 3600);      /* animationend 미도착 대비 */
+  }
+
+  /* ---------- ① 3 · 2 · 1 카운트다운 (한 박자 0.7초 · 총 2.1초) ---------- */
+  var CD_BEAT = 700, CD_FROM = 3;
+  function runCountdown(){
+    if(!cd || !cdNum){ revealSun(); return; }
+    cd.style.display = ""; cd.classList.remove("off"); cd.classList.add("on");
+    var n = CD_FROM;
+    function beat(){
+      if(!entered) return;
+      if(n <= 0){
+        cd.classList.remove("on"); cd.classList.add("off");
+        cdTimers.push(setTimeout(function(){ cd.style.display = "none"; revealSun(); }, 240));
+        return;
+      }
+      cdNum.textContent = String(n);
+      try{
+        if(numAnim){ numAnim.cancel(); numAnim = null; }
+        numAnim = reduced
+          ? cdNum.animate([{opacity:0},{opacity:1,offset:.3},{opacity:1,offset:.76},{opacity:0}], {duration:CD_BEAT, easing:"ease", fill:"both"})
+          : cdNum.animate([{opacity:0,transform:"scale(.55)"},{opacity:1,transform:"scale(1.08)",offset:.28},{opacity:1,transform:"scale(1)",offset:.72},{opacity:0,transform:"scale(1.16)"}], {duration:CD_BEAT, easing:"cubic-bezier(.22,.8,.3,1)", fill:"both"});
+      }catch(e){ cdNum.style.opacity = "1"; }
+      n--;
+      cdTimers.push(setTimeout(beat, CD_BEAT));
+    }
+    beat();
+  }
+
+  /* ---------- ④ 느린 타이핑 + 실제 아날로그 타자기 녹음(CC0 · BigSoundBank Hermes Precisa 305) 키 타격 샘플 스프라이트 ---------- */
+  var els = Array.prototype.slice.call(stage.querySelectorAll(".tw-type2"));
+  var canSeg = !!(window.Intl && window.Intl.Segmenter);
+  var originals = els.map(function(e){ return e.innerHTML; });
+
+  function splitGraphemes(str){
+    if(canSeg){
+      var seg = new Intl.Segmenter(undefined, {granularity:"grapheme"});
+      return Array.from(seg.segment(str), function(x){ return x.segment; });
+    }
+    return Array.from(str);
+  }
+  function toLines(html){
+    return html.split(/<br\s*\/?>/i).map(function(s){
+      var d = document.createElement("div"); d.innerHTML = s; return d.textContent || "";
+    });
+  }
+  var blocks = [], nonAscii = false;
+  els.forEach(function(el, i){
+    var parts = toLines(originals[i]);
+    if(/[^\x00-\x7F]/.test(parts.join(""))) nonAscii = true;
+    blocks.push({ el: el, parts: parts, lines: parts.map(splitGraphemes), len: 0, start: 0, filled: false, empty: false });
+  });
+  var total = 0;
+  blocks.forEach(function(bk){
+    var n = 0;
+    bk.lines.forEach(function(l){ n += l.length; });
+    bk.len = n; bk.start = total; total += n;
+  });
+  var usable = (canSeg || !nonAscii) && total > 0;
+  var flat = [];
+  if(usable){
+    blocks.forEach(function(bk, bi){
+      bk.lines.forEach(function(line, li){
+        line.forEach(function(g, gi){
+          flat.push({ b: bi, ch: g, nl: (gi === 0 && li > 0), nb: (gi === 0 && li === 0 && bi > 0) });
+        });
+      });
+    });
+  }
+
+  function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  var CARET = '<span class="tw-caret" aria-hidden="true"></span>';
+  var outEls = [], minHs = [], shown = 0, phase = "idle", timer = null;
+
+  function buildBlock(bi, n){
+    var bk = blocks[bi], out = "", cnt = 0, placed = false;
+    for(var li=0; li<bk.lines.length; li++){
+      var line = bk.lines[li];
+      var take = Math.max(0, Math.min(line.length, n - cnt));
+      if(take > 0) out += esc(line.slice(0, take).join(""));
+      cnt += take;
+      if(!placed && cnt >= n){ out += CARET; placed = true; }
+      if(li < bk.lines.length - 1) out += "<br>";
+    }
+    if(!placed) out += CARET;
+    return out;
+  }
+  function activeBlock(){
+    if(shown >= total) return blocks.length - 1;
+    for(var i=blocks.length-1;i>=0;i--){ if(shown >= blocks[i].start) return i; }
+    return 0;
+  }
+  function paint(){
+    var act = activeBlock();
+    for(var bi=0; bi<blocks.length; bi++){
+      var out = outEls[bi], bk = blocks[bi];
+      if(!out) continue;
+      if(bi < act){
+        if(!bk.filled){ out.innerHTML = originals[bi]; bk.filled = true; bk.empty = false; }
+      } else if(bi > act){
+        if(!bk.empty){ out.innerHTML = ""; bk.empty = true; bk.filled = false; }
+      } else {
+        bk.filled = false; bk.empty = false;
+        out.innerHTML = buildBlock(bi, shown - bk.start);
+      }
+    }
+  }
+  function mount(){
+    outEls = els.map(function(el, bi){
+      el.innerHTML = '<span class="tw-sr">' + esc(blocks[bi].parts.join(" ")) + '</span><span class="tw-out" aria-hidden="true"></span>';
+      return el.querySelector(".tw-out");
+    });
+  }
+  function applyH(){
+    els.forEach(function(el, i){ if(minHs[i] > 0) el.style.minHeight = minHs[i] + "px"; });
+  }
+  function measure(){
+    els.forEach(function(el, i){
+      el.innerHTML = originals[i]; el.style.minHeight = "";
+      var h = el.offsetHeight; if(h > 0) minHs[i] = h;
+    });
+    applyH();
+  }
+
+  var AC = window.AudioContext || window.webkitAudioContext;
+  var actx = null, keyBuf = null, keyLoading = false, lastKey = -1;
+  var KEY_COUNT = 12, KEY_LEN = 0.16, SPACE_START = 1.92, SPACE_LEN = 0.40;
+  var KEY_VOL = 0.62;
+  function sfxUrl(){
+    var img = stage.querySelector(".fin-sig-img img");
+    var src = img ? (img.getAttribute("src") || "") : "";
+    var i = src.lastIndexOf("/");
+    return (i >= 0 ? src.slice(0, i + 1) : "assets/") + "typewriter-keys.wav?v=10";
+  }
+  function loadKeys(){
+    if(keyLoading || keyBuf || !actx) return;
+    keyLoading = true;
+    try{
+      fetch(sfxUrl()).then(function(r){ return r.arrayBuffer(); })
+        .then(function(ab){ return actx.decodeAudioData(ab); })
+        .then(function(buf){ keyBuf = buf; })
+        .catch(function(){ keyLoading = false; });
+    }catch(e){ keyLoading = false; }
+  }
+  function unlockAudio(){
+    if(!AC) return;
+    try{
+      if(!actx) actx = new AC();
+      if(actx.state === "suspended") actx.resume();
+      loadKeys();
+    }catch(e){}
+  }
+  ["pointerdown","touchstart","keydown","click"].forEach(function(ev){
+    document.addEventListener(ev, unlockAudio, {passive:true});
+  });
+  function soundAllowed(){
+    if(!actx || actx.state !== "running" || !keyBuf) return false;
+    return document.documentElement.getAttribute("data-bgm") !== "off";
+  }
+  function clack(kind){
+    if(!soundAllowed()) return;
+    try{
+      var t = actx.currentTime + 0.002;
+      var src = actx.createBufferSource(); src.buffer = keyBuf;
+      var g = actx.createGain();
+      var vol;
+      if(kind === "ret"){
+        src.playbackRate.value = 0.6 + Math.random() * 0.08;
+        src.start(t, SPACE_START, SPACE_LEN);
+        vol = KEY_VOL * 0.72;
+      } else {
+        var k = Math.floor(Math.random() * KEY_COUNT);
+        if(k === lastKey) k = (k + 1 + Math.floor(Math.random() * (KEY_COUNT - 1))) % KEY_COUNT;
+        lastKey = k;
+        src.playbackRate.value = Math.pow(2, -(Math.random() * 2.5) / 12);
+        src.start(t, k * KEY_LEN, KEY_LEN);
+        vol = KEY_VOL * (kind === "soft" ? 0.74 : 0.9) * (0.85 + Math.random() * 0.3);
+      }
+      g.gain.value = vol;
+      src.connect(g); g.connect(actx.destination);
+    }catch(e){}
+  }
+
+  var PUNCT = /[.,!?。、，！？…·]/;
+  var pace = usable ? Math.max(82, Math.min(180, 27000 / total)) : 120;
+  function tick(){
+    if(shown >= total) return;
+    shown++;
+    paint();
+    var cur = flat[shown - 1];
+    var punct = PUNCT.test(cur.ch);
+    clack(punct ? "soft" : "key");
+    var d = pace * (0.86 + Math.random() * 0.28);
+    if(punct) d += Math.max(190, pace * 1.5);
+    if(shown < total){
+      var nx = flat[shown];
+      if(nx.nl){ d += Math.max(240, pace * 2.0); }
+      if(nx.nb){ d += Math.max(220, pace * 1.8); }
+      if(nx.nl || nx.nb){ setTimeout(function(){ clack("ret"); }, Math.max(120, Math.min(d - 80, 430))); }
+    }
+    if(shown >= total){ timer = setTimeout(finish, 1000); return; }
+    timer = setTimeout(tick, d);
+  }
+  function begin(){
+    if(phase === "typing") return;
+    if(timer){ clearTimeout(timer); timer = null; }
+    if(!usable){ finish(); return; }
+    stage.classList.remove("tw-done");
+    blocks.forEach(function(bk){ bk.filled = false; bk.empty = false; });
+    if(!outEls.length || !outEls[0]){ mount(); applyH(); }
+    phase = "typing";
+    shown = 0; paint();
+    timer = setTimeout(tick, 650);
+  }
+  function finish(){
+    timer = null;
+    els.forEach(function(el, i){ el.innerHTML = originals[i]; el.style.minHeight = ""; });
+    outEls = []; shown = 0;
+    phase = "done";
+    stage.classList.add("tw-done");
+    fire("fin:typing-done");
+    if(hasVoice()){ playVoice(); }
+    else { endT = clearT(endT); endT = setTimeout(endReveal, 1500); }   /* 음성 슬롯이 비어 있으면 1.5초 뒤 마무리 */
+  }
+  function idle(){
+    if(timer){ clearTimeout(timer); timer = null; }
+    stage.classList.remove("tw-done");
+    measure();
+    mount();
+    shown = 0; phase = "idle";
+    paint();
+  }
+
+  /* ---------- 화면 전환: ↓ 버튼 · 위로 스와이프 · 휠 아래 ---------- */
+  function enter(){
+    if(entered) return;
+    entered = true;
+    finale.classList.add("step2");
+    fire("fin:enter");
+    fit();
+    runCountdown();
+  }
+  if(cue) cue.addEventListener("click", function(e){ e.stopPropagation(); enter(); });
+
+  var tx0 = 0, ty0 = 0, tracking = false;
+  finale.addEventListener("touchstart", function(e){
+    if(!e.touches || e.touches.length !== 1){ tracking = false; return; }
+    if(finale.classList.contains("step2")){ tracking = false; return; }
+    var t = e.touches[0]; tx0 = t.clientX; ty0 = t.clientY; tracking = true;
+  }, {passive:true});
+  finale.addEventListener("touchmove", function(e){
+    if(!finale.hidden && e.cancelable) e.preventDefault();     /* 배경(앨범)이 함께 스크롤되지 않도록 */
+  }, {passive:false});
+  finale.addEventListener("touchend", function(e){
+    if(!tracking) return; tracking = false;
+    if(finale.classList.contains("step2")) return;
+    var t = e.changedTouches && e.changedTouches[0]; if(!t) return;
+    var dx = t.clientX - tx0, dy = t.clientY - ty0;
+    if(dy < -40 && Math.abs(dy) > Math.abs(dx) * 1.4) enter();
+  }, {passive:true});
+  finale.addEventListener("touchcancel", function(){ tracking = false; }, {passive:true});
+  finale.addEventListener("wheel", function(e){
+    if(finale.hidden) return;
+    e.preventDefault();
+    if(!finale.classList.contains("step2") && e.deltaY > 16) enter();
+  }, {passive:false});
+
+  /* ---------- ↺ 다시 보기 — 카운트다운·해 뜨기부터 다시 ---------- */
+  function replay(){
+    if(!entered) return;
+    ended = false; revealed = false; risen = false;
+    clearCd(); riseT = clearT(riseT); endT = clearT(endT);
+    if(timer){ clearTimeout(timer); timer = null; }
+    stage.classList.remove("risen","tw-done","fin-end");
+    hero.classList.remove("reveal");
+    if(voice){ try{ voice.pause(); voice.currentTime = 0; }catch(e){} }
+    voiceTried = false; voiceBlocked = false; voicePlaying = false; voicePending = false;
+    paintVoice();
+    phase = "idle"; shown = 0;
+    idle(); fit();
+    fire("fin:replay");
+    runCountdown();
+  }
+  if(replayBtn) replayBtn.addEventListener("click", function(e){ e.stopPropagation(); replay(); });
+
+  /* ---------- 타임랩스 종료(showFinale) 때마다 첫 화면부터 초기화 ---------- */
+  function reset(){
+    entered = false; ended = false; revealed = false; risen = false;
+    clearCd(); riseT = clearT(riseT); endT = clearT(endT);
+    if(timer){ clearTimeout(timer); timer = null; }
+    stage.classList.remove("risen","tw-done","fin-end");
+    hero.classList.remove("reveal");
+    finale.classList.remove("step2");
+    if(cd){ cd.style.display = "none"; cd.classList.remove("on"); cd.classList.add("off"); }
+    if(cdNum){ cdNum.textContent = ""; cdNum.style.opacity = ""; }
+    if(voice){ try{ voice.pause(); voice.currentTime = 0; }catch(e){} }
+    voiceTried = false; voiceBlocked = false; voicePlaying = false; voicePending = false;
+    paintVoice();
+    phase = "idle"; shown = 0;
+    idle(); fit();
+  }
+  document.addEventListener("fin:reset", reset);
+
+  if(document.fonts && document.fonts.ready && document.fonts.ready.then){
+    document.fonts.ready.then(function(){ if(phase === "idle"){ idle(); fit(); } });
+  }
+  reset();
+})();
+</script>
+
 </body>
 </html>
